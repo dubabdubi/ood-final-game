@@ -58,7 +58,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .timer{height:8px;background:var(--no);margin:-8px 0 14px;border-radius:99px;transform-origin:left;width:100%}
 .q{font-size:clamp(19px,3vw,23px);line-height:1.4;margin:0 0 12px;font-weight:700}
 .qtag{display:inline-block;font-family:'Do Hyeon';font-size:15px;background:var(--hi);color:var(--hiink);padding:2px 10px;border-radius:99px;margin-bottom:10px}
-pre.code{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;margin:0 0 16px;border:3px solid var(--line)}
+pre.code .L{display:block;padding:0 4px;border-radius:4px}
+pre.code .L i{display:inline-block;min-width:2.2em;opacity:.45;font-style:normal;user-select:none}
+pre.code .L.pick{cursor:pointer}
+pre.code .L.pick:hover{background:rgba(255,214,0,.25)}
+pre.code .L.hit{background:rgba(34,170,90,.45)}
+pre.code .L.miss{background:rgba(230,60,60,.5)}
+pre.code{overflow-x:auto;background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;margin:0 0 16px;border:3px solid var(--line)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 .opt{font:inherit;font-size:17px;text-align:left;min-height:56px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--sh);display:flex;gap:10px;align-items:center}
 .opt kbd{font-family:'Do Hyeon';font-size:15px;border:2px solid var(--line);border-radius:6px;padding:0 6px;flex:none}
@@ -120,14 +126,14 @@ pre.code{background:var(--code);color:var(--codeink);border-radius:12px;padding:
 <div class="panel on" id="p-game"></div>
 
 <div class="panel" id="p-dogam">
-  <p class="sub">족보 + 강의 9~12강(+13·14강) + 내 과제 코드 정리 전문. 장 버튼을 누르면 바로 이동해요.</p>
+  <p class="sub">기출 + 강의 9~12강(+13·14강) + 내 과제 코드 정리 전문. 장 버튼을 누르면 바로 이동해요.</p>
   <div class="chips" id="chips"></div>
-  <div id="dogam"><h1>OOD 기말 이론 정리 (족보 + 강의 9~12강 + 내 과제 코드)</h1>
+  <div id="dogam"><h1>OOD 기말 이론 정리 (기출 + 강의 9~12강 + 내 과제 코드)</h1>
 <blockquote>
 <p>🔧 = 내 과제 코드(<code>~/OOD/weekNN/</code>)에서 실제로 쓴 곳. ✅ = 우분투 clang++ 로 직접 돌려서 확인한 것.</p>
 </blockquote>
 <hr />
-<h2>0. 족보에 나온 문제 답 먼저</h2>
+<h2>0. 기출에 나온 문제 답 먼저</h2>
 <table>
 <thead>
 <tr>
@@ -423,7 +429,7 @@ Max(3.0, 7.2);        // ✅ 타입 맞추기
 <li><strong>추론할 단서가 없음</strong>: T 가 반환 타입에만 있음 (<code>template&lt;To, From&gt; To Convert(From)</code> 에서 To), 또는 <code>Box b;</code> (생성자 인수 없음 → CTAD 실패)</li>
 <li>함수: 앞쪽 인수만 명시, 나머지는 추론 가능 → 추론 못 하는 <code>To</code> 를 <strong>앞에</strong> 둠</li>
 </ol>
-<h3>3-4. 오버로딩 우선순위 ★★ (족보 단골)</h3>
+<h3>3-4. 오버로딩 우선순위 ★★ (기출 단골)</h3>
 <ol>
 <li><strong>일반(비 Template) 함수</strong> 중 정확히 일치</li>
 <li>없으면 <strong>Template 으로 정확히 일치하는 함수 생성</strong></li>
@@ -499,7 +505,7 @@ void F(Ts... xs) {             // Function parameter pack
 }
 </code></pre>
 <p><strong>재귀</strong> = Recursive case + <strong>Base case</strong>. Base case 없으면 마지막에 맞는 함수가 없어서 <strong>컴파일 오류</strong> (instantiation 할 때).</p>
-<p>족보 문제 ✅</p>
+<p>기출 문제 ✅</p>
 <pre><code class="language-cpp">template &lt;typename T, typename S, typename... P&gt;
 void Print(T x, S y, P... z) { /* x, y 출력 */ Print(z...); }   // 2개씩 소비
 </code></pre>
@@ -606,7 +612,7 @@ template &lt;typename T&gt; void Print(T x) { /* x 출력 */ }  // 1개 남을 �
 </tr>
 </tbody>
 </table>
-<p>족보 문제: <strong>"이 sort 를 못 쓰는 iterator?"</strong> → sort 안에서 <code>it + 1</code>, <code>it[i]</code>, <code>it1 &lt; it2</code>, <code>last - first</code> 를 쓰면 <strong>list, set</strong> 불가.
+<p>기출 문제: <strong>"이 sort 를 못 쓰는 iterator?"</strong> → sort 안에서 <code>it + 1</code>, <code>it[i]</code>, <code>it1 &lt; it2</code>, <code>last - first</code> 를 쓰면 <strong>list, set</strong> 불가.
 <strong>"4개 다 쓰게 고쳐라"</strong> → <code>++</code>, <code>!=</code>, <code>*</code>, <code>std::next</code>, <code>std::iter_swap</code> 만 쓰게 바꾸기 ✅</p>
 <pre><code class="language-cpp">template &lt;typename It&gt;
 void MySort(It first, It last) {
@@ -730,7 +736,7 @@ catch (...)     { &quot;other&quot; }    // ✅ 여기
 <li><code>noexcept(식)</code> 연산자: 컴파일 타임에 throw 가능성 검사 → <code>noexcept(FunC())</code> 가 1/0</li>
 <li>noexcept 붙이기 좋은 것: 소멸자, swap, getter, <strong>move 생성자</strong> (13강: move 가 noexcept 아니면 vector 가 재할당 때 copy 를 씀)</li>
 </ul>
-<p>족보형 예시</p>
+<p>기출형 예시</p>
 <pre><code class="language-cpp">void FunC() { throw std::runtime_error(&quot;x&quot;); }
 void FunB() noexcept {
   try { FunC(); }
@@ -775,7 +781,7 @@ try {
 <li><code>week13/game.cc</code> 생성자: <code>player</code> 가 nullptr 이면 <code>throw std::invalid_argument(...)</code> (생성자는 반환값이 없으니 exception 으로 알림)</li>
 </ul>
 <hr />
-<h2>6. 13·14강 (족보엔 없지만 시험 범위일 수 있음, 짧게)</h2>
+<h2>6. 13·14강 (기출엔 없지만 시험 범위일 수 있음, 짧게)</h2>
 <ul>
 <li><strong>lvalue / rvalue</strong>: <code>std::move</code> 는 rvalue 로 <strong>캐스팅만</strong> 함. lvalue → copy 생성자, <code>std::move(x)</code> → move 생성자, <code>const T&amp;&amp;</code> 는 copy 로</li>
 <li><strong>Rule of Five</strong> (소멸자, 복사 생성/대입, 이동 생성/대입) / <strong>Rule of Zero</strong> (RAII 멤버만 쓰면 아무것도 안 써도 됨)</li>
@@ -810,320 +816,253 @@ try {
 
 <script>
 {
-// s: 스테이지, t: ox | pick, a: 정답 (ox 는 true/false, pick 은 opts 중 정답 문자열), ch: 도감 장 번호
-const V = ['정상 실행', '컴파일 오류', '링크 오류', '런타임 오류 (terminate)'];
-const Q = [
-// ───────── OX 스피드런 (족보 + 강의)
-{s:'ox',t:'ox',ch:0,q:'Set은 순서 있고 중복 없다.',a:true,why:'set 은 키 <b>정렬</b> 순서로 유지 + 중복 불허. ⚠ "넣은 순서"는 유지 안 됨.'},
-{s:'ox',t:'ox',ch:3,q:'static dispatch는 compile time polymorphism이다.',a:true,why:'오버로딩·Template = 컴파일 타임(static dispatch). virtual = 런타임(dynamic dispatch).'},
-{s:'ox',t:'ox',ch:1,q:'link 에러는 컴파일 시점에 발생한다.',a:false,why:'컴파일(.cc → .o)이 다 끝난 뒤 <b>링킹</b> 단계에서 발생 (undefined reference).'},
-{s:'ox',t:'ox',ch:5,q:'throw 할 수 있는 exception은 상속받은 것만 가능하다.',a:false,why:'<code>throw 42;</code> <code>throw \'h\';</code> <code>throw "hi";</code> 다 됨. 표준 exception 상속은 <b>권장</b>일 뿐.'},
-{s:'ox',t:'ox',ch:5,q:'Exception은 무조건 잡는 것이 좋다.',a:false,why:'<b>처리할 수 있는 곳에서만</b> catch. 처리 방법을 모르면 잡지 말고 전파, 잡았으면 무시하지 않기.'},
-{s:'ox',t:'ox',ch:5,q:'noexcept 함수에서 직접 throw 하면 컴파일 오류가 난다.',a:false,why:'직접 throw 는 <b>경고</b>만 (컴파일 성공). 실행하면 함수 밖으로 나가는 순간 <code>std::terminate()</code>.'},
-{s:'ox',t:'ox',ch:5,q:'catch 는 위에서부터 검사하고, 일치하는 첫 번째 블록 하나만 실행한다.',a:true,why:'일치 조건: 같은 타입 또는 public 기반 클래스. 그래서 <b>자식 catch 를 먼저</b> 써야 함.'},
-{s:'ox',t:'ox',ch:5,q:'throw 3; 은 catch (long x) 에서 잡힌다.',a:false,why:'catch 매칭에는 일반 형 변환이 없음. int 와 long 은 불일치.'},
-{s:'ox',t:'ox',ch:4,q:'std::remove 는 원소를 지워서 size() 가 줄어든다.',a:false,why:'remove 는 남길 원소를 앞으로 당기고 새 끝을 반환할 뿐, 크기 그대로. 진짜 삭제는 <code>v.erase(std::remove(...), v.end())</code>.'},
-{s:'ox',t:'ox',ch:2,q:'map 에서 m["zzz"] 를 읽기만 해도 "zzz" 가 삽입된다.',a:true,why:'없는 키는 기본값(0)으로 삽입. 존재 확인은 <code>count(k)</code> / <code>find(k) != end()</code>.'},
-{s:'ox',t:'ox',ch:4,q:'list 의 iterator 는 Random Access iterator 다.',a:false,why:'list, set, map = <b>Bidirectional</b> (<code>++ --</code> 만). array, vector, deque = Random Access.'},
-{s:'ox',t:'ox',ch:5,q:'Destructor 는 별도 표시가 없어도 기본적으로 noexcept 다.',a:true,why:'그래서 소멸자에서 throw 하면 terminate. Stack unwinding 중 두 번째 exception 도 terminate.'},
-{s:'ox',t:'ox',ch:3,q:'Template 인수 추론 때 암시적 형 변환을 고려한다.',a:false,why:'추론 시 형 변환 X → <code>Max(3, 7.2)</code> 는 T=int vs T=double 충돌로 컴파일 오류.'},
-{s:'ox',t:'ox',ch:4,q:'Function template 은 부분 특수화가 가능하다.',a:false,why:'부분 특수화는 <b>Class template 만</b>. 함수는 오버로딩으로 대체. 완전 특수화는 둘 다 가능.'},
-{s:'ox',t:'ox',ch:5,q:'unsigned int 의 overflow 는 미정의 동작이다.',a:false,why:'unsigned 는 <b>wrap around 보장</b> (<code>0u - 1</code> = 4294967295). signed int overflow 가 미정의 동작.'},
-{s:'ox',t:'ox',ch:5,q:'catch (...) 는 catch 목록 맨 앞에 둘 수 있다.',a:false,why:'<code>catch (...)</code> 는 항상 맨 마지막. 앞에 두면 컴파일 오류.'},
-{s:'ox',t:'ox',ch:5,q:'값으로 catch (catch (std::exception e)) 하면 Object slicing 이 생긴다.',a:true,why:'기반 클래스 부분만 복사 → what() 도 기반 버전. 객체는 <b>const 참조로 catch</b>.'},
-{s:'ox',t:'ox',ch:2,q:'stack 과 queue 의 기본 내부 Container 는 deque 다.',a:true,why:'Container Adapter = 기존 Container 를 감싸 인터페이스를 제한. 교체 가능: <code>std::stack&lt;int, std::vector&lt;int&gt;&gt;</code>'},
-
-// ───────── 컴파일러가 되어라 (판정)
-{s:'judge',t:'pick',ch:3,opts:V,a:'컴파일 오류',q:'판정!',code:`template <typename T>
-T Max(T x, T y) { return (x > y) ? x : y; }
-
-int main() { std::cout << Max(3, 7.2); }`,why:'T = int (3에서) vs T = double (7.2에서) 충돌. 추론 때 형 변환 X. 해결: <code>Max&lt;double&gt;(3, 7.2)</code> 또는 <code>Max(3.0, 7.2)</code>.'},
-{s:'judge',t:'pick',ch:4,opts:V,a:'컴파일 오류',q:'판정!',code:`std::list<int> lst = {1, 2, 3, 4, 5};
-auto it = lst.begin();
-it += 2;`,why:'list iterator 는 Bidirectional → <code>+ += [] &lt;</code> 없음. <code>std::advance(it, 2)</code> 나 <code>std::next(it, 2)</code> 사용.'},
-{s:'judge',t:'pick',ch:4,opts:V,a:'컴파일 오류',q:'판정!',code:`std::list<int> a = {5, 1, 4};
-std::sort(a.begin(), a.end());`,why:'std::sort 는 Random Access iterator 필요 → Instantiation 시점에 컴파일 오류. list 는 멤버 함수 <code>a.sort()</code>.'},
-{s:'judge',t:'pick',ch:3,opts:V,a:'링크 오류',q:'세 파일을 같이 빌드하면?',code:`// pair.h : 클래스 선언만
-template <typename T, typename N> class Pair {
- public: Pair(T fst, N snd); T fst() const;
-};
-// pair.cc : 멤버 함수 정의 (template)
-// main.cc
-#include "pair.h"
-int main() { Pair<int, double> p(3, 9.9); p.fst(); }`,why:'pair.cc 는 사용처가 없어 생성 X, main.cc 는 정의가 안 보여 호출만 기록 → 링킹 때 <code>undefined reference</code>. 해결: ① 헤더에 정의 ② 명시적 Instantiation <code>template class Pair&lt;int, double&gt;;</code>'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'런타임 오류 (terminate)',q:'판정!',code:`void FunC() noexcept {
-  throw std::runtime_error("Error occurs.");
-}
-int main() {
-  try { FunC(); }
-  catch (const std::runtime_error& e) { std::cout << e.what(); }
-}`,why:'직접 throw → 컴파일러는 <b>경고</b>만. 실행 시 noexcept 함수 밖으로 나가는 순간 <code>std::terminate()</code>. main 의 catch 가 일치해도 소용 X.'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'정상 실행',q:'판정!',code:`void FunC() { throw std::runtime_error("Error occurs."); }
-void FunB() noexcept {
-  try { FunC(); }
-  catch (const std::runtime_error& e) {
-    std::cout << "Handle the exception in FunB.";
-  }
-}
-int main() { FunB(); }`,why:'간접 throw 지만 noexcept 함수 <b>안에서 다 catch</b> → 오류 X, 경고 X, 정상.'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'런타임 오류 (terminate)',q:'판정!',code:`void FunC() { throw std::runtime_error("Error occurs."); }
-void FunB() noexcept {
-  try { FunC(); }
-  catch (const std::logic_error& e) { std::cout << "handled"; }
-}
-int main() { FunB(); }`,why:'runtime_error 는 logic_error 와 무관 → 안에서 못 잡음 → noexcept 밖으로 나가는 순간 terminate (간접 throw 라 경고도 X).'},
-{s:'judge',t:'pick',ch:3,opts:V,a:'컴파일 오류',q:'판정!',code:`template <typename T, int kSize>
-class Array { T arr_[kSize]; };
-
-int n = 3;
-Array<int, n> c;`,why:'기본 타입 Template 인수는 <b>컴파일 타임 상수만</b> (리터럴, constexpr). n 은 런타임 값.'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'컴파일 오류',q:'판정!',code:`try { throw 1; }
-catch (...) { std::cout << "all"; }
-catch (int e) { std::cout << "int"; }`,why:'<code>catch (...)</code> 는 항상 마지막. 앞에 두면 컴파일 오류.'},
-{s:'judge',t:'pick',ch:2,opts:V,a:'컴파일 오류',q:'판정!',code:`class Shop {
- public:
-  unsigned int Price(const std::string& name) const {
-    return products_[name];
-  }
- private:
-  std::map<std::string, unsigned int> products_;
-};`,why:'const 함수에서 <code>map[key]</code> 불가 (없으면 삽입하는 연산이라). 🔧 내 shop.h 처럼 <code>find</code> 후 <code>iter-&gt;second</code>.'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'런타임 오류 (terminate)',q:'판정!',code:`void FunA() { throw "welcome :)"; }
-int main() {
-  try { FunA(); }
-  catch (const std::string& s) { std::cout << s; }
-}`,why:'문자열 리터럴의 타입은 <code>const char*</code> → <code>catch (const std::string&amp;)</code> 와 불일치 → 아무도 못 잡음 → terminate.'},
-{s:'judge',t:'pick',ch:6,opts:V,a:'컴파일 오류',q:'판정!',code:`std::unique_ptr<int> a = std::make_unique<int>(1);
-std::unique_ptr<int> b = a;`,why:'unique_ptr 는 주인 1명, <b>복사 불가</b>. <code>std::move(a)</code> 로만 넘김.'},
-{s:'judge',t:'pick',ch:5,opts:V,a:'런타임 오류 (terminate)',q:'판정!',code:`int main() {
-  std::vector<int> v = {1, 2, 3};
-  std::cout << v.at(5);
-}`,why:'<code>at()</code> 은 범위 밖이면 <code>std::out_of_range</code> throw → 잡는 곳이 없음 → terminate. (<code>v[5]</code> 였다면 검사 X, 미정의 동작)'},
-{s:'judge',t:'pick',ch:3,opts:V,a:'컴파일 오류',q:'판정!',code:`template <typename T, int N>
-class Buf { T data_[N]; };
-
-Buf<int, 3> a;
-Buf<int, 4> b;
-a = b;`,why:'값이 다르면 다른 타입: <code>Buf&lt;int, 3&gt;</code> ≠ <code>Buf&lt;int, 4&gt;</code>.'},
-{s:'judge',t:'pick',ch:4,opts:V,a:'컴파일 오류',q:'판정!',code:`template <typename Iter>
-void MyReverse(Iter first, Iter last) {
-  while (first != last && first != --last) {
-    std::swap(*first, *last); ++first;
-  }
-}
-std::forward_list<int> f = {1, 2, 3};
-MyReverse(f.begin(), f.end());`,why:'reverse 는 Bidirectional 필요. forward_list 는 Forward → <code>operator--</code> 없음.'},
-{s:'judge',t:'pick',ch:4,opts:V,a:'컴파일 오류',q:'족보 Sort 를 고친 버전에 set 을 넣으면?',code:`template <typename It>
-void MySort(It first, It last) {
-  for (It i = first; i != last; ++i)
-    for (It j = std::next(i); j != last; ++j)
-      if (*j < *i) std::iter_swap(i, j);
-}
-std::set<int> s = {3, 1, 2};
-MySort(s.begin(), s.end());`,why:'vector, deque, list 는 됨. set 은 원소가 <b>const</b> 라 swap 불가 → 컴파일 오류 (✅ clang 으로 확인). set 은 이미 정렬돼 있음.'},
-{s:'judge',t:'pick',ch:4,opts:V,a:'컴파일 오류',q:'판정!',code:`template <typename T, typename S, typename... P>
-void Print(T x, S y, P... z) {
-  std::cout << x << y;
-  Print(z...);
-}
-int main() { Print(1, 2, 3, 4); }`,why:'4개 → Print(3, 4) → <b>Print()</b> 0개짜리가 없음 → 컴파일 오류 (✅ 확인). base case <code>void Print()</code> + <code>template&lt;typename T&gt; void Print(T)</code> 둘 다 필요.'},
-{s:'judge',t:'pick',ch:2,opts:V,a:'컴파일 오류',q:'판정!',code:`std::map<std::string, int> m = {{"a", 1}, {"b", 2}};
-auto pos = m.find("b");
-pos->first = "c";`,why:'원소 타입은 <code>pair&lt;const K, V&gt;</code> → 키(first) 변경 불가. <code>pos-&gt;second = 20;</code> 은 OK.'},
-
-// ───────── 출력 예측
-{s:'out',t:'pick',ch:3,opts:['existing 7','generated 7'],a:'existing 7',q:'(1) Max(3, 7) 의 출력은?',code:`int Max(int x, int y) { std::cout << "existing "; ... }
-template <typename T>
-T Max(T x, T y) { std::cout << "generated "; ... }
-
-std::cout << Max(3, 7);`,why:'a단계: 기존(비 Template) 함수 정확 일치.'},
-{s:'out',t:'pick',ch:3,opts:['existing 7','generated 7.2','existing 7.2','컴파일 오류'],a:'generated 7.2',q:'Max(3.8, 7.2) 의 출력은? (위와 같은 두 Max)',code:`std::cout << Max(3.8, 7.2);`,why:'기존 함수와 정확 일치 X → b단계: T = double 생성.'},
-{s:'out',t:'pick',ch:3,opts:['existing 7','generated 7.2','generated 7','컴파일 오류'],a:'existing 7',q:'Max(3.8, 7) 의 출력은? (같은 두 Max)',code:`std::cout << Max(3.8, 7);`,why:'T 추론 충돌 → Template 탈락 → c단계: 기존 함수 (double → int 표준 변환).'},
-{s:'out',t:'pick',ch:3,opts:['existing 98','generated b','existing b','컴파일 오류'],a:'generated b',q:'Max(\'a\', \'b\') 의 출력은? (같은 두 Max)',code:`std::cout << Max('a', 'b');`,why:'char → int 는 <b>승격</b>이라 정확 일치가 아님 → b단계: T = char 생성.'},
-{s:'out',t:'pick',ch:3,opts:['existing 97','generated a','컴파일 오류','existing 7'],a:'existing 97',q:'Max(\'a\', 7) 의 출력은? (같은 두 Max)',code:`std::cout << Max('a', 7);`,why:'T 추론 충돌 → c단계: 기존 함수, char → int 승격 → 97.'},
-{s:'out',t:'pick',ch:3,opts:['int','T','컴파일 오류'],a:'T',q:'Show<int>(1) 의 출력은?',code:`void Show(int x) { std::cout << "int "; }
-template <typename T>
-void Show(T x) { std::cout << "T "; }
-
-Show<int>(1);`,why:'Template 인수를 명시하면 Template 에서 생성한 함수만 후보.'},
-{s:'out',t:'pick',ch:3,opts:['int','T','컴파일 오류'],a:'T',q:'Show(\'c\') 의 출력은? (위와 같은 Show 두 개)',code:`Show('c');`,why:'char → int 는 승격 (정확 일치 X) → T = char 생성 (b단계). ⚠ 단골 함정.'},
-{s:'out',t:'pick',ch:5,opts:['fL','Lf','fE','L'],a:'fL',q:'(1) 출력은?',code:`struct T { char c; explicit T(char c) : c(c) {}
-           ~T() { std::cout << c; } };
-void F(int n) {
-  T t('f');
-  if (n == 0) throw std::out_of_range("zero");
-  if (n == 1) throw 1;
-  std::cout << "F";
-}
-try { F(0); }
-catch (const std::logic_error&) { std::cout << "L"; }
-catch (const std::exception&) { std::cout << "E"; }`,why:'소멸자 (f) 가 catch 진입 <b>전에</b> 실행. out_of_range is-a logic_error.'},
-{s:'out',t:'pick',ch:5,opts:['fall','flong','allf','terminate'],a:'fall',q:'(2) 출력은? (위와 같은 F)',code:`try { F(1); }
-catch (long) { std::cout << "long"; }
-catch (...) { std::cout << "all"; }`,why:'int 는 long 과 불일치 → <code>catch (...)</code> 가 처리.'},
-{s:'out',t:'pick',ch:5,opts:['Ff','fF','F','Fall'],a:'Ff',q:'(3) 출력은? (위와 같은 F)',code:`try { F(2); } catch (...) { std::cout << "all"; }`,why:'Exception 없이 정상 종료, 함수 끝에서 t 소멸.'},
-{s:'out',t:'pick',ch:5,opts:['finout','finexc','fin','inout'],a:'finout',q:'(4) 출력은? (위와 같은 F)',code:`try {
-  try { F(0); }
-  catch (const std::exception& e) { std::cout << "in"; throw; }
-} catch (const std::out_of_range&) { std::cout << "out"; }
-  catch (const std::exception&) { std::cout << "exc"; }`,why:'<code>throw;</code> 는 원래 객체 (out_of_range) 를 그대로 다시 throw.'},
-{s:'out',t:'pick',ch:5,opts:['finout','finexc','fin','inexc'],a:'finexc',q:'(5) 위 코드에서 throw; 대신 throw e; 라면?',code:`catch (const std::exception& e) { std::cout << "in"; throw e; }`,why:'<code>throw e;</code> 는 정적 타입 std::exception 으로 복사 (slicing) → out_of_range 와 불일치.'},
-{s:'out',t:'pick',ch:5,opts:['ctor a ctor b ctor c / dtor c dtor b dtor a / caught','ctor a ctor b ctor c / caught / dtor c dtor b dtor a','ctor a ctor b ctor c / dtor a dtor b dtor c / caught'],a:'ctor a ctor b ctor c / dtor c dtor b dtor a / caught',q:'출력 순서는?',code:`void FunC() { Tracer c("c"); throw std::runtime_error("Error occurs."); }
-void FunB() { Tracer b("b"); FunC(); }
-int main() {
-  try { Tracer a("a"); FunB(); }
-  catch (const std::exception& e) { std::cout << "caught"; }
-}`,why:'Stack unwinding: 빠져나가는 범위의 지역 객체 소멸자를 <b>생성 역순</b>으로, <b>catch 진입 전에</b> 호출. try 블록의 a 도 catch 전에 소멸.'},
-{s:'out',t:'pick',ch:4,opts:['6','6.5','5.5','컴파일 오류'],a:'6',q:'Sum(1, 2.5, 3) 의 출력은?',code:`template <typename T> T Sum(T x) { return x; }
-template <typename T, typename... Rest>
-T Sum(T x, Rest... rest) { return x + Sum(rest...); }
-
-std::cout << Sum(1, 2.5, 3);`,why:'바깥 호출의 T = int → 1 + Sum(2.5, 3) = 1 + 5.5 가 int 로 잘림 → 6.'},
-{s:'out',t:'pick',ch:4,opts:['6','6.5','7','컴파일 오류'],a:'6.5',q:'Sum(2.5, 1, 3) 의 출력은? (같은 Sum)',code:`std::cout << Sum(2.5, 1, 3);`,why:'바깥 호출의 T = double → 2.5 + Sum(1, 3) = 2.5 + 4.'},
-{s:'out',t:'pick',ch:4,opts:['4','2','3','0'],a:'4',q:'v.size() 는?',code:`std::vector<int> v = {3, 1, 3, 2};
-std::remove(v.begin(), v.end(), 3);
-std::cout << v.size();`,why:'remove 는 원소를 지우지 않음, 크기 그대로 (erase 필요).'},
-{s:'out',t:'pick',ch:5,opts:['Class1','other','컴파일 오류','terminate'],a:'other',q:'출력은?',code:`class Class1 { public: class Class2 {}; };
-
-try { throw Class1::Class2(); }
-catch (Class1&) { std::cout << "Class1"; }
-catch (...)     { std::cout << "other"; }`,why:'Class2 는 Class1 <b>안에 선언된(중첩)</b> 클래스일 뿐 상속 아님 → Class1 catch 에 안 걸림 (✅ 확인).'},
-{s:'out',t:'pick',ch:4,opts:['3','4.5','4','컴파일 오류'],a:'3',q:'출력은?',code:`std::vector<double> d = {0.5, 1.5, 2.5};
-std::cout << std::accumulate(d.begin(), d.end(), 0);`,why:'결과 타입은 init 의 타입. 0 → T = int 로 추론, 매 단계 정수로 잘림. <code>0.0</code> 을 넘겨야 4.5.'},
-{s:'out',t:'pick',ch:4,opts:['2','-5','0','5'],a:'-5',q:'Box<double*, 5>::Size() 는?',code:`template <typename T, int N = 2>
-struct Box { static int Size() { return N; } };
-template <typename T, int N>
-struct Box<T*, N> { static int Size() { return -N; } };
-template <>
-struct Box<char, 2> { static int Size() { return 0; } };`,why:'부분 특수화 Box&lt;T*, N&gt;, T = double, N = 5.'},
-{s:'out',t:'pick',ch:4,opts:['2','0','3','-2'],a:'0',q:'(같은 Box) Box<char>::Size() 는?',code:`std::cout << Box<char>::Size();`,why:'Box&lt;char&gt; 는 기본값 때문에 Box&lt;char, 2&gt; → 완전 특수화 선택.'},
-{s:'out',t:'pick',ch:4,opts:['3','0','2','-3'],a:'3',q:'(같은 Box) Box<char, 3>::Size() 는?',code:`std::cout << Box<char, 3>::Size();`,why:'Box&lt;char, 3&gt; 은 완전 특수화(char, 2)와 다름 → Primary template.'},
-{s:'out',t:'pick',ch:5,opts:['1','0','컴파일 오류'],a:'1',q:'출력은?',code:`unsigned int u = 0;
-std::cout << (u - 1 > 0);`,why:'u - 1 은 wrap around 로 4294967295, 0 보다 큼.'},
-{s:'out',t:'pick',ch:5,opts:['1','0'],a:'1',q:'출력은?',code:`std::cout << (std::numeric_limits<double>::min() > 0);`,why:'실수의 <code>min()</code> 은 가장 작은 <b>양수</b>. 가장 작은 값은 <code>lowest()</code>.'},
-{s:'out',t:'pick',ch:5,opts:['10','01','11','00'],a:'10',q:'출력은?',code:`void FunC() noexcept { }
-void FunA() { }
-std::cout << noexcept(FunC()) << noexcept(FunA());`,why:'<code>noexcept(식)</code>: 식의 throw 가능성을 컴파일 타임에 검사. FunC 는 noexcept → 1, FunA 는 아님 → 0.'},
-
-// ───────── STL · Iterator 고르기
-{s:'stl',t:'pick',ch:2,opts:['vector','deque','list','array'],a:'deque',q:'앞뒤로 넣고 빼면서 [i] 임의 접근도 필요하다. 어떤 Container?',why:'deque: 청크 구조, 양 끝 push/pop O(1) + operator[] O(1).'},
-{s:'stl',t:'pick',ch:2,opts:['vector','list','set','array'],a:'list',q:'중간 삽입·삭제가 잦다 (위치 iterator 를 이미 가짐).',why:'list: 이중 연결 리스트, 포인터 몇 개만 바꿔 O(1). 기존 iterator 유효 유지.'},
-{s:'stl',t:'pick',ch:2,opts:['set','vector','unordered_set','multiset'],a:'set',q:'중복을 제거하고 정렬된 순서로 순회하고 싶다.',why:'set: 정렬 유지(Red-Black Tree), O(log n), 중복 불허. 중복 허용은 multiset.'},
-{s:'stl',t:'pick',ch:2,opts:['map','unordered_map','vector','list'],a:'unordered_map',q:'순서는 필요 없고, 키로 빠른 단건 조회만 하면 된다.',why:'unordered_*: 해시 테이블, 평균 O(1), 순서 없음. 키에 std::hash 와 == 필요.'},
-{s:'stl',t:'pick',ch:2,opts:['priority_queue','queue','stack','deque'],a:'priority_queue',q:'우선순위가 가장 높은(큰) 것부터 꺼내야 한다.',why:'priority_queue: vector 위의 이진 힙, 기본 최대 힙(std::less), std::greater 면 최소 힙. top O(1), push/pop O(log n).'},
-{s:'stl',t:'pick',ch:2,opts:['array','vector','deque','list'],a:'array',q:'크기가 컴파일 타임에 고정이다.',why:'array: 고정 크기, 스택 배치 가능, size() 보유, at() 범위 검사.'},
-{s:'stl',t:'pick',ch:2,opts:['vector','list','deque','map'],a:'vector',q:'잘 모르겠을 때 기본 선택 / 잦은 임의 접근.',why:'vector: 연속 메모리 → 캐시 친화적, 대부분 가장 좋은 성능. 끝 삽입 분할 상환 O(1).'},
-{s:'stl',t:'pick',ch:2,opts:['stack','queue','deque','list'],a:'stack',q:'되돌리기(undo): 나중에 넣은 것부터 꺼낸다.',why:'stack = LIFO, top() 외 원소 접근 불가. 먼저 넣은 것부터면 queue (FIFO).'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Bidirectional',q:'set / map 의 iterator 종류는?',why:'list, set, map = Bidirectional (Forward + --).'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Forward',q:'unordered_map / forward_list 의 iterator 종류는?',why:'Forward: ++ == != (반복 순회 가능), 읽기·쓰기. -- 없음.'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Random Access',q:'deque 의 iterator 종류는?',why:'array, vector, deque, 포인터 = Random Access (+ - += -= &lt; &gt; &lt;= &gt;=, it[n]).'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Output','Forward','Random Access'],a:'Output',q:'std::back_inserter, ostream_iterator 는?',why:'Output: ++, 쓰기 <code>*it = x</code>. back_inserter 는 <code>*out = x</code> 를 push_back 으로 바꿈.'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Random Access',q:'std::sort 가 요구하는 최소 iterator 는?',why:'find, count = Input / min_element = Forward / reverse = Bidirectional / sort = Random Access.'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Bidirectional',q:'reverse 가 요구하는 최소 iterator 는?',why:'양 끝에서 안쪽으로 → <code>--</code> 필요 → Bidirectional.'},
-{s:'stl',t:'pick',ch:4,opts:['Input','Forward','Bidirectional','Random Access'],a:'Forward',q:'min_element 가 요구하는 최소 iterator 는?',why:'찾은 위치를 기억해야 함 → Forward.'},
-{s:'stl',t:'pick',ch:4,opts:['list, set','list 만','set 만','vector, deque'],a:'list, set',q:'족보: std::sort 를 쓸 수 없는 것을 모두 고르면? (vec, list, set, deque)',why:'sort 는 Random Access 필요. list 는 <code>lst.sort()</code>, set 은 원래 정렬돼 있음.'},
-{s:'stl',t:'pick',ch:4,opts:['std::advance / std::next','it + k','it[k]','it += k'],a:'std::advance / std::next',q:'list iterator 를 k칸 이동하는 올바른 방법은?',why:'advance(it, n): it 자체 이동 / next(it, n): 새 iterator 반환 / prev 는 Bidirectional 이상. 랜덤 액세스는 O(1), 그 외 O(n).'},
-{s:'stl',t:'pick',ch:2,opts:['기존 iterator·포인터·참조 전부 무효화','기존 iterator 그대로 유효','end() 만 무효화'],a:'기존 iterator·포인터·참조 전부 무효화',q:'vector 가 재할당되면?',why:'재할당 시 전부, insert/erase 는 해당 위치 이후 무효화. 무효화된 iterator 사용은 미정의 동작. 크기를 알면 reserve().'},
-{s:'stl',t:'pick',ch:2,opts:['false (덮어쓰지 않음)','true (덮어씀)','컴파일 오류'],a:'false (덮어쓰지 않음)',q:'이미 "a" 가 있는 map 에 m.insert({"a", 9}) 의 .second 는?',why:'insert / emplace 는 이미 있으면 아무 일 없음, 반환 pair&lt;iterator, bool&gt;. 🔧 내 AddProduct 가 이걸로 중복 검사.'},
-{s:'stl',t:'pick',ch:2,opts:['{"kiwi": 2}','{"kiwi": 1, "pear": 2}','{"pear": 2}'],a:'{"kiwi": 2}',q:'비교자가 길이(ByLength) 일 때 결과는?',code:`std::map<std::string, int, ByLength> m;
-m["kiwi"] = 1;
-m["pear"] = 2;`,why:'동등성은 <code>!comp(a, b) &amp;&amp; !comp(b, a)</code>. 길이가 같아 같은 키 → 덮어씀.'},
-
-// ───────── Template · Variadic
-{s:'tmpl',t:'pick',ch:4,opts:['void Print() 와 template<typename T> void Print(T x) 둘 다','void Print() 만','template<typename T> void Print(T x) 만','sizeof...(P) 검사만'],a:'void Print() 와 template<typename T> void Print(T x) 둘 다',q:'족보: Print(T x, S y, P... z) 가 2개씩 소비하며 재귀한다. 추가해야 할 함수는?',why:'짝수면 0개, 홀수면 1개가 남음 → base case 2개. ⚠ base case 는 재귀 Template 보다 <b>위에</b> 선언.'},
-{s:'tmpl',t:'pick',ch:4,opts:['true','false','컴파일 오류','0'],a:'true',q:'빈 pack 일 때 (xs && ...) 의 값은?',why:'&& → true, || → false, 콤마 → void(), + 등은 컴파일 오류 → 초기값 형태 <code>(0 + ... + xs)</code>.'},
-{s:'tmpl',t:'pick',ch:4,opts:['컴파일 오류','0','false'],a:'컴파일 오류',q:'빈 pack 일 때 (xs + ...) 는?',why:'초기값 없는 + fold 는 빈 pack 에서 컴파일 오류. 🔧 내 BuyMany 의 <code>(0 + ... + Price(names))</code> 에 0 을 넣은 이유.'},
-{s:'tmpl',t:'pick',ch:3,opts:['일반 정확 일치 → Template 정확 일치 → 형 변환','Template → 일반 → 형 변환','형 변환 → 일반 → Template'],a:'일반 정확 일치 → Template 정확 일치 → 형 변환',q:'Template 함수와 일반 함수의 오버로드 해결 순서는?',why:'a. 기존(비Template) 정확 일치 b. Template 정확 일치 생성 c. 일반 오버로드 해결(정확 > 승격 > 표준 변환 > 사용자 정의 변환). 한 단계에 후보 여러 개면 모호한 호출 오류.'},
-{s:'tmpl',t:'pick',ch:3,opts:['두 인수에서 추론한 T 가 다르고, 추론 때 형 변환을 안 해서','T 가 반환 타입에만 있어서','Max 에 > 연산이 없어서'],a:'두 인수에서 추론한 T 가 다르고, 추론 때 형 변환을 안 해서',q:'Max(3, 7.2) 에서 deduction 이 안 되는 이유는?',why:'T = int vs T = double 충돌. 추론 시 암시적 형 변환은 고려 X.'},
-{s:'tmpl',t:'pick',ch:3,opts:['To','From','둘 다 상관없음'],a:'To',q:'template <typename To, typename From> To Convert(From x) 에서 추론 못 하는 매개변수를 어디에 두나? (앞에 둬야 할 것)',why:'앞쪽 인수만 명시하고 나머지는 추론 가능 → 추론 불가능한 To 를 앞에. <code>Convert&lt;int&gt;(3.7)</code>'},
-{s:'tmpl',t:'pick',ch:4,opts:['P 에 의존하는 이름이 타입임을 컴파일러에게 알려주려고','P 를 특수화하려고','first_type 을 새로 만들려고'],a:'P 에 의존하는 이름이 타입임을 컴파일러에게 알려주려고',q:'typename P::first_type 에서 typename 을 붙이는 이유는?',why:'의존 이름: 컴파일러는 타입인지 정적 멤버인지 모름 → typename 으로 타입임을 명시.'},
-{s:'tmpl',t:'pick',ch:4,opts:['pack 의 원소 개수','pack 의 바이트 크기','첫 원소의 크기'],a:'pack 의 원소 개수',q:'sizeof...(Ts) 는?',why:'🔧 내 BuyMany: <code>const unsigned int name_count = sizeof...(names);</code>'},
-{s:'tmpl',t:'pick',ch:3,opts:['헤더에 정의를 전부 넣는다','명시적 Instantiation 을 한다','.cc 에 정의만 두고 아무것도 안 한다'],a:'.cc 에 정의만 두고 아무것도 안 한다',q:'Template 링크 오류를 막는 방법이 <b>아닌</b> 것은?',why:'해결 ① 헤더에 정의 (모든 타입 OK, 구현 노출·컴파일 느림) ② 명시적 Instantiation (구현 은닉, 나열한 타입만). 🔧 내 storage.h, shop.h 가 헤더에 전부 있는 이유.'},
-{s:'tmpl',t:'pick',ch:4,opts:['가장 구체적인 정의','Primary template','먼저 선언된 정의'],a:'가장 구체적인 정의',q:'여러 특수화가 맞으면 어떤 정의를 고르나?',why:'구체성이 같은 후보가 여럿이면 모호한 사용 → 컴파일 오류.'},
-{s:'tmpl',t:'pick',ch:4,opts:['PairArray2<>','PairArray2','PairArray2<,>'],a:'PairArray2<>',q:'모든 Template 인수가 기본값일 때 올바른 사용은?',why:'기본값이 있는 매개변수는 목록 끝에. 모두 생략해도 <code>&lt;&gt;</code> 는 필요. 중간만 생략 불가.'},
-
-// ───────── Exception
-{s:'exc',t:'pick',ch:5,opts:['logic_error','runtime_error','bad_alloc','exception 만'],a:'logic_error',q:'std::out_of_range 의 부모는?',why:'logic_error 계열 (미리 검사로 막을 수 있음): out_of_range, invalid_argument, length_error.'},
-{s:'exc',t:'pick',ch:5,opts:['runtime_error','logic_error','bad_cast'],a:'runtime_error',q:'std::overflow_error 의 부모는?',why:'runtime_error 계열 (예측 어려움): overflow_error, system_error(ios_base::failure 가 이 아래).'},
-{s:'exc',t:'pick',ch:5,opts:['못 잡는다','잡는다'],a:'못 잡는다',q:'🔧 내 inventory_storage.cc: try 안에서 throw std::runtime_error("Duplicate item"); 이 바로 아래 catch (const std::ios_base::failure&) 에 잡힐까?',why:'ios_base::failure 는 runtime_error 의 <b>자식</b>이지 부모가 아님 → 안 걸리고 함수 밖으로 전파 (✅ 확인).'},
-{s:'exc',t:'pick',ch:5,opts:['std::terminate() 로 종료','catch (...) 가 잡음','무시하고 계속'],a:'std::terminate() 로 종료',q:'Stack unwinding 중에 소멸자에서 또 exception 이 나면?',why:'동시에 두 Exception 을 처리할 방법 X → terminate. 그래서 Destructor 는 throw X (기본 noexcept).'},
-{s:'exc',t:'pick',ch:5,opts:['catch (...) 로 잡았을 때','main 까지 맞는 catch 가 없을 때','noexcept 함수 밖으로 exception 이 나갈 때','처리 중인 exception 없이 throw; 할 때'],a:'catch (...) 로 잡았을 때',q:'std::terminate() 가 불리는 경우가 <b>아닌</b> 것은?',why:'terminate: ① 일치하는 catch 없음 ② unwinding 중 또 exception ③ noexcept 밖으로 나감 ④ 처리 중인 것 없이 <code>throw;</code>. 기본 동작 std::abort().'},
-{s:'exc',t:'pick',ch:5,opts:['v[5] 를 v.at(5) 로 바꾸고 catch (const std::out_of_range& e)','v[5] 그대로 두고 catch (...)','v[5] 를 try 밖으로'],a:'v[5] 를 v.at(5) 로 바꾸고 catch (const std::out_of_range& e)',q:'족보 고치기: 범위 밖 v[5] 를 catch 로 안전하게 만들려면?',code:`std::vector<int> v = {1, 2, 3};
-try { std::cout << v[5]; } catch (...) { }`,why:'<code>[]</code> 는 검사 X(미정의 동작) → throw 가 안 생김. <code>at()</code> 으로 바꿔야 out_of_range throw, const 참조로 catch.'},
-{s:'exc',t:'pick',ch:5,opts:['x > max - y','x + y > max','x + y < x'],a:'x > max - y',q:'int 덧셈 overflow 를 더하기 전에 검사하는 올바른 식은? (x, y > 0)',why:'<code>x + y &gt; max</code> 는 이미 넘친 뒤(미정의 동작). 🔧 내 CheckedAdd: <code>num1 &gt; max_value - num2</code>.'},
-{s:'exc',t:'pick',ch:5,opts:['EarnGold 에서 예외가 나도 storage 가 그대로라서','빠르게 하려고','순서는 상관없음'],a:'EarnGold 에서 예외가 나도 storage 가 그대로라서',q:'🔧 내 Shop::Sell 이 EarnGold 를 먼저, storage.Remove 를 나중에 하는 이유는?',why:'throw 가능한 일을 먼저 → 실패해도 상태 변화 없음. Load 도 임시 Inventory 에 먼저 읽고 성공하면 std::move 로 교체.'},
-{s:'exc',t:'pick',ch:5,opts:['원래 객체 그대로 다시 throw','정적 타입으로 복사해서 throw','컴파일 오류'],a:'원래 객체 그대로 다시 throw',q:'catch 블록 안의 throw; 는?',why:'<code>throw;</code> = 원본, <code>throw e;</code> = 정적 타입으로 복사 (slicing). 다시 던질 땐 항상 <code>throw;</code>.'},
-{s:'exc',t:'pick',ch:5,opts:['ShopException, runtime_error, exception 으로 다 잡힘','ProductNotFoundException 으로만 잡힘','runtime_error 로는 안 잡힘'],a:'ShopException, runtime_error, exception 으로 다 잡힘',q:'🔧 내 shop_exception.h: ProductNotFoundException 은 어떤 catch 로 잡힐까?',why:'ShopException : public std::runtime_error ← ProductNotFoundException. 부모 타입 catch 로 다 잡힘. 여러 개 쓸 땐 자식부터.'},
-{s:'exc',t:'pick',ch:5,opts:['Exception 으로 알린다','반환값으로 알린다','로그만 남긴다'],a:'Exception 으로 알린다',q:'Constructor 가 실패하면?',why:'반환값이 없는 Constructor 의 유일한 오류 전달 수단. 🔧 내 Game 생성자: player 가 nullptr 이면 <code>throw std::invalid_argument</code>.'},
-{s:'exc',t:'pick',ch:5,opts:['Saturation','Wrap around','Exception'],a:'Saturation',q:'overflow 가 나면 max (경계값) 에 고정하는 전략은?',why:'Wrap around = 반대편 끝부터 / Saturation = 경계값 고정 (오디오 클리핑) / Exception = 처리는 호출자가 결정 (금액 계산).'},
-
-
-// ───────── Modern C++ (13·14강)
-{s:'mod',t:'pick',ch:6,opts:['std::move 로 넘긴다','복사한다','.get() 을 넘긴다'],a:'std::move 로 넘긴다',q:'unique_ptr 의 소유권을 넘기려면?',why:'주인 1명, 복사 불가. 🔧 내 Game: unique_ptr 받아 std::move → shared_ptr 로 보관.'},
-{s:'mod',t:'pick',ch:6,opts:['lock()','->','get()'],a:'lock()',q:'weak_ptr 가 가리키는 객체를 쓰려면?',why:'lock() → 살아있으면 shared_ptr, 없으면 nullptr. 🔧 내 GameCharacter::target_ 이 weak_ptr, <code>target_.lock()</code> 으로 확인.'},
-{s:'mod',t:'pick',ch:6,opts:['2','3','1'],a:'2',q:'shared_ptr p, q 두 개 + weak_ptr w 하나가 같은 객체를 가리킨다. use_count 는?',why:'weak_ptr 는 주인이 아니라서 세지 않음.'},
-{s:'mod',t:'pick',ch:6,opts:['weak_ptr','unique_ptr','raw 포인터'],a:'weak_ptr',q:'shared_ptr 순환 참조를 끊는 것은?',why:'weak_ptr: 주인 아님(count 안 셈), 순환 참조 해결.'},
-{s:'mod',t:'pick',ch:6,opts:['Copy constructor','Move constructor','둘 다 아님'],a:'Move constructor',q:'T b = std::move(a); 가 부르는 것은?',why:'std::move 는 rvalue 로 <b>캐스팅만</b>. lvalue → copy, std::move(x) → move, const T&amp;&amp; → copy.'},
-{s:'mod',t:'pick',ch:6,opts:['copy 를 쓴다','move 를 쓴다','컴파일 오류'],a:'copy 를 쓴다',q:'move 생성자가 noexcept 가 아니면 vector 가 재할당할 때?',why:'그래서 move 생성자에는 가능하면 항상 noexcept.'},
-{s:'mod',t:'pick',ch:6,opts:['Lambda 생성 시점의 값 복사','항상 최신 값 참조','컴파일 오류'],a:'Lambda 생성 시점의 값 복사',q:'[x] (값 캡처) 는?',why:'[x] 값 / [&amp;x] 참조 / [=] [&amp;] / mutable 이면 복사본 수정 가능 / 참조 캡처한 지역변수가 사라지면 dangling.'},
-{s:'mod',t:'pick',ch:6,opts:['Rule of Zero','Rule of Five','Rule of Three'],a:'Rule of Zero',q:'RAII 멤버만 써서 특수 멤버 함수를 하나도 안 쓰는 것은?',why:'Rule of Five = 소멸자, 복사 생성/대입, 이동 생성/대입.'},
+// 자동 생성 (prep.py). 손으로 고치지 말 것
+const V=["정상 실행", "컴파일 오류", "링크 오류", "런타임 오류 (terminate)"];
+const Q=[
+{"s": "ox", "t": "ox", "ch": 0, "q": "Set은 순서 있고 중복 없다.", "a": true, "why": "set 은 키 <b>정렬</b> 순서로 유지 + 중복 불허. ⚠ \"넣은 순서\"는 유지 안 됨."},
+{"s": "ox", "t": "ox", "ch": 3, "q": "static dispatch는 compile time polymorphism이다.", "a": true, "why": "오버로딩·Template = 컴파일 타임(static dispatch). virtual = 런타임(dynamic dispatch)."},
+{"s": "ox", "t": "ox", "ch": 1, "q": "link 에러는 컴파일 시점에 발생한다.", "a": false, "why": "컴파일(.cc → .o)이 다 끝난 뒤 <b>링킹</b> 단계에서 발생 (undefined reference)."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "throw 할 수 있는 exception은 상속받은 것만 가능하다.", "a": false, "why": "<code>throw 42;</code> <code>throw 'h';</code> <code>throw \"hi\";</code> 다 됨. 표준 exception 상속은 <b>권장</b>일 뿐."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "Exception은 무조건 잡는 것이 좋다.", "a": false, "why": "<b>처리할 수 있는 곳에서만</b> catch. 처리 방법을 모르면 잡지 말고 전파, 잡았으면 무시하지 않기."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "noexcept 함수에서 직접 throw 하면 컴파일 오류가 난다.", "a": false, "why": "직접 throw 는 <b>경고</b>만 (컴파일 성공). 실행하면 함수 밖으로 나가는 순간 <code>std::terminate()</code>."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "catch 는 위에서부터 검사하고, 일치하는 첫 번째 블록 하나만 실행한다.", "a": true, "why": "일치 조건: 같은 타입 또는 public 기반 클래스. 그래서 <b>자식 catch 를 먼저</b> 써야 함."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "throw 3; 은 catch (long x) 에서 잡힌다.", "a": false, "why": "catch 매칭에는 일반 형 변환이 없음. int 와 long 은 불일치."},
+{"s": "ox", "t": "ox", "ch": 4, "q": "std::remove 는 원소를 지워서 size() 가 줄어든다.", "a": false, "why": "remove 는 남길 원소를 앞으로 당기고 새 끝을 반환할 뿐, 크기 그대로. 진짜 삭제는 <code>v.erase(std::remove(...), v.end())</code>."},
+{"s": "ox", "t": "ox", "ch": 2, "q": "map 에서 m[\"zzz\"] 를 읽기만 해도 \"zzz\" 가 삽입된다.", "a": true, "why": "없는 키는 기본값(0)으로 삽입. 존재 확인은 <code>count(k)</code> / <code>find(k) != end()</code>."},
+{"s": "ox", "t": "ox", "ch": 4, "q": "list 의 iterator 는 Random Access iterator 다.", "a": false, "why": "list, set, map = <b>Bidirectional</b> (<code>++ --</code> 만). array, vector, deque = Random Access."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "Destructor 는 별도 표시가 없어도 기본적으로 noexcept 다.", "a": true, "why": "그래서 소멸자에서 throw 하면 terminate. Stack unwinding 중 두 번째 exception 도 terminate."},
+{"s": "ox", "t": "ox", "ch": 3, "q": "Template 인수 추론 때 암시적 형 변환을 고려한다.", "a": false, "why": "추론 시 형 변환 X → <code>Max(3, 7.2)</code> 는 T=int vs T=double 충돌로 컴파일 오류."},
+{"s": "ox", "t": "ox", "ch": 4, "q": "Function template 은 부분 특수화가 가능하다.", "a": false, "why": "부분 특수화는 <b>Class template 만</b>. 함수는 오버로딩으로 대체. 완전 특수화는 둘 다 가능."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "unsigned int 의 overflow 는 미정의 동작이다.", "a": false, "why": "unsigned 는 <b>wrap around 보장</b> (<code>0u - 1</code> = 4294967295). signed int overflow 가 미정의 동작."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "catch (...) 는 catch 목록 맨 앞에 둘 수 있다.", "a": false, "why": "<code>catch (...)</code> 는 항상 맨 마지막. 앞에 두면 컴파일 오류."},
+{"s": "ox", "t": "ox", "ch": 5, "q": "값으로 catch (catch (std::exception e)) 하면 Object slicing 이 생긴다.", "a": true, "why": "기반 클래스 부분만 복사 → what() 도 기반 버전. 객체는 <b>const 참조로 catch</b>."},
+{"s": "ox", "t": "ox", "ch": 2, "q": "stack 과 queue 의 기본 내부 Container 는 deque 다.", "a": true, "why": "Container Adapter = 기존 Container 를 감싸 인터페이스를 제한. 교체 가능: <code>std::stack&lt;int, std::vector&lt;int&gt;&gt;</code>"},
+{"s": "judge", "t": "pick", "ch": 3, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "T = int (3에서) vs T = double (7.2에서) 충돌. 추론 때 형 변환 X. 해결: <code>Max&lt;double&gt;(3, 7.2)</code> 또는 <code>Max(3.0, 7.2)</code>.", "code": "#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() {\n  std::cout << Max(3, 7.2);\n}"},
+{"s": "judge", "t": "pick", "ch": 4, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "list iterator 는 Bidirectional → <code>+ += [] &lt;</code> 없음. <code>std::advance(it, 2)</code> 나 <code>std::next(it, 2)</code> 사용.", "code": "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> lst = {1, 2, 3, 4, 5};\n  auto it = lst.begin();\n  it += 2;\n  std::cout << *it;\n}"},
+{"s": "judge", "t": "pick", "ch": 4, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "std::sort 는 Random Access iterator 필요 → Instantiation 시점에 컴파일 오류. list 는 멤버 함수 <code>a.sort()</code>.", "code": "#include <iostream>\n#include <list>\n#include <algorithm>\n\nint main() {\n  std::list<int> a = {5, 1, 4};\n  std::sort(a.begin(), a.end());\n  for (int x : a) std::cout << x;\n}"},
+{"s": "judge", "t": "pick", "ch": 3, "opts": "V", "a": "링크 오류", "q": "세 파일을 같이 빌드하면?", "why": "pair.cc 는 사용처가 없어 생성 X, main.cc 는 정의가 안 보여 호출만 기록 → 링킹 때 <code>undefined reference</code>. 해결: ① 헤더에 정의 ② 명시적 Instantiation <code>template class Pair&lt;int, double&gt;;</code>", "code": "// ===== pair.h =====\ntemplate <typename T, typename N>\nclass Pair {\n public:\n  Pair(T fst, N snd);\n  T fst() const;\n private:\n  T fst_;\n  N snd_;\n};\n\n// ===== pair.cc =====\n#include \"pair.h\"\n\ntemplate <typename T, typename N>\nPair<T, N>::Pair(T fst, N snd) : fst_(fst), snd_(snd) {}\n\ntemplate <typename T, typename N>\nT Pair<T, N>::fst() const { return fst_; }\n\n// ===== main.cc =====\n#include <iostream>\n#include \"pair.h\"\n\nint main() {\n  Pair<int, double> p(3, 9.9);\n  std::cout << p.fst();\n}"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "런타임 오류 (terminate)", "q": "판정!", "why": "직접 throw → 컴파일러는 <b>경고</b>만. 실행 시 noexcept 함수 밖으로 나가는 순간 <code>std::terminate()</code>. main 의 catch 가 일치해도 소용 X.", "code": "#include <iostream>\n#include <stdexcept>\n\nvoid FunC() noexcept {\n  throw std::runtime_error(\"Error occurs.\");\n}\n\nint main() {\n  try { FunC(); }\n  catch (const std::runtime_error& e) { std::cout << e.what(); }\n}"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "정상 실행", "q": "판정!", "why": "간접 throw 지만 noexcept 함수 <b>안에서 다 catch</b> → 오류 X, 경고 X, 정상.", "code": "#include <iostream>\n#include <stdexcept>\n\nvoid FunC() { throw std::runtime_error(\"Error occurs.\"); }\n\nvoid FunB() noexcept {\n  try { FunC(); }\n  catch (const std::runtime_error& e) {\n    std::cout << \"Handle the exception in FunB.\";\n  }\n}\n\nint main() { FunB(); }"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "런타임 오류 (terminate)", "q": "판정!", "why": "runtime_error 는 logic_error 와 무관 → 안에서 못 잡음 → noexcept 밖으로 나가는 순간 terminate (간접 throw 라 경고도 X).", "code": "#include <iostream>\n#include <stdexcept>\n\nvoid FunC() { throw std::runtime_error(\"Error occurs.\"); }\n\nvoid FunB() noexcept {\n  try { FunC(); }\n  catch (const std::logic_error& e) { std::cout << \"handled\"; }\n}\n\nint main() { FunB(); }"},
+{"s": "judge", "t": "pick", "ch": 3, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "기본 타입 Template 인수는 <b>컴파일 타임 상수만</b> (리터럴, constexpr). n 은 런타임 값.", "code": "#include <iostream>\n\ntemplate <typename T, int kSize>\nclass Array {\n public:\n  int size() const { return kSize; }\n private:\n  T arr_[kSize];\n};\n\nint main() {\n  int n = 3;\n  Array<int, n> c;\n  std::cout << c.size();\n}"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "<code>catch (...)</code> 는 항상 마지막. 앞에 두면 컴파일 오류.", "code": "#include <iostream>\n\nint main() {\n  try { throw 1; }\n  catch (...) { std::cout << \"all\"; }\n  catch (int e) { std::cout << \"int\"; }\n}"},
+{"s": "judge", "t": "pick", "ch": 2, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "const 함수에서 <code>map[key]</code> 불가 (없으면 삽입하는 연산이라). 🔧 내 shop.h 처럼 <code>find</code> 후 <code>iter-&gt;second</code>.", "code": "#include <iostream>\n#include <string>\n#include <map>\n\nclass Shop {\n public:\n  void Add(const std::string& name, unsigned int price) {\n    products_[name] = price;\n  }\n  unsigned int Price(const std::string& name) const {\n    return products_[name];\n  }\n private:\n  std::map<std::string, unsigned int> products_;\n};\n\nint main() {\n  Shop shop;\n  shop.Add(\"potion\", 100);\n  std::cout << shop.Price(\"potion\");\n}"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "런타임 오류 (terminate)", "q": "판정!", "why": "문자열 리터럴의 타입은 <code>const char*</code> → <code>catch (const std::string&amp;)</code> 와 불일치 → 아무도 못 잡음 → terminate.", "code": "#include <iostream>\n#include <string>\n\nvoid FunA() { throw \"welcome :)\"; }\n\nint main() {\n  try { FunA(); }\n  catch (const std::string& s) { std::cout << s; }\n}"},
+{"s": "judge", "t": "pick", "ch": 6, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "unique_ptr 는 주인 1명, <b>복사 불가</b>. <code>std::move(a)</code> 로만 넘김.", "code": "#include <iostream>\n#include <memory>\n\nint main() {\n  std::unique_ptr<int> a = std::make_unique<int>(1);\n  std::unique_ptr<int> b = a;\n  std::cout << *b;\n}"},
+{"s": "judge", "t": "pick", "ch": 5, "opts": "V", "a": "런타임 오류 (terminate)", "q": "판정!", "why": "<code>at()</code> 은 범위 밖이면 <code>std::out_of_range</code> throw → 잡는 곳이 없음 → terminate. (<code>v[5]</code> 였다면 검사 X, 미정의 동작)", "code": "#include <iostream>\n#include <vector>\n\nint main() {\n  std::vector<int> v = {1, 2, 3};\n  std::cout << v.at(5);\n}"},
+{"s": "judge", "t": "pick", "ch": 3, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "값이 다르면 다른 타입: <code>Buf&lt;int, 3&gt;</code> ≠ <code>Buf&lt;int, 4&gt;</code>.", "code": "template <typename T, int N>\nclass Buf {\n public:\n  T data_[N];\n};\n\nint main() {\n  Buf<int, 3> a;\n  Buf<int, 4> b;\n  a = b;\n}"},
+{"s": "judge", "t": "pick", "ch": 4, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "reverse 는 Bidirectional 필요. forward_list 는 Forward → <code>operator--</code> 없음.", "code": "#include <forward_list>\n#include <utility>\n\ntemplate <typename Iter>\nvoid MyReverse(Iter first, Iter last) {\n  while (first != last && first != --last) {\n    std::swap(*first, *last);\n    ++first;\n  }\n}\n\nint main() {\n  std::forward_list<int> f = {1, 2, 3};\n  MyReverse(f.begin(), f.end());\n}"},
+{"s": "judge", "t": "pick", "ch": 4, "opts": "V", "a": "컴파일 오류", "q": "기출 Sort 를 고친 버전(Forward iterator 만 씀)에 set 을 넣으면?", "why": "vector, deque, list 는 됨. set 은 원소가 <b>const</b> 라 swap 불가 → 컴파일 오류 (✅ clang 으로 확인). set 은 이미 정렬돼 있음.", "code": "#include <set>\n#include <algorithm>\n#include <iterator>\n\ntemplate <typename It>\nvoid MySort(It first, It last) {\n  for (It i = first; i != last; ++i)\n    for (It j = std::next(i); j != last; ++j)\n      if (*j < *i) std::iter_swap(i, j);\n}\n\nint main() {\n  std::set<int> s = {3, 1, 2};\n  MySort(s.begin(), s.end());\n}"},
+{"s": "judge", "t": "pick", "ch": 4, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "4개 → Print(3, 4) → <b>Print()</b> 0개짜리가 없음 → 컴파일 오류 (✅ 확인). base case <code>void Print()</code> + <code>template&lt;typename T&gt; void Print(T)</code> 둘 다 필요.", "code": "#include <iostream>\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4); }"},
+{"s": "judge", "t": "pick", "ch": 2, "opts": "V", "a": "컴파일 오류", "q": "판정!", "why": "원소 타입은 <code>pair&lt;const K, V&gt;</code> → 키(first) 변경 불가. <code>pos-&gt;second = 20;</code> 은 OK.", "code": "#include <string>\n#include <map>\n\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}, {\"b\", 2}};\n  auto pos = m.find(\"b\");\n  pos->first = \"c\";\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["existing 7", "generated 7"], "a": "existing 7", "q": "출력은?", "why": "a단계: 기존(비 Template) 함수 정확 일치.", "code": "#include <iostream>\n\nint Max(int x, int y) {\n  std::cout << \"existing \";\n  return (x > y) ? x : y;\n}\n\ntemplate <typename T>\nT Max(T x, T y) {\n  std::cout << \"generated \";\n  return (x > y) ? x : y;\n}\n\nint main() {\n  std::cout << Max(3, 7);\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["existing 7", "generated 7.2", "existing 7.2", "컴파일 오류"], "a": "generated 7.2", "q": "출력은?", "why": "기존 함수와 정확 일치 X → b단계: T = double 생성.", "code": "#include <iostream>\n\nint Max(int x, int y) {\n  std::cout << \"existing \";\n  return (x > y) ? x : y;\n}\n\ntemplate <typename T>\nT Max(T x, T y) {\n  std::cout << \"generated \";\n  return (x > y) ? x : y;\n}\n\nint main() {\n  std::cout << Max(3.8, 7.2);\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["existing 7", "generated 7.2", "generated 7", "컴파일 오류"], "a": "existing 7", "q": "출력은?", "why": "T 추론 충돌 → Template 탈락 → c단계: 기존 함수 (double → int 표준 변환).", "code": "#include <iostream>\n\nint Max(int x, int y) {\n  std::cout << \"existing \";\n  return (x > y) ? x : y;\n}\n\ntemplate <typename T>\nT Max(T x, T y) {\n  std::cout << \"generated \";\n  return (x > y) ? x : y;\n}\n\nint main() {\n  std::cout << Max(3.8, 7);\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["existing 98", "generated b", "existing b", "컴파일 오류"], "a": "generated b", "q": "출력은?", "why": "char → int 는 <b>승격</b>이라 정확 일치가 아님 → b단계: T = char 생성.", "code": "#include <iostream>\n\nint Max(int x, int y) {\n  std::cout << \"existing \";\n  return (x > y) ? x : y;\n}\n\ntemplate <typename T>\nT Max(T x, T y) {\n  std::cout << \"generated \";\n  return (x > y) ? x : y;\n}\n\nint main() {\n  std::cout << Max('a', 'b');\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["existing 97", "generated a", "컴파일 오류", "existing 7"], "a": "existing 97", "q": "출력은?", "why": "T 추론 충돌 → c단계: 기존 함수, char → int 승격 → 97.", "code": "#include <iostream>\n\nint Max(int x, int y) {\n  std::cout << \"existing \";\n  return (x > y) ? x : y;\n}\n\ntemplate <typename T>\nT Max(T x, T y) {\n  std::cout << \"generated \";\n  return (x > y) ? x : y;\n}\n\nint main() {\n  std::cout << Max('a', 7);\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["int", "T", "컴파일 오류"], "a": "T", "q": "출력은?", "why": "Template 인수를 명시하면 Template 에서 생성한 함수만 후보.", "code": "#include <iostream>\n\nvoid Show(int x) { std::cout << \"int \"; }\n\ntemplate <typename T>\nvoid Show(T x) { std::cout << \"T \"; }\n\nint main() {\n  Show<int>(1);\n}"},
+{"s": "out", "t": "pick", "ch": 3, "opts": ["int", "T", "컴파일 오류"], "a": "T", "q": "출력은?", "why": "char → int 는 승격 (정확 일치 X) → T = char 생성 (b단계). ⚠ 단골 함정.", "code": "#include <iostream>\n\nvoid Show(int x) { std::cout << \"int \"; }\n\ntemplate <typename T>\nvoid Show(T x) { std::cout << \"T \"; }\n\nint main() {\n  Show('c');\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["fL", "Lf", "fE", "L"], "a": "fL", "q": "출력은?", "why": "소멸자 (f) 가 catch 진입 <b>전에</b> 실행. out_of_range is-a logic_error.", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nstruct T {\n  char c;\n  explicit T(char c) : c(c) {}\n  ~T() { std::cout << c; }\n};\n\nvoid F(int n) {\n  T t('f');\n  if (n == 0) throw std::out_of_range(\"zero\");\n  if (n == 1) throw 1;\n  std::cout << \"F\";\n}\n\nint main() {\n  try { F(0); }\n  catch (const std::logic_error&) { std::cout << \"L\"; }\n  catch (const std::exception&) { std::cout << \"E\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["fall", "flong", "allf", "terminate"], "a": "fall", "q": "출력은?", "why": "int 는 long 과 불일치 → <code>catch (...)</code> 가 처리.", "code": "#include <iostream>\n#include <stdexcept>\n\nstruct T {\n  char c;\n  explicit T(char c) : c(c) {}\n  ~T() { std::cout << c; }\n};\n\nvoid F(int n) {\n  T t('f');\n  if (n == 0) throw std::out_of_range(\"zero\");\n  if (n == 1) throw 1;\n  std::cout << \"F\";\n}\n\nint main() {\n  try { F(1); }\n  catch (long) { std::cout << \"long\"; }\n  catch (...) { std::cout << \"all\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["Ff", "fF", "F", "Fall"], "a": "Ff", "q": "출력은?", "why": "Exception 없이 정상 종료, 함수 끝에서 t 소멸.", "code": "#include <iostream>\n#include <stdexcept>\n\nstruct T {\n  char c;\n  explicit T(char c) : c(c) {}\n  ~T() { std::cout << c; }\n};\n\nvoid F(int n) {\n  T t('f');\n  if (n == 0) throw std::out_of_range(\"zero\");\n  if (n == 1) throw 1;\n  std::cout << \"F\";\n}\n\nint main() {\n  try { F(2); }\n  catch (...) { std::cout << \"all\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["finout", "finexc", "fin", "inout"], "a": "finout", "q": "출력은?", "why": "<code>throw;</code> 는 원래 객체 (out_of_range) 를 그대로 다시 throw.", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nstruct T {\n  char c;\n  explicit T(char c) : c(c) {}\n  ~T() { std::cout << c; }\n};\n\nvoid F(int n) {\n  T t('f');\n  if (n == 0) throw std::out_of_range(\"zero\");\n  if (n == 1) throw 1;\n  std::cout << \"F\";\n}\n\nint main() {\n  try {\n    try { F(0); }\n    catch (const std::exception& e) { std::cout << \"in\"; throw; }\n  }\n  catch (const std::out_of_range&) { std::cout << \"out\"; }\n  catch (const std::exception&) { std::cout << \"exc\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["finout", "finexc", "fin", "inexc"], "a": "finexc", "q": "출력은? (throw; 가 아니라 throw e; 인 것에 주의)", "why": "<code>throw e;</code> 는 정적 타입 std::exception 으로 복사 (slicing) → out_of_range 와 불일치.", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nstruct T {\n  char c;\n  explicit T(char c) : c(c) {}\n  ~T() { std::cout << c; }\n};\n\nvoid F(int n) {\n  T t('f');\n  if (n == 0) throw std::out_of_range(\"zero\");\n  if (n == 1) throw 1;\n  std::cout << \"F\";\n}\n\nint main() {\n  try {\n    try { F(0); }\n    catch (const std::exception& e) { std::cout << \"in\"; throw e; }\n  }\n  catch (const std::out_of_range&) { std::cout << \"out\"; }\n  catch (const std::exception&) { std::cout << \"exc\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["ctor a ctor b ctor c dtor c dtor b dtor a caught", "ctor a ctor b ctor c caught dtor c dtor b dtor a", "ctor a ctor b ctor c dtor a dtor b dtor c caught"], "a": "ctor a ctor b ctor c dtor c dtor b dtor a caught", "q": "출력은?", "why": "Stack unwinding: 빠져나가는 범위의 지역 객체 소멸자를 <b>생성 역순</b>으로, <b>catch 진입 전에</b> 호출. try 블록의 a 도 catch 전에 소멸.", "code": "#include <iostream>\n#include <string>\n#include <stdexcept>\n#include <exception>\n\nstruct Tracer {\n  std::string name;\n  explicit Tracer(const std::string& n) : name(n) {\n    std::cout << \"ctor \" << name << \" \";\n  }\n  ~Tracer() { std::cout << \"dtor \" << name << \" \"; }\n};\n\nvoid FunC() {\n  Tracer c(\"c\");\n  throw std::runtime_error(\"Error occurs.\");\n}\nvoid FunB() {\n  Tracer b(\"b\");\n  FunC();\n}\n\nint main() {\n  try {\n    Tracer a(\"a\");\n    FunB();\n  }\n  catch (const std::exception& e) { std::cout << \"caught\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["6", "6.5", "5.5", "컴파일 오류"], "a": "6", "q": "출력은?", "why": "바깥 호출의 T = int → 1 + Sum(2.5, 3) = 1 + 5.5 가 int 로 잘림 → 6.", "code": "#include <iostream>\n\ntemplate <typename T>\nT Sum(T x) { return x; }\n\ntemplate <typename T, typename... Rest>\nT Sum(T x, Rest... rest) { return x + Sum(rest...); }\n\nint main() {\n  std::cout << Sum(1, 2.5, 3);\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["6", "6.5", "7", "컴파일 오류"], "a": "6.5", "q": "출력은?", "why": "바깥 호출의 T = double → 2.5 + Sum(1, 3) = 2.5 + 4.", "code": "#include <iostream>\n\ntemplate <typename T>\nT Sum(T x) { return x; }\n\ntemplate <typename T, typename... Rest>\nT Sum(T x, Rest... rest) { return x + Sum(rest...); }\n\nint main() {\n  std::cout << Sum(2.5, 1, 3);\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["4", "2", "3", "0"], "a": "4", "q": "출력은?", "why": "remove 는 원소를 지우지 않음, 크기 그대로 (erase 필요).", "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n  std::vector<int> v = {3, 1, 3, 2};\n  std::remove(v.begin(), v.end(), 3);\n  std::cout << v.size();\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["Class1", "other", "컴파일 오류", "terminate"], "a": "other", "q": "출력은?", "why": "Class2 는 Class1 <b>안에 선언된(중첩)</b> 클래스일 뿐 상속 아님 → Class1 catch 에 안 걸림 (✅ 확인).", "code": "#include <iostream>\n\nclass Class1 {\n public:\n  class Class2 {};\n};\n\nint main() {\n  try { throw Class1::Class2(); }\n  catch (Class1&) { std::cout << \"Class1\"; }\n  catch (...) { std::cout << \"other\"; }\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["3", "4.5", "4", "컴파일 오류"], "a": "3", "q": "출력은?", "why": "결과 타입은 init 의 타입. 0 → T = int 로 추론, 매 단계 정수로 잘림. <code>0.0</code> 을 넘겨야 4.5.", "code": "#include <iostream>\n#include <vector>\n#include <numeric>\n\nint main() {\n  std::vector<double> d = {0.5, 1.5, 2.5};\n  std::cout << std::accumulate(d.begin(), d.end(), 0);\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["2", "-5", "0", "5"], "a": "-5", "q": "출력은?", "why": "부분 특수화 Box&lt;T*, N&gt;, T = double, N = 5.", "code": "#include <iostream>\n\ntemplate <typename T, int N = 2>\nstruct Box { static int Size() { return N; } };\n\ntemplate <typename T, int N>\nstruct Box<T*, N> { static int Size() { return -N; } };\n\ntemplate <>\nstruct Box<char, 2> { static int Size() { return 0; } };\n\nint main() {\n  std::cout << Box<double*, 5>::Size();\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["2", "0", "3", "-2"], "a": "0", "q": "출력은?", "why": "Box&lt;char&gt; 는 기본값 때문에 Box&lt;char, 2&gt; → 완전 특수화 선택.", "code": "#include <iostream>\n\ntemplate <typename T, int N = 2>\nstruct Box { static int Size() { return N; } };\n\ntemplate <typename T, int N>\nstruct Box<T*, N> { static int Size() { return -N; } };\n\ntemplate <>\nstruct Box<char, 2> { static int Size() { return 0; } };\n\nint main() {\n  std::cout << Box<char>::Size();\n}"},
+{"s": "out", "t": "pick", "ch": 4, "opts": ["3", "0", "2", "-3"], "a": "3", "q": "출력은?", "why": "Box&lt;char, 3&gt; 은 완전 특수화(char, 2)와 다름 → Primary template.", "code": "#include <iostream>\n\ntemplate <typename T, int N = 2>\nstruct Box { static int Size() { return N; } };\n\ntemplate <typename T, int N>\nstruct Box<T*, N> { static int Size() { return -N; } };\n\ntemplate <>\nstruct Box<char, 2> { static int Size() { return 0; } };\n\nint main() {\n  std::cout << Box<char, 3>::Size();\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["1", "0", "컴파일 오류"], "a": "1", "q": "출력은?", "why": "u - 1 은 wrap around 로 4294967295, 0 보다 큼.", "code": "#include <iostream>\n\nint main() {\n  unsigned int u = 0;\n  std::cout << (u - 1 > 0);\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["1", "0"], "a": "1", "q": "출력은?", "why": "실수의 <code>min()</code> 은 가장 작은 <b>양수</b>. 가장 작은 값은 <code>lowest()</code>.", "code": "#include <iostream>\n#include <limits>\n\nint main() {\n  std::cout << (std::numeric_limits<double>::min() > 0);\n}"},
+{"s": "out", "t": "pick", "ch": 5, "opts": ["10", "01", "11", "00"], "a": "10", "q": "출력은?", "why": "<code>noexcept(식)</code>: 식의 throw 가능성을 컴파일 타임에 검사. FunC 는 noexcept → 1, FunA 는 아님 → 0.", "code": "#include <iostream>\n\nvoid FunC() noexcept { }\nvoid FunA() { }\n\nint main() {\n  std::cout << noexcept(FunC()) << noexcept(FunA());\n}"},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["vector", "deque", "list", "array"], "a": "deque", "q": "앞뒤로 넣고 빼면서 [i] 임의 접근도 필요하다. 어떤 Container?", "why": "deque: 청크 구조, 양 끝 push/pop O(1) + operator[] O(1)."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["vector", "list", "set", "array"], "a": "list", "q": "중간 삽입·삭제가 잦다 (위치 iterator 를 이미 가짐).", "why": "list: 이중 연결 리스트, 포인터 몇 개만 바꿔 O(1). 기존 iterator 유효 유지."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["set", "vector", "unordered_set", "multiset"], "a": "set", "q": "중복을 제거하고 정렬된 순서로 순회하고 싶다.", "why": "set: 정렬 유지(Red-Black Tree), O(log n), 중복 불허. 중복 허용은 multiset."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["map", "unordered_map", "vector", "list"], "a": "unordered_map", "q": "순서는 필요 없고, 키로 빠른 단건 조회만 하면 된다.", "why": "unordered_*: 해시 테이블, 평균 O(1), 순서 없음. 키에 std::hash 와 == 필요."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["priority_queue", "queue", "stack", "deque"], "a": "priority_queue", "q": "우선순위가 가장 높은(큰) 것부터 꺼내야 한다.", "why": "priority_queue: vector 위의 이진 힙, 기본 최대 힙(std::less), std::greater 면 최소 힙. top O(1), push/pop O(log n)."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["array", "vector", "deque", "list"], "a": "array", "q": "크기가 컴파일 타임에 고정이다.", "why": "array: 고정 크기, 스택 배치 가능, size() 보유, at() 범위 검사."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["vector", "list", "deque", "map"], "a": "vector", "q": "잘 모르겠을 때 기본 선택 / 잦은 임의 접근.", "why": "vector: 연속 메모리 → 캐시 친화적, 대부분 가장 좋은 성능. 끝 삽입 분할 상환 O(1)."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["stack", "queue", "deque", "list"], "a": "stack", "q": "되돌리기(undo): 나중에 넣은 것부터 꺼낸다.", "why": "stack = LIFO, top() 외 원소 접근 불가. 먼저 넣은 것부터면 queue (FIFO)."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Bidirectional", "q": "set / map 의 iterator 종류는?", "why": "list, set, map = Bidirectional (Forward + --)."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Forward", "q": "unordered_map / forward_list 의 iterator 종류는?", "why": "Forward: ++ == != (반복 순회 가능), 읽기·쓰기. -- 없음."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Random Access", "q": "deque 의 iterator 종류는?", "why": "array, vector, deque, 포인터 = Random Access (+ - += -= &lt; &gt; &lt;= &gt;=, it[n])."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Output", "Forward", "Random Access"], "a": "Output", "q": "std::back_inserter, ostream_iterator 는?", "why": "Output: ++, 쓰기 <code>*it = x</code>. back_inserter 는 <code>*out = x</code> 를 push_back 으로 바꿈."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Random Access", "q": "std::sort 가 요구하는 최소 iterator 는?", "why": "find, count = Input / min_element = Forward / reverse = Bidirectional / sort = Random Access."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Bidirectional", "q": "reverse 가 요구하는 최소 iterator 는?", "why": "양 끝에서 안쪽으로 → <code>--</code> 필요 → Bidirectional."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["Input", "Forward", "Bidirectional", "Random Access"], "a": "Forward", "q": "min_element 가 요구하는 최소 iterator 는?", "why": "찾은 위치를 기억해야 함 → Forward."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["list, set", "list 만", "set 만", "vector, deque"], "a": "list, set", "q": "기출: std::sort 를 쓸 수 없는 것을 모두 고르면? (vec, list, set, deque)", "why": "sort 는 Random Access 필요. list 는 <code>lst.sort()</code>, set 은 원래 정렬돼 있음."},
+{"s": "stl", "t": "pick", "ch": 4, "opts": ["std::advance / std::next", "it + k", "it[k]", "it += k"], "a": "std::advance / std::next", "q": "list iterator 를 k칸 이동하는 올바른 방법은?", "why": "advance(it, n): it 자체 이동 / next(it, n): 새 iterator 반환 / prev 는 Bidirectional 이상. 랜덤 액세스는 O(1), 그 외 O(n)."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["기존 iterator·포인터·참조 전부 무효화", "기존 iterator 그대로 유효", "end() 만 무효화"], "a": "기존 iterator·포인터·참조 전부 무효화", "q": "vector 가 재할당되면?", "why": "재할당 시 전부, insert/erase 는 해당 위치 이후 무효화. 무효화된 iterator 사용은 미정의 동작. 크기를 알면 reserve()."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["false (덮어쓰지 않음)", "true (덮어씀)", "컴파일 오류"], "a": "false (덮어쓰지 않음)", "q": "이미 \"a\" 가 있는 map 에 m.insert({\"a\", 9}) 의 .second 는?", "why": "insert / emplace 는 이미 있으면 아무 일 없음, 반환 pair&lt;iterator, bool&gt;. 🔧 내 AddProduct 가 이걸로 중복 검사."},
+{"s": "stl", "t": "pick", "ch": 2, "opts": ["kiwi: 2", "kiwi: 1 pear: 2", "pear: 2"], "a": "kiwi: 2", "q": "비교자가 문자열 길이(ByLength)인 map 이다. 출력은?", "why": "동등성은 <code>!comp(a, b) &amp;&amp; !comp(b, a)</code>. 길이가 같아 같은 키 → 덮어씀.", "code": "#include <iostream>\n#include <string>\n#include <map>\n\nstruct ByLength {\n  bool operator()(const std::string& a, const std::string& b) const {\n    return a.size() < b.size();\n  }\n};\n\nint main() {\n  std::map<std::string, int, ByLength> m;\n  m[\"kiwi\"] = 1;\n  m[\"pear\"] = 2;\n  for (const auto& [k, v] : m) std::cout << k << \": \" << v << \" \";\n}"},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["void Print() 와 template<typename T> void Print(T x) 둘 다", "void Print() 만", "template<typename T> void Print(T x) 만", "sizeof...(P) 검사만"], "a": "void Print() 와 template<typename T> void Print(T x) 둘 다", "q": "기출: Print(T x, S y, P... z) 가 2개씩 소비하며 재귀한다. 추가해야 할 함수는?", "why": "짝수면 0개, 홀수면 1개가 남음 → base case 2개. ⚠ base case 는 재귀 Template 보다 <b>위에</b> 선언."},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["true", "false", "컴파일 오류", "0"], "a": "true", "q": "빈 pack 일 때 (xs && ...) 의 값은?", "why": "&& → true, || → false, 콤마 → void(), + 등은 컴파일 오류 → 초기값 형태 <code>(0 + ... + xs)</code>."},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["컴파일 오류", "0", "false"], "a": "컴파일 오류", "q": "빈 pack 일 때 (xs + ...) 는?", "why": "초기값 없는 + fold 는 빈 pack 에서 컴파일 오류. 🔧 내 BuyMany 의 <code>(0 + ... + Price(names))</code> 에 0 을 넣은 이유."},
+{"s": "tmpl", "t": "pick", "ch": 3, "opts": ["일반 정확 일치 → Template 정확 일치 → 형 변환", "Template → 일반 → 형 변환", "형 변환 → 일반 → Template"], "a": "일반 정확 일치 → Template 정확 일치 → 형 변환", "q": "Template 함수와 일반 함수의 오버로드 해결 순서는?", "why": "a. 기존(비Template) 정확 일치 b. Template 정확 일치 생성 c. 일반 오버로드 해결(정확 > 승격 > 표준 변환 > 사용자 정의 변환). 한 단계에 후보 여러 개면 모호한 호출 오류."},
+{"s": "tmpl", "t": "pick", "ch": 3, "opts": ["두 인수에서 추론한 T 가 다르고, 추론 때 형 변환을 안 해서", "T 가 반환 타입에만 있어서", "Max 에 > 연산이 없어서"], "a": "두 인수에서 추론한 T 가 다르고, 추론 때 형 변환을 안 해서", "q": "Max(3, 7.2) 에서 deduction 이 안 되는 이유는?", "why": "T = int vs T = double 충돌. 추론 시 암시적 형 변환은 고려 X."},
+{"s": "tmpl", "t": "pick", "ch": 3, "opts": ["To", "From", "둘 다 상관없음"], "a": "To", "q": "template <typename To, typename From> To Convert(From x) 에서 추론 못 하는 매개변수를 어디에 두나? (앞에 둬야 할 것)", "why": "앞쪽 인수만 명시하고 나머지는 추론 가능 → 추론 불가능한 To 를 앞에. <code>Convert&lt;int&gt;(3.7)</code>"},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["P 에 의존하는 이름이 타입임을 컴파일러에게 알려주려고", "P 를 특수화하려고", "first_type 을 새로 만들려고"], "a": "P 에 의존하는 이름이 타입임을 컴파일러에게 알려주려고", "q": "typename P::first_type 에서 typename 을 붙이는 이유는?", "why": "의존 이름: 컴파일러는 타입인지 정적 멤버인지 모름 → typename 으로 타입임을 명시."},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["pack 의 원소 개수", "pack 의 바이트 크기", "첫 원소의 크기"], "a": "pack 의 원소 개수", "q": "sizeof...(Ts) 는?", "why": "🔧 내 BuyMany: <code>const unsigned int name_count = sizeof...(names);</code>"},
+{"s": "tmpl", "t": "pick", "ch": 3, "opts": ["헤더에 정의를 전부 넣는다", "명시적 Instantiation 을 한다", ".cc 에 정의만 두고 아무것도 안 한다"], "a": ".cc 에 정의만 두고 아무것도 안 한다", "q": "Template 링크 오류를 막는 방법이 <b>아닌</b> 것은?", "why": "해결 ① 헤더에 정의 (모든 타입 OK, 구현 노출·컴파일 느림) ② 명시적 Instantiation (구현 은닉, 나열한 타입만). 🔧 내 storage.h, shop.h 가 헤더에 전부 있는 이유."},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["가장 구체적인 정의", "Primary template", "먼저 선언된 정의"], "a": "가장 구체적인 정의", "q": "여러 특수화가 맞으면 어떤 정의를 고르나?", "why": "구체성이 같은 후보가 여럿이면 모호한 사용 → 컴파일 오류."},
+{"s": "tmpl", "t": "pick", "ch": 4, "opts": ["PairArray2<>", "PairArray2", "PairArray2<,>"], "a": "PairArray2<>", "q": "모든 Template 인수가 기본값일 때 올바른 사용은?", "why": "기본값이 있는 매개변수는 목록 끝에. 모두 생략해도 <code>&lt;&gt;</code> 는 필요. 중간만 생략 불가."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["logic_error", "runtime_error", "bad_alloc", "exception 만"], "a": "logic_error", "q": "std::out_of_range 의 부모는?", "why": "logic_error 계열 (미리 검사로 막을 수 있음): out_of_range, invalid_argument, length_error."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["runtime_error", "logic_error", "bad_cast"], "a": "runtime_error", "q": "std::overflow_error 의 부모는?", "why": "runtime_error 계열 (예측 어려움): overflow_error, system_error(ios_base::failure 가 이 아래)."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["못 잡는다", "잡는다"], "a": "못 잡는다", "q": "🔧 내 inventory_storage.cc: try 안에서 throw std::runtime_error(\"Duplicate item\"); 이 바로 아래 catch (const std::ios_base::failure&) 에 잡힐까?", "why": "ios_base::failure 는 runtime_error 의 <b>자식</b>이지 부모가 아님 → 안 걸리고 함수 밖으로 전파 (✅ 확인)."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["std::terminate() 로 종료", "catch (...) 가 잡음", "무시하고 계속"], "a": "std::terminate() 로 종료", "q": "Stack unwinding 중에 소멸자에서 또 exception 이 나면?", "why": "동시에 두 Exception 을 처리할 방법 X → terminate. 그래서 Destructor 는 throw X (기본 noexcept)."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["catch (...) 로 잡았을 때", "main 까지 맞는 catch 가 없을 때", "noexcept 함수 밖으로 exception 이 나갈 때", "처리 중인 exception 없이 throw; 할 때"], "a": "catch (...) 로 잡았을 때", "q": "std::terminate() 가 불리는 경우가 <b>아닌</b> 것은?", "why": "terminate: ① 일치하는 catch 없음 ② unwinding 중 또 exception ③ noexcept 밖으로 나감 ④ 처리 중인 것 없이 <code>throw;</code>. 기본 동작 std::abort()."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["v[5] 를 v.at(5) 로 바꾸고 catch (const std::out_of_range& e)", "v[5] 그대로 두고 catch (...)", "v[5] 를 try 밖으로"], "a": "v[5] 를 v.at(5) 로 바꾸고 catch (const std::out_of_range& e)", "q": "기출 고치기: 이 코드의 범위 밖 접근을 catch 로 안전하게 만들려면?", "why": "<code>[]</code> 는 검사 X(미정의 동작) → throw 가 안 생김. <code>at()</code> 으로 바꿔야 out_of_range throw, const 참조로 catch.", "code": "#include <iostream>\n#include <vector>\n\nint main() {\n  std::vector<int> v = {1, 2, 3};\n  try { std::cout << v[5]; }\n  catch (...) { std::cout << \"caught\"; }\n}"},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["x > max - y", "x + y > max", "x + y < x"], "a": "x > max - y", "q": "int 덧셈 overflow 를 더하기 전에 검사하는 올바른 식은? (x, y > 0)", "why": "<code>x + y &gt; max</code> 는 이미 넘친 뒤(미정의 동작). 🔧 내 CheckedAdd: <code>num1 &gt; max_value - num2</code>."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["EarnGold 에서 예외가 나도 storage 가 그대로라서", "빠르게 하려고", "순서는 상관없음"], "a": "EarnGold 에서 예외가 나도 storage 가 그대로라서", "q": "🔧 내 Shop::Sell 이 EarnGold 를 먼저, storage.Remove 를 나중에 하는 이유는?", "why": "throw 가능한 일을 먼저 → 실패해도 상태 변화 없음. Load 도 임시 Inventory 에 먼저 읽고 성공하면 std::move 로 교체."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["원래 객체 그대로 다시 throw", "정적 타입으로 복사해서 throw", "컴파일 오류"], "a": "원래 객체 그대로 다시 throw", "q": "catch 블록 안의 throw; 는?", "why": "<code>throw;</code> = 원본, <code>throw e;</code> = 정적 타입으로 복사 (slicing). 다시 던질 땐 항상 <code>throw;</code>."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["ShopException, runtime_error, exception 으로 다 잡힘", "ProductNotFoundException 으로만 잡힘", "runtime_error 로는 안 잡힘"], "a": "ShopException, runtime_error, exception 으로 다 잡힘", "q": "🔧 내 shop_exception.h: ProductNotFoundException 은 어떤 catch 로 잡힐까?", "why": "ShopException : public std::runtime_error ← ProductNotFoundException. 부모 타입 catch 로 다 잡힘. 여러 개 쓸 땐 자식부터."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["Exception 으로 알린다", "반환값으로 알린다", "로그만 남긴다"], "a": "Exception 으로 알린다", "q": "Constructor 가 실패하면?", "why": "반환값이 없는 Constructor 의 유일한 오류 전달 수단. 🔧 내 Game 생성자: player 가 nullptr 이면 <code>throw std::invalid_argument</code>."},
+{"s": "exc", "t": "pick", "ch": 5, "opts": ["Saturation", "Wrap around", "Exception"], "a": "Saturation", "q": "overflow 가 나면 max (경계값) 에 고정하는 전략은?", "why": "Wrap around = 반대편 끝부터 / Saturation = 경계값 고정 (오디오 클리핑) / Exception = 처리는 호출자가 결정 (금액 계산)."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["std::move 로 넘긴다", "복사한다", ".get() 을 넘긴다"], "a": "std::move 로 넘긴다", "q": "unique_ptr 의 소유권을 넘기려면?", "why": "주인 1명, 복사 불가. 🔧 내 Game: unique_ptr 받아 std::move → shared_ptr 로 보관."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["lock()", "->", "get()"], "a": "lock()", "q": "weak_ptr 가 가리키는 객체를 쓰려면?", "why": "lock() → 살아있으면 shared_ptr, 없으면 nullptr. 🔧 내 GameCharacter::target_ 이 weak_ptr, <code>target_.lock()</code> 으로 확인."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["2", "3", "1"], "a": "2", "q": "shared_ptr p, q 두 개 + weak_ptr w 하나가 같은 객체를 가리킨다. use_count 는?", "why": "weak_ptr 는 주인이 아니라서 세지 않음."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["weak_ptr", "unique_ptr", "raw 포인터"], "a": "weak_ptr", "q": "shared_ptr 순환 참조를 끊는 것은?", "why": "weak_ptr: 주인 아님(count 안 셈), 순환 참조 해결."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["Copy constructor", "Move constructor", "둘 다 아님"], "a": "Move constructor", "q": "T b = std::move(a); 가 부르는 것은?", "why": "std::move 는 rvalue 로 <b>캐스팅만</b>. lvalue → copy, std::move(x) → move, const T&amp;&amp; → copy."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["copy 를 쓴다", "move 를 쓴다", "컴파일 오류"], "a": "copy 를 쓴다", "q": "move 생성자가 noexcept 가 아니면 vector 가 재할당할 때?", "why": "그래서 move 생성자에는 가능하면 항상 noexcept."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["Lambda 생성 시점의 값 복사", "항상 최신 값 참조", "컴파일 오류"], "a": "Lambda 생성 시점의 값 복사", "q": "[x] (값 캡처) 는?", "why": "[x] 값 / [&amp;x] 참조 / [=] [&amp;] / mutable 이면 복사본 수정 가능 / 참조 캡처한 지역변수가 사라지면 dangling."},
+{"s": "mod", "t": "pick", "ch": 6, "opts": ["Rule of Zero", "Rule of Five", "Rule of Three"], "a": "Rule of Zero", "q": "RAII 멤버만 써서 특수 멤버 함수를 하나도 안 쓰는 것은?", "why": "Rule of Five = 소멸자, 복사 생성/대입, 이동 생성/대입."},
+{"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "#include <set>\n\nint main() {\n  std::set<int> s = {3, 1, 2};\n  *s.begin() = 10;\n}", "why": "set 의 원소는 <b>const</b> (정렬 순서를 지키려고). 바꾸려면 지우고 다시 insert.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n#include <string>\n#include <map>\n\nvoid Show(const std::map<std::string, int>& m) {\n  std::cout << m[\"a\"];\n}\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}};\n  Show(m);\n}", "why": "const map 에는 <code>operator[]</code> 를 못 씀 (없으면 삽입하는 연산). <code>m.at(\"a\")</code> 나 <code>find</code> 사용.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Pair {\n public:\n  Pair(T fst, T snd) : fst_(fst), snd_(snd) {}\n private:\n  T fst_, snd_;\n};\nint main() {\n  Pair<double> dp(1.4, 9.7);\n  Pair<int> ip = dp;\n}", "why": "<code>Pair&lt;int&gt;</code> 와 <code>Pair&lt;double&gt;</code> 은 서로 무관한 타입. Pair 자체는 타입이 아닌 틀.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Box {\n public:\n  Box() {}\n private:\n  T value_;\n};\nint main() { Box b; }", "why": "CTAD 는 생성자 인수로 추론하는데 <code>Box()</code> 에는 T 의 단서가 없음 → 컴파일 오류. <code>Box&lt;int&gt; b;</code> 는 OK.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Make() { return T(); }\n\nint main() { auto x = Make(); }", "why": "T 가 반환 타입에만 있어서 호출 인수로 추론할 수 없음. <code>Make&lt;int&gt;()</code> 처럼 명시해야 함.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max<double>(3, 7.2); }", "why": "Template 인수를 명시하면 추론을 안 하므로 3 이 double 로 변환됨 → 7.2 출력. (생략하면 T 충돌로 컴파일 오류)", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <stdexcept>\n\nint main() {\n  try { throw std::length_error(\"Length error.\"); }\n  catch (const std::logic_error& e) { std::cout << \"logic\"; }\n  catch (const std::length_error& e) { std::cout << \"length\"; }\n}", "why": "부모 catch 가 위에 있으면 아래 자식 catch 는 영원히 실행 안 됨 → 컴파일러는 <b>경고만</b> (-Wexceptions). 실행하면 \"logic\". 그래서 자식을 먼저.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <iostream>\n\nvoid Fun() { throw; }\n\nint main() {\n  try { Fun(); }\n  catch (...) { std::cout << \"caught\"; }\n}", "why": "처리 중인 Exception 없이 <code>throw;</code> → <code>std::terminate()</code>. catch (...) 가 있어도 소용 X.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n#include <memory>\n\nvoid Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(p);\n}", "why": "값으로 받는 매개변수에 넘기면 복사 → unique_ptr 는 복사 불가. <code>Take(std::move(p))</code>.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <memory>\n#include <utility>\n\nvoid Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(std::move(p));\n}", "why": "std::move 로 소유권을 넘김 → 정상, 7 출력. 이후 p 는 비어 있음(nullptr).", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n#include <string>\n#include <memory>\n\nstruct Book { std::string name() const { return \"A\"; } };\n\nint main() {\n  auto sp = std::make_shared<Book>();\n  std::weak_ptr<Book> wp = sp;\n  std::cout << wp->name();\n}", "why": "weak_ptr 는 <code>-&gt;</code> 를 못 씀. 내용을 보려면 <code>wp.lock()</code> 으로 shared_ptr 를 받아서 nullptr 검사 후 사용.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 1, "a": "링크 오류", "q": "판정!", "code": "void Foo();   // 선언만 있음\n\nint main() { Foo(); }", "why": "컴파일은 \"어딘가 있겠지\" 하고 호출만 기록 → 링킹 때 정의를 못 찾음 → <code>undefined reference</code>.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "링크 오류", "q": "세 파일을 같이 빌드하면?", "code": "// ===== pair.h =====\ntemplate <typename T, typename N>\nclass Pair {\n public:\n  Pair(T fst, N snd);\n  T fst() const;\n private:\n  T fst_; N snd_;\n};\n\n// ===== pair.cc =====\n#include \"pair.h\"\ntemplate <typename T, typename N>\nPair<T, N>::Pair(T fst, N snd) : fst_(fst), snd_(snd) {}\ntemplate <typename T, typename N>\nT Pair<T, N>::fst() const { return fst_; }\ntemplate class Pair<int, double>;\n\n// ===== main.cc =====\n#include \"pair.h\"\nint main() { Pair<int, int> p(1, 2); p.fst(); }", "why": "명시적 Instantiation 은 <b>나열한 타입만</b> 생성 (<code>Pair&lt;int, double&gt;</code>). <code>Pair&lt;int, int&gt;</code> 는 생성된 곳이 없음 → 링크 오류.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "세 파일을 같이 빌드하면?", "code": "// ===== pair.h =====\ntemplate <typename T, typename N>\nclass Pair {\n public:\n  Pair(T fst, N snd);\n  T fst() const;\n private:\n  T fst_; N snd_;\n};\n\n// ===== pair.cc =====\n#include \"pair.h\"\ntemplate <typename T, typename N>\nPair<T, N>::Pair(T fst, N snd) : fst_(fst), snd_(snd) {}\ntemplate <typename T, typename N>\nT Pair<T, N>::fst() const { return fst_; }\ntemplate class Pair<int, double>;\n\n// ===== main.cc =====\n#include <iostream>\n\n#include <iostream>\n#include \"pair.h\"\nint main() {\n  Pair<int, double> p(3, 9.9);\n  std::cout << p.fst();\n}", "why": "pair.cc 에서 <code>Pair&lt;int, double&gt;</code> 을 명시적으로 생성해 뒀으니, main.cc 는 호출만 기록하고 링커가 pair.o 의 정의와 연결 → 정상.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "#include <vector>\n#include <algorithm>\n\nclass Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end());\n}", "why": "<code>sort(first, last)</code> 는 <code>&lt;</code> 로 비교 → Person 에 <code>&lt;</code> 가 없어 Instantiation 시점에 컴파일 오류.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "#include <vector>\n#include <algorithm>\n\nclass Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end(),\n            [](const Person& a, const Person& b) {\n              return a.age() < b.age();\n            });\n}", "why": "비교 함수 comp(a, b) 를 넘기면 OK. \"a 가 b 보다 앞이면 true\". vector 는 Random Access.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <list>\n#include <algorithm>\n\nint main() {\n  std::list<int> l = {1, 2, 3};\n  std::reverse(l.begin(), l.end());\n  for (int x : l) std::cout << x;\n}", "why": "reverse 는 Bidirectional 이면 충분 → list OK, \"321\". (sort 는 Random Access 라 list 불가)", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename... Ts>\nauto Sum(Ts... xs) { return (xs + ...); }\n\nint main() { std::cout << Sum(); }", "why": "빈 pack 에 초기값 없는 <code>+</code> fold → 컴파일 오류. (<code>&amp;&amp;</code> 는 true, <code>||</code> 는 false, 콤마는 void())", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename... Ts>\nauto Sum(Ts... xs) { return (0 + ... + xs); }\n\nint main() { std::cout << Sum(); }", "why": "초기값 형태 <code>(0 + ... + xs)</code> → 빈 pack 이면 0. 🔧 내 BuyMany 와 같은 이유.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <stdexcept>\n\nvoid Load() { throw std::runtime_error(\"read\"); }\n\nvoid Safe() noexcept {\n  try { Load(); }\n  catch (...) { std::cout << \"handled\"; }\n}\nint main() { Safe(); }", "why": "간접 throw 지만 noexcept 함수 <b>안에서</b> catch (...) 로 다 잡음 → 정상, \"handled\".", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nint main() {\n  try { throw std::out_of_range(\"index 5 >= size 3\"); }\n  catch (std::exception e) { std::cout << e.what(); }\n}", "why": "잡히긴 함 (부모 타입) → 정상 실행. 다만 <b>값으로 catch</b> 해서 Object slicing → what() 이 \"std::exception\" 으로 나옴. const 참조로 받아야 원래 메시지.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nstruct A {\n  ~A() { throw std::runtime_error(\"dtor\"); }\n};\nint main() {\n  try { A a; }\n  catch (const std::exception& e) { std::cout << \"caught\"; }\n}", "why": "Destructor 는 기본적으로 <b>noexcept</b> → 소멸자 밖으로 나가는 순간 terminate. try-catch 가 있어도 소용 X (컴파일은 경고만).", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "#include <string>\n#include <map>\n\nint main() {\n  std::multimap<std::string, int> score;\n  score[\"kim\"] = 90;\n}", "why": "multimap 은 키 하나에 값이 여러 개라 <code>operator[]</code>, <code>at()</code> 없음. 삽입은 insert / emplace.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <iostream>\n#include <array>\n#include <stdexcept>\n\nint main() {\n  std::array<int, 3> arr = {1, 2, 3};\n  try { std::cout << arr.at(3); }\n  catch (const std::runtime_error& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(3)</code> 은 <code>std::out_of_range</code> → <b>logic_error</b> 계열이라 runtime_error catch 에 안 걸림 → 아무도 못 잡음 → terminate.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <iostream>\n\nint main() {\n  try { throw 'h'; }\n  catch (int e) { std::cout << e; }\n}", "why": "char 는 int 와 불일치 (catch 에는 형 변환·승격 없음) → 못 잡음 → terminate.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename T>\nvoid Show(T x) { std::cout << \"T\"; }\n\ntemplate <typename T>\nvoid Show<T*>(T* x) { std::cout << \"T*\"; }\n\nint main() { int a = 1; Show(&a); }", "why": "Function template 은 <b>부분 특수화 불가</b> → 컴파일 오류. 오버로딩 <code>template&lt;typename T&gt; void Show(T* x)</code> 로 대체.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <string>\n\ntemplate <typename T>\nstruct TypeName {\n  static std::string Get() { return \"unknown\"; }\n};\ntemplate <typename T>\nstruct TypeName<T*> {\n  static std::string Get() { return TypeName<T>::Get() + \"*\"; }\n};\nint main() { std::cout << TypeName<int*>::Get(); }", "why": "Class template 은 부분 특수화 가능 → T = int 로 <code>TypeName&lt;T*&gt;</code> 선택, \"unknown*\" 출력.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T = int, int kSize>\nclass B {};\n\nint main() { B<int, 3> b; }", "why": "Class template 의 기본값은 <b>목록의 끝에</b>. 기본값 뒤의 매개변수도 모두 기본값이 필요.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <string>\n#include <stdexcept>\n\nclass ShopException : public std::runtime_error {\n public:\n  explicit ShopException(const std::string& m)\n      : std::runtime_error(m) {}\n};\nclass InvalidPriceException : public ShopException {\n public:\n  explicit InvalidPriceException(const std::string& n)\n      : ShopException(\"Invalid price: \" + n) {}\n};\nvoid AddProduct(const std::string& name, unsigned int price) {\n  if (price == 0) throw InvalidPriceException(name);\n}\nint main() {\n  try { AddProduct(\"potion\", 0); }\n  catch (const ShopException& e) { std::cout << e.what(); }\n}", "why": "🔧 내 shop_exception.h 구조. 부모 ShopException 으로 자식 InvalidPriceException 을 잡음 → \"Invalid price: potion\".", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <stdexcept>\n#include <ios>\n\nvoid Load() {\n  try {\n    throw std::runtime_error(\"Duplicate item\");\n  } catch (const std::ios_base::failure&) {\n    throw std::runtime_error(\"Read error\");\n  }\n}\nint main() { Load(); }", "why": "🔧 내 inventory_storage.cc 함정. ios_base::failure 는 runtime_error 의 <b>자식</b>이라 runtime_error 를 못 잡음 → 밖으로 나감 → main 에도 catch 없음 → terminate.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = a;\n}", "why": "🔧 내 week13 Game 처럼 복사 생성자가 <code>= delete</code> → 복사하면 컴파일 오류. <code>Game b = std::move(a);</code> 는 OK.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "#include <utility>\n\nclass Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = std::move(a);\n}", "why": "std::move 로 rvalue 가 되어 Move constructor (= default) 호출 → 정상.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename T, typename... Rest>\nvoid Print(T x, Rest... rest) {\n  std::cout << x;\n  Print(rest...);\n}\nvoid Print() {}   // base case 를 재귀 Template \"아래\"에\n\nint main() { Print(1, 2); }", "why": "Template 정의 지점에서는 <code>Print()</code> 가 아직 안 보임 (인수 0개라 ADL 도 X) → 컴파일 오류. base case 는 <b>위에</b> 선언.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "#include <stack>\n\nint main() {\n  std::stack<int> st;\n  st.push(1);\n  int x = st.pop();\n}", "why": "<code>pop()</code> 은 반환값 없음 (void). 값은 <code>top()</code> 으로 먼저 확인하고 pop.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <deque>\n#include <algorithm>\n\nint main() {\n  std::deque<int> d = {3, 1, 2};\n  std::sort(d.begin(), d.end());\n  std::cout << d[0];\n}", "why": "deque 는 Random Access iterator → std::sort OK, \"1\".", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nstruct Point { int x, y; };\n\nint main() {\n  Point p1{1, 2}, p2{3, 4};\n  Max(p1, p2);\n}", "why": "Template 본문이 T 에 <code>&gt;</code> 연산을 요구 → Point 에 없음 → Instantiation 시점에 컴파일 오류. <code>operator&gt;</code> 를 정의하면 OK.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n\ntemplate <typename T, int kSize>\nclass Array {\n public:\n  int size() const { return kSize; }\n private:\n  T arr_[kSize];\n};\nconstexpr int kN = 4;\n\nint main() {\n  Array<int, kN> b;\n  std::cout << b.size();\n}", "why": "constexpr 변수는 컴파일 타임 상수 → 값 매개변수로 OK, \"4\". (그냥 <code>int n</code> 이면 컴파일 오류)", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\n\nvoid FunB() noexcept {\n  std::vector<int> v(3);\n  v.at(10);\n}\nint main() {\n  try { FunB(); }\n  catch (const std::out_of_range& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(10)</code> 이 out_of_range 를 throw (간접 throw, 경고 X) → noexcept 밖으로 나가는 순간 terminate. main 의 catch 가 맞아도 소용 X.", "opts": "V"},
+{"s": "judge", "t": "pick", "ch": 2, "a": "정상 실행", "q": "판정!", "code": "#include <iostream>\n#include <string>\n#include <map>\n\nint main() {\n  std::map<std::string, int> m;\n  std::cout << m[\"zzz\"] << m.size();\n}", "why": "정상 실행, \"01\". <code>m[\"zzz\"]</code> 를 읽기만 해도 기본값 0 으로 <b>삽입</b>돼서 size 가 1.", "opts": "V"},
+{"s": "gichul", "g": "set", "gt": "Set 은 순서 있고 중복 없다", "ch": 2, "why": "set 은 <b>키 정렬 순서</b>로 유지. 넣은 순서는 기억 안 함.", "t": "ox", "q": "std::set 은 원소를 <b>넣은 순서대로</b> 유지한다.", "a": false},
+{"s": "gichul", "g": "set", "gt": "Set 은 순서 있고 중복 없다", "ch": 2, "why": "multiset 은 정렬 순서는 있지만 <b>중복 허용</b>.", "t": "ox", "q": "std::multiset 은 순서 있고 중복 없다.", "a": false},
+{"s": "gichul", "g": "set", "gt": "Set 은 순서 있고 중복 없다", "ch": 2, "why": "unordered_set 은 해시 → <b>순서 없음</b>, 중복은 없음.", "t": "ox", "q": "std::unordered_set 은 순서 있고 중복 없다.", "a": false},
+{"s": "gichul", "g": "set", "gt": "Set 은 순서 있고 중복 없다", "ch": 2, "why": "map = set 처럼 키 정렬 + 키 중복 없음. 중복 키가 필요하면 multimap.", "t": "ox", "q": "std::map 의 키는 정렬된 순서로 유지되고 중복되지 않는다.", "a": true},
+{"s": "gichul", "g": "set", "gt": "Set 은 순서 있고 중복 없다", "ch": 2, "why": "정렬 순서 + 중복 3 은 무시 → \"123\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <set>\n\nint main() {\n  std::set<int> s;\n  s.insert(3); s.insert(1); s.insert(2); s.insert(3);\n  for (int x : s) std::cout << x;\n}", "opts": "V"},
+{"s": "gichul", "g": "dispatch", "gt": "static dispatch 는 compile time polymorphism", "ch": 3, "why": "dynamic dispatch (virtual) = <b>run time</b> polymorphism.", "t": "ox", "q": "dynamic dispatch 는 compile time polymorphism 이다.", "a": false},
+{"s": "gichul", "g": "dispatch", "gt": "static dispatch 는 compile time polymorphism", "ch": 3, "why": "오버로딩·Template = static dispatch = compile time.", "t": "ox", "q": "함수 오버로딩으로 어떤 함수를 부를지는 컴파일 시간에 정해진다.", "a": true},
+{"s": "gichul", "g": "dispatch", "gt": "static dispatch 는 compile time polymorphism", "ch": 3, "why": "Template 은 컴파일 시간에 Instantiation → compile time polymorphism.", "t": "ox", "q": "Template 은 run time polymorphism 이다.", "a": false},
+{"s": "gichul", "g": "dispatch", "gt": "static dispatch 는 compile time polymorphism", "ch": 3, "why": "dynamic dispatch = run time polymorphism.", "t": "ox", "q": "virtual 함수를 포인터로 부르면 실행 중에 객체의 실제 타입을 보고 함수를 고른다.", "a": true},
+{"s": "gichul", "g": "link", "gt": "링크 오류는 컴파일 시점?", "ch": 1, "why": "컴파일이 다 끝난 뒤 <b>링킹 단계</b>에서 발생 (undefined reference).", "t": "ox", "q": "링크 오류는 .cc 를 .o 로 컴파일하는 단계에서 발생한다.", "a": false},
+{"s": "gichul", "g": "link", "gt": "링크 오류는 컴파일 시점?", "ch": 1, "why": "쓰지 않으면 링커가 찾을 일이 없음.", "t": "ox", "q": "선언만 있고 정의가 없는 함수라도 <b>호출하지 않으면</b> 오류가 나지 않는다.", "a": true},
+{"s": "gichul", "g": "link", "gt": "링크 오류는 컴파일 시점?", "ch": 1, "why": "멤버 함수도 똑같음. 선언만 있고 정의가 없는데 호출 → 링크 오류.", "t": "pick", "q": "판정!", "a": "링크 오류", "code": "class Shop {\n public:\n  void Buy();          // 선언만\n};\nint main() {\n  Shop s;\n  s.Buy();\n}", "opts": "V"},
+{"s": "gichul", "g": "link", "gt": "링크 오류는 컴파일 시점?", "ch": 1, "why": "Buy 는 호출하지 않으니 정의가 없어도 OK → \"hi\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n\nclass Shop {\n public:\n  void Buy();          // 선언만\n  void Hi() { std::cout << \"hi\"; }\n};\nint main() {\n  Shop s;\n  s.Hi();\n}", "opts": "V"},
+{"s": "gichul", "g": "throw", "gt": "throw 는 상속받은 것만?", "ch": 5, "why": "아무 타입이나 throw 가능. 상속은 권장일 뿐.", "t": "ox", "q": "std::exception 을 상속하지 않은 클래스 객체는 throw 할 수 없다.", "a": false},
+{"s": "gichul", "g": "throw", "gt": "throw 는 상속받은 것만?", "ch": 5, "why": "int 도 throw 가능. catch 에는 형 변환 없음 → int 에서 잡힘.", "t": "pick", "q": "출력은?", "a": "int 42", "opts": ["int 42", "double 42", "terminate", "컴파일 오류"], "code": "#include <iostream>\n\nint main() {\n  try { throw 42; }\n  catch (double d) { std::cout << \"double \" << d; }\n  catch (int e) { std::cout << \"int \" << e; }\n}"},
+{"s": "gichul", "g": "throw", "gt": "throw 는 상속받은 것만?", "ch": 5, "why": "문자열 리터럴은 const char* 로 잡힘.", "t": "pick", "q": "출력은?", "a": "hi", "opts": ["hi", "string", "terminate", "컴파일 오류"], "code": "#include <iostream>\n\nint main() {\n  try { throw \"hi\"; }\n  catch (const char* s) { std::cout << s; }\n}"},
+{"s": "gichul", "g": "throw", "gt": "throw 는 상속받은 것만?", "ch": 5, "why": "\"hi\" 는 const char*. catch 에는 변환이 없어서 std::string 으로 안 잡힘 → terminate.", "t": "pick", "q": "판정!", "a": "런타임 오류 (terminate)", "code": "#include <iostream>\n#include <string>\n\nint main() {\n  try { throw \"hi\"; }\n  catch (const std::string& s) { std::cout << s; }\n}", "opts": "V"},
+{"s": "gichul", "g": "catchall", "gt": "Exception 은 무조건 잡는 게 좋다?", "ch": 5, "why": "처리할 수 있는 곳에서만 catch. 모르면 잡지 말고 위로 전파.", "t": "ox", "q": "모든 함수에서 catch (...) 로 Exception 을 다 잡는 것이 좋다.", "a": false},
+{"s": "gichul", "g": "catchall", "gt": "Exception 은 무조건 잡는 게 좋다?", "ch": 5, "why": "잡아서 아무것도 안 하면 오류가 숨겨짐.", "t": "ox", "q": "처리할 방법이 없는 Exception 은 잡지 말고 호출한 쪽으로 보내는 게 낫다.", "a": true},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "list 는 Bidirectional → ++ -- 만 있음. += 없음.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> l = {1, 2, 3};\n  auto it = l.begin();\n  it += 2;\n  std::cout << *it;\n}", "opts": "V"},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "std::advance 는 ++ 를 n 번 → list OK, \"3\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <list>\n#include <iterator>\n\nint main() {\n  std::list<int> l = {1, 2, 3};\n  auto it = l.begin();\n  std::advance(it, 2);\n  std::cout << *it;\n}", "opts": "V"},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "set 도 Bidirectional → + 정수 불가. <code>std::next(s.begin(), 1)</code>.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n#include <set>\n\nint main() {\n  std::set<int> s = {1, 2, 3};\n  std::cout << *(s.begin() + 1);\n}", "opts": "V"},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "deque 는 Random Access → += OK, \"3\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <deque>\n\nint main() {\n  std::deque<int> d = {1, 2, 3};\n  auto it = d.begin();\n  it += 2;\n  std::cout << *it;\n}", "opts": "V"},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "forward_list 는 Forward → -- 없음.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <forward_list>\n\nint main() {\n  std::forward_list<int> f = {1, 2, 3};\n  auto it = f.begin();\n  ++it;\n  --it;\n}", "opts": "V"},
+{"s": "gichul", "g": "listit", "gt": "list iterator 에 +=", "ch": 4, "why": "list 는 Bidirectional → -- OK. end 에서 두 번 뒤로 → \"2\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> l = {1, 2, 3};\n  auto it = l.end();\n  --it;\n  --it;\n  std::cout << *it;\n}", "opts": "V"},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "list, set, map → Bidirectional.", "t": "pick", "q": "std::list 의 iterator 종류는?", "a": "Bidirectional", "opts": ["Bidirectional", "Random Access", "Forward", "Input"]},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "vector, deque, array → Random Access.", "t": "pick", "q": "std::deque 의 iterator 종류는?", "a": "Random Access", "opts": ["Random Access", "Bidirectional", "Forward", "Output"]},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "단방향 → ++ 만.", "t": "pick", "q": "std::forward_list 의 iterator 종류는?", "a": "Forward", "opts": ["Forward", "Bidirectional", "Input", "Random Access"]},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "트리 기반 → Bidirectional.", "t": "pick", "q": "std::map 의 iterator 종류는?", "a": "Bidirectional", "opts": ["Bidirectional", "Random Access", "Forward", "Output"]},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "&lt; , += , [] , it + n 은 Random Access 만.", "t": "pick", "q": "Bidirectional iterator 에 <b>없는</b> 연산은?", "a": "it < it2", "opts": ["it < it2", "--it", "*it", "it == it2"]},
+{"s": "gichul", "g": "itkind", "gt": "컨테이너별 iterator 종류", "ch": 4, "why": "[] , += , - , &lt; 는 Random Access 전용.", "t": "pick", "q": "Random Access iterator 에만 있는 연산은?", "a": "it[2]", "opts": ["it[2]", "++it", "--it", "it != it2"]},
+{"s": "gichul", "g": "sort", "gt": "std::sort 를 못 쓰는 것 고르기", "ch": 4, "why": "sort 는 Random Access 필요. list 는 <code>lst.sort()</code>, set 은 원래 정렬됨 (게다가 원소가 const).", "t": "pick", "q": "vector, list, set, deque 중 std::sort(c.begin(), c.end()) 를 <b>못</b> 쓰는 것은?", "a": "list, set", "opts": ["list, set", "set 만", "list, deque", "vector, set"]},
+{"s": "gichul", "g": "sort", "gt": "std::sort 를 못 쓰는 것 고르기", "ch": 4, "why": "forward_list 는 Forward iterator. 멤버 <code>f.sort()</code> 사용.", "t": "pick", "q": "array, deque, forward_list, vector 중 std::sort 를 <b>못</b> 쓰는 것은?", "a": "forward_list", "opts": ["forward_list", "deque", "array", "없음"]},
+{"s": "gichul", "g": "sort", "gt": "std::sort 를 못 쓰는 것 고르기", "ch": 4, "why": "list iterator 는 Random Access 가 아님 → sort 안에서 - , + 연산이 없어 컴파일 오류.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <list>\n#include <algorithm>\n\nint main() {\n  std::list<int> l = {3, 1, 2};\n  std::sort(l.begin(), l.end());\n}", "opts": "V"},
+{"s": "gichul", "g": "sort", "gt": "std::sort 를 못 쓰는 것 고르기", "ch": 4, "why": "list 는 멤버 함수 sort() 를 씀 → \"123\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> l = {3, 1, 2};\n  l.sort();\n  for (int x : l) std::cout << x;\n}", "opts": "V"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "f(1): 둘 다 정확 → 일반 함수 우선. f(1.5), f('a'): Template 이 정확 일치를 만들 수 있음 → promotion 보다 먼저.", "t": "pick", "q": "출력은?", "a": "general template template", "opts": ["general template template", "general template general", "general general general", "template template template"], "code": "#include <iostream>\n\nvoid f(int x) { std::cout << \"general \"; }\ntemplate <typename T>\nvoid f(T x) { std::cout << \"template \"; }\n\nint main() { f(1); f(1.5); f('a'); }"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "f(1): 일반 함수는 int→double 변환 필요, Template 은 T=int 정확 → T. f(1.0): 둘 다 정확 → 일반 함수.", "t": "pick", "q": "출력은?", "a": "T double", "opts": ["T double", "double double", "T T", "double T"], "code": "#include <iostream>\n\nvoid f(double x) { std::cout << \"double \"; }\ntemplate <typename T>\nvoid f(T x) { std::cout << \"T \"; }\n\nint main() { f(1); f(1.0); }"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "<code>f&lt;&gt;</code> 나 <code>f&lt;int&gt;</code> 처럼 꺾쇠를 쓰면 Template 만 후보 → template.", "t": "pick", "q": "출력은?", "a": "template template general", "opts": ["template template general", "general general general", "template general general", "컴파일 오류"], "code": "#include <iostream>\n\nvoid f(int x) { std::cout << \"general \"; }\ntemplate <typename T>\nvoid f(T x) { std::cout << \"template \"; }\n\nint main() { f<>(1); f<int>(1); f(1); }"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "char → int, float → double 은 promotion → 변환보다 우선.", "t": "pick", "q": "출력은?", "a": "int double", "opts": ["int double", "double double", "int int", "컴파일 오류"], "code": "#include <iostream>\n\nvoid f(int x) { std::cout << \"int \"; }\nvoid f(double x) { std::cout << \"double \"; }\n\nint main() { f('a'); f(3.0f); }"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "f(1, 2): T=int 정확 일치. f(1, 2.0), f(1.0, 2): T 가 충돌해 Template 은 후보 탈락 → 일반 함수 (변환해서).", "t": "pick", "q": "출력은?", "a": "T general general", "opts": ["T general general", "T T general", "general general general", "컴파일 오류"], "code": "#include <iostream>\n\ntemplate <typename T>\nvoid f(T x, T y) { std::cout << \"T \"; }\nvoid f(int x, double y) { std::cout << \"general \"; }\n\nint main() { f(1, 2); f(1, 2.0); f(1.0, 2); }"},
+{"s": "gichul", "g": "overload", "gt": "Template vs 일반 함수 우선순위", "ch": 3, "why": "g(&a): 둘 다 가능하지만 T* 가 <b>더 특수한</b> Template → T*.", "t": "pick", "q": "출력은?", "a": "const T& T*", "opts": ["const T& T*", "const T& const T&", "T* T*", "컴파일 오류"], "code": "#include <iostream>\n\ntemplate <typename T>\nvoid g(const T& x) { std::cout << \"const T& \"; }\ntemplate <typename T>\nvoid g(T* x) { std::cout << \"T* \"; }\n\nint main() { int a = 1; g(a); g(&a); }"},
+{"s": "gichul", "g": "deduce", "gt": "Template 인수 추론이 안 되는 이유", "ch": 3, "why": "x 에서 T=int, y 에서 T=char → <b>충돌</b>. 추론할 때는 형 변환을 안 해줌.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max(3, 'a'); }", "opts": "V"},
+{"s": "gichul", "g": "deduce", "gt": "Template 인수 추론이 안 되는 이유", "ch": 3, "why": "T 를 명시하면 추론 안 함 → 'a' 가 int 97 로 변환 → \"97\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max<int>(3, 'a'); }", "opts": "V"},
+{"s": "gichul", "g": "deduce", "gt": "Template 인수 추론이 안 되는 이유", "ch": 3, "why": "<code>{1, 2, 3}</code> 같은 중괄호 목록에서는 vector&lt;T&gt; 의 T 를 추론 못 함. <code>Show(std::vector&lt;int&gt;{1, 2, 3})</code>.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n#include <vector>\n\ntemplate <typename T>\nvoid Show(std::vector<T> v) { std::cout << v.size(); }\n\nint main() { Show({1, 2, 3}); }", "opts": "V"},
+{"s": "gichul", "g": "deduce", "gt": "Template 인수 추론이 안 되는 이유", "ch": 3, "why": "R 은 반환 타입에만 있어서 추론 불가. <code>Convert&lt;double, int&gt;(3.5)</code> 처럼 명시.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n\ntemplate <typename T, typename R>\nR Convert(T x) { return x; }\n\nint main() { std::cout << Convert(3.5); }", "opts": "V"},
+{"s": "gichul", "g": "deduce", "gt": "Template 인수 추론이 안 되는 이유", "ch": 3, "why": "추론 못 하는 R 을 <b>앞에</b> 두면 R 만 명시하고 T 는 추론 → \"3\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n\ntemplate <typename R, typename T>\nR Convert(T x) { return x; }\n\nint main() { std::cout << Convert<int>(3.5); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "Print(1,2,3,4) → Print(3,4) → <b>Print()</b> 인데 인수 0개짜리가 없음 → 컴파일 오류.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "Print(1,2,3) → <b>Print(3)</b> (인수 1개) → 인수 1개짜리가 없음. void Print() 만으로는 홀수 개를 못 끝냄.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n\nvoid Print() {}\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "Print(1,2,3) → Print(3) → 1개짜리 Template 이 받음 → \"123\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n\ntemplate <typename T>\nvoid Print(T x) { std::cout << x; }\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "짝수 개면 마지막이 Print() → 0개짜리가 없음. 1개짜리만으로는 짝수 개를 못 끝냄.", "t": "pick", "q": "판정!", "a": "컴파일 오류", "code": "#include <iostream>\n\ntemplate <typename T>\nvoid Print(T x) { std::cout << x; }\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "base case 두 개 (0개, 1개) 가 다 있으면 홀수·짝수 모두 OK → \"12345\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n\nvoid Print() {}\ntemplate <typename T>\nvoid Print(T x) { std::cout << x; }\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4, 5); }", "opts": "V"},
+{"s": "gichul", "g": "variadic", "gt": "Print(T, S, P...) 재귀 오류 + 추가할 함수", "ch": 4, "why": "짝수 개 → 마지막에 Print(), 홀수 개 → 마지막에 Print(x). 정의 지점에서 보이도록 위에 선언.", "t": "pick", "q": "Print(T x, S y, P... z) 가 홀수 개, 짝수 개 인수 모두에서 동작하려면 무엇을 <b>위에</b> 추가해야 할까?", "a": "void Print() 와 template<T> void Print(T x) 둘 다", "opts": ["void Print() 와 template<T> void Print(T x) 둘 다", "void Print() 만", "template<T> void Print(T x) 만", "아무것도 필요 없음"]},
+{"s": "gichul", "g": "catchorder", "gt": "상속 관계 Exception catch 출력 순서", "ch": 5, "why": "위에서부터 처음 맞는 catch 하나만. Derived → D, Base → B, int → (...).", "t": "pick", "q": "출력은?", "a": "D B ?", "opts": ["D B ?", "B B ?", "D D ?", "D B B"], "code": "#include <iostream>\n\nclass Base {};\nclass Derived : public Base {};\n\nvoid Throw(int n) {\n  if (n == 0) throw Derived();\n  if (n == 1) throw Base();\n  throw n;\n}\nint main() {\n  for (int i = 0; i < 3; i++) {\n    try { Throw(i); }\n    catch (Derived&) { std::cout << \"D \"; }\n    catch (Base&) { std::cout << \"B \"; }\n    catch (...) { std::cout << \"? \"; }\n  }\n}"},
+{"s": "gichul", "g": "catchorder", "gt": "상속 관계 Exception catch 출력 순서", "ch": 5, "why": "부모 catch 가 위에 있으면 Derived 도 거기서 잡힘 → D 는 영원히 안 나옴 (경고만, 컴파일은 됨).", "t": "pick", "q": "출력은?", "a": "B B ?", "opts": ["B B ?", "D B ?", "B D ?", "컴파일 오류"], "code": "#include <iostream>\n\nclass Base {};\nclass Derived : public Base {};\n\nvoid Throw(int n) {\n  if (n == 0) throw Derived();\n  if (n == 1) throw Base();\n  throw n;\n}\nint main() {\n  for (int i = 0; i < 3; i++) {\n    try { Throw(i); }\n    catch (Base&) { std::cout << \"B \"; }\n    catch (Derived&) { std::cout << \"D \"; }\n    catch (...) { std::cout << \"? \"; }\n  }\n}"},
+{"s": "gichul", "g": "catchorder", "gt": "상속 관계 Exception catch 출력 순서", "ch": 5, "why": "out_of_range 는 logic_error 의 자식. runtime_error 는 안 맞고 logic_error 에서 잡힘.", "t": "pick", "q": "출력은?", "a": "logic out_of_range", "opts": ["logic out_of_range", "out_of_range out_of_range", "exception out_of_range", "logic std::exception"], "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\n#include <exception>\n\nint main() {\n  std::vector<int> v(2);\n  try { v.at(5); }\n  catch (const std::runtime_error& e) { std::cout << \"runtime \"; }\n  catch (const std::logic_error& e) { std::cout << \"logic \"; }\n  catch (const std::exception& e) { std::cout << \"exception \"; }\n  try { v.at(5); }\n  catch (const std::out_of_range& e) { std::cout << \"out_of_range\"; }\n}"},
+{"s": "gichul", "g": "nested", "gt": "Class1::Class2 는 상속이 아니다", "ch": 5, "why": "Inner 는 Outer <b>안에 선언된</b> 클래스일 뿐 자식이 아님 → Outer& 에 안 걸림.", "t": "pick", "q": "출력은?", "a": "Inner", "opts": ["Inner", "Outer", "terminate", "컴파일 오류"], "code": "#include <iostream>\n\nclass Outer {\n public:\n  class Inner {};\n};\nint main() {\n  try { throw Outer::Inner(); }\n  catch (Outer&) { std::cout << \"Outer\"; }\n  catch (Outer::Inner&) { std::cout << \"Inner\"; }\n}"},
+{"s": "gichul", "g": "nested", "gt": "Class1::Class2 는 상속이 아니다", "ch": 5, "why": "중첩 클래스 ≠ 상속 → 아무도 못 잡음 → terminate.", "t": "pick", "q": "판정!", "a": "런타임 오류 (terminate)", "code": "#include <iostream>\n\nclass Outer {\n public:\n  class Inner {};\n};\nint main() {\n  try { throw Outer::Inner(); }\n  catch (Outer&) { std::cout << \"Outer\"; }\n}", "opts": "V"},
+{"s": "gichul", "g": "nested", "gt": "Class1::Class2 는 상속이 아니다", "ch": 5, "why": "이번엔 Inner 가 Outer 를 <b>진짜로 상속</b> → 부모 catch 에 잡힘. 이름이 Outer:: 인지가 아니라 상속인지가 기준.", "t": "pick", "q": "출력은?", "a": "Outer", "opts": ["Outer", "terminate", "컴파일 오류", "아무것도 안 나옴"], "code": "#include <iostream>\n\nclass Outer {\n public:\n  class Inner;\n};\nclass Outer::Inner : public Outer {};\n\nint main() {\n  try { throw Outer::Inner(); }\n  catch (Outer&) { std::cout << \"Outer\"; }\n}"},
+{"s": "gichul", "g": "propagate", "gt": "catch 못 하면 함수 밖으로", "ch": 5, "why": "B 의 catch 는 logic_error 라 안 맞음 → B 의 나머지(B-end)도 건너뛰고 main 으로 나감.", "t": "pick", "q": "출력은?", "a": "C1 main end", "opts": ["C1 main end", "C1 B-catch B-end end", "C1 B-end main end", "C1 C2 main end"], "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nvoid C() {\n  std::cout << \"C1 \";\n  throw std::runtime_error(\"x\");\n  std::cout << \"C2 \";\n}\nvoid B() {\n  try { C(); }\n  catch (const std::logic_error&) { std::cout << \"B-catch \"; }\n  std::cout << \"B-end \";\n}\nint main() {\n  try { B(); }\n  catch (const std::exception&) { std::cout << \"main \"; }\n  std::cout << \"end\";\n}"},
+{"s": "gichul", "g": "propagate", "gt": "catch 못 하면 함수 밖으로", "ch": 5, "why": "Stack unwinding: catch 로 가기 <b>전에</b> 지역 객체가 생성 역순으로 소멸 → ~a ~b 다음 catch.", "t": "pick", "q": "출력은?", "a": "~a ~b catch", "opts": ["~a ~b catch", "catch ~a ~b", "~b ~a catch", "~a catch ~b"], "code": "#include <iostream>\n#include <string>\n\nstruct T {\n  std::string n;\n  ~T() { std::cout << \"~\" << n << \" \"; }\n};\nvoid f() { T a{\"a\"}; throw 1; }\n\nint main() {\n  try { T b{\"b\"}; f(); }\n  catch (int) { std::cout << \"catch\"; }\n}"},
+{"s": "gichul", "g": "propagate", "gt": "catch 못 하면 함수 밖으로", "ch": 5, "why": "out_of_range 는 logic_error 의 자식 → B 에서 잡힘 → main 의 catch 는 실행 안 됨.", "t": "pick", "q": "출력은?", "a": "B-catch B-end end", "opts": ["B-catch B-end end", "main end", "B-catch main end", "B-end end"], "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nvoid C() { throw std::out_of_range(\"x\"); }\nvoid B() {\n  try { C(); }\n  catch (const std::logic_error&) { std::cout << \"B-catch \"; }\n  std::cout << \"B-end \";\n}\nint main() {\n  try { B(); }\n  catch (const std::exception&) { std::cout << \"main \"; }\n  std::cout << \"end\";\n}"},
+{"s": "gichul", "g": "noexcept", "gt": "noexcept 안 try-catch + 간접 throw", "ch": 5, "why": "간접 throw 지만 noexcept 함수 <b>안에서</b> 잡혀서 밖으로 안 나감 → 정상, \"caught end\".", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nvoid Inner() { throw std::runtime_error(\"err\"); }\n\nvoid Outer() noexcept {\n  try { Inner(); }\n  catch (const std::exception& e) { std::cout << \"caught \"; }\n  std::cout << \"end\";\n}\nint main() { Outer(); }", "opts": "V"},
+{"s": "gichul", "g": "noexcept", "gt": "noexcept 안 try-catch + 간접 throw", "ch": 5, "why": "runtime_error 는 logic_error 로 못 잡음 → noexcept 밖으로 나가는 순간 terminate.", "t": "pick", "q": "판정!", "a": "런타임 오류 (terminate)", "code": "#include <iostream>\n#include <stdexcept>\n\nvoid Inner() { throw std::runtime_error(\"err\"); }\n\nvoid Outer() noexcept {\n  try { Inner(); }\n  catch (const std::logic_error& e) { std::cout << \"caught \"; }\n  std::cout << \"end\";\n}\nint main() { Outer(); }", "opts": "V"},
+{"s": "gichul", "g": "noexcept", "gt": "noexcept 안 try-catch + 간접 throw", "ch": 5, "why": "main 에 맞는 catch 가 있어도, noexcept 경계를 넘는 순간 terminate. (간접 throw 라 컴파일 경고도 없음)", "t": "pick", "q": "판정!", "a": "런타임 오류 (terminate)", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nvoid Inner() { throw std::runtime_error(\"err\"); }\n\nvoid Outer() noexcept { Inner(); }\n\nint main() {\n  try { Outer(); }\n  catch (const std::exception& e) { std::cout << \"main\"; }\n}", "opts": "V"},
+{"s": "gichul", "g": "noexcept", "gt": "noexcept 안 try-catch + 간접 throw", "ch": 5, "why": "noexcept(false) = 던질 수 있음 → 그냥 전파돼서 main 에서 잡힘.", "t": "pick", "q": "판정!", "a": "정상 실행", "code": "#include <iostream>\n#include <stdexcept>\n#include <exception>\n\nvoid Inner() { throw std::runtime_error(\"err\"); }\n\nvoid Outer() noexcept(false) { Inner(); }\n\nint main() {\n  try { Outer(); }\n  catch (const std::exception& e) { std::cout << \"main\"; }\n}", "opts": "V"},
+{"s": "gichul", "g": "noexcept", "gt": "noexcept 안 try-catch + 간접 throw", "ch": 5, "why": "실행 중에 std::terminate() → <b>런타임 오류</b>. (직접 throw 면 경고 정도)", "t": "ox", "q": "noexcept 함수 밖으로 Exception 이 나가면 <b>컴파일 오류</b>가 난다.", "a": false},
+{"s": "gichul", "g": "fixrange", "gt": "범위 밖 코드를 catch 로 고치기", "ch": 5, "why": "at() 은 범위 검사 → out_of_range throw → 잡힘.", "t": "pick", "q": "출력은?", "a": "out", "opts": ["out", "0", "아무것도 안 나옴", "terminate"], "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\n\nint main() {\n  std::vector<int> v = {1, 2, 3};\n  try { std::cout << v.at(5); }\n  catch (const std::out_of_range& e) { std::cout << \"out\"; }\n}"},
+{"s": "gichul", "g": "fixrange", "gt": "범위 밖 코드를 catch 로 고치기", "ch": 5, "why": "[] 는 Exception 을 안 던짐. 고칠 때는 <b>[] → at()</b> 으로 바꾸고 const 참조로 catch.", "t": "pick", "q": "v 의 크기가 3 일 때, try { std::cout << v[5]; } catch (const std::out_of_range& e) { ... } 는?", "a": "안 잡힘 ([] 는 검사 안 함, 미정의 동작)", "opts": ["안 잡힘 ([] 는 검사 안 함, 미정의 동작)", "out_of_range 로 잡힘", "컴파일 오류"]},
+{"s": "gichul", "g": "fixrange", "gt": "범위 밖 코드를 catch 로 고치기", "ch": 5, "why": "out_of_range → logic_error → exception. 부모 std::exception 으로도 잡힘.", "t": "pick", "q": "출력은?", "a": "std", "opts": ["std", "out", "terminate", "아무것도 안 나옴"], "code": "#include <iostream>\n#include <vector>\n#include <exception>\n\nint main() {\n  std::vector<int> v = {1, 2, 3};\n  try { v.at(5); }\n  catch (const std::exception& e) { std::cout << \"std\"; }\n}"},
+{"s": "gichul", "g": "fixrange", "gt": "범위 밖 코드를 catch 로 고치기", "ch": 5, "why": "map::at 도 없는 키면 <b>out_of_range</b>. invalid_argument 와는 형제라 못 잡음 → terminate.", "t": "pick", "q": "판정!", "a": "런타임 오류 (terminate)", "code": "#include <iostream>\n#include <string>\n#include <map>\n#include <stdexcept>\n\nint main() {\n  std::map<std::string, int> m;\n  try { std::cout << m.at(\"x\"); }\n  catch (const std::invalid_argument& e) { std::cout << \"caught\"; }\n}", "opts": "V"},
+{"s": "gichul", "g": "container", "gt": "상황별 컨테이너 고르기", "ch": 2, "why": "정렬 + 중복 없음 = set.", "t": "pick", "q": "중복 없이, 항상 정렬된 상태로 보관하고 싶다.", "a": "std::set", "opts": ["std::set", "std::vector", "std::unordered_set", "std::list"]},
+{"s": "gichul", "g": "container", "gt": "상황별 컨테이너 고르기", "ch": 2, "why": "deque: 양 끝 삽입·삭제 O(1) + [] 가능.", "t": "pick", "q": "앞과 뒤 양쪽에 자주 넣고 빼면서, 인덱스로도 접근하고 싶다.", "a": "std::deque", "opts": ["std::deque", "std::vector", "std::list", "std::stack"]},
+{"s": "gichul", "g": "container", "gt": "상황별 컨테이너 고르기", "ch": 2, "why": "키 → 값 + 키 정렬 = map. 순서가 필요 없으면 unordered_map.", "t": "pick", "q": "이름(키)으로 점수(값)를 찾고, 이름 순으로 출력하고 싶다.", "a": "std::map", "opts": ["std::map", "std::unordered_map", "std::set", "std::multiset"]},
+{"s": "gichul", "g": "container", "gt": "상황별 컨테이너 고르기", "ch": 2, "why": "LIFO = stack, FIFO = queue.", "t": "pick", "q": "가장 나중에 넣은 것을 먼저 꺼낸다 (LIFO).", "a": "std::stack", "opts": ["std::stack", "std::queue", "std::priority_queue", "std::deque"]},
+{"s": "gichul", "g": "container", "gt": "상황별 컨테이너 고르기", "ch": 2, "why": "list: 위치를 알면 중간 삽입·삭제 O(1).", "t": "pick", "q": "iterator 로 가리키는 위치의 중간 삽입·삭제가 아주 잦다.", "a": "std::list", "opts": ["std::list", "std::vector", "std::deque", "std::array"]},
 ];
+Q.forEach(q=>{if(q.opts==='V')q.opts=V});
 
-// 컴파일러 판정 추가 문제 (judge_extra.py 에서 생성, clang++ 로 검증함)
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::set<int> s = {3, 1, 2};\n  *s.begin() = 10;\n}", "why": "set 의 원소는 <b>const</b> (정렬 순서를 지키려고). 바꾸려면 지우고 다시 insert."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "void Show(const std::map<std::string, int>& m) {\n  std::cout << m[\"a\"];\n}\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}};\n  Show(m);\n}", "why": "const map 에는 <code>operator[]</code> 를 못 씀 (없으면 삽입하는 연산). <code>m.at(\"a\")</code> 나 <code>find</code> 사용."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Pair {\n public:\n  Pair(T fst, T snd) : fst_(fst), snd_(snd) {}\n private:\n  T fst_, snd_;\n};\nint main() {\n  Pair<double> dp(1.4, 9.7);\n  Pair<int> ip = dp;\n}", "why": "<code>Pair&lt;int&gt;</code> 와 <code>Pair&lt;double&gt;</code> 은 서로 무관한 타입. Pair 자체는 타입이 아닌 틀."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Box {\n public:\n  Box() {}\n private:\n  T value_;\n};\nint main() { Box b; }", "why": "CTAD 는 생성자 인수로 추론하는데 <code>Box()</code> 에는 T 의 단서가 없음 → 컴파일 오류. <code>Box&lt;int&gt; b;</code> 는 OK."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Make() { return T(); }\n\nint main() { auto x = Make(); }", "why": "T 가 반환 타입에만 있어서 호출 인수로 추론할 수 없음. <code>Make&lt;int&gt;()</code> 처럼 명시해야 함."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max<double>(3, 7.2); }", "why": "Template 인수를 명시하면 추론을 안 하므로 3 이 double 로 변환됨 → 7.2 출력. (생략하면 T 충돌로 컴파일 오류)"},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  try { throw std::length_error(\"Length error.\"); }\n  catch (const std::logic_error& e) { std::cout << \"logic\"; }\n  catch (const std::length_error& e) { std::cout << \"length\"; }\n}", "why": "부모 catch 가 위에 있으면 아래 자식 catch 는 영원히 실행 안 됨 → 컴파일러는 <b>경고만</b> (-Wexceptions). 실행하면 \"logic\". 그래서 자식을 먼저."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void Fun() { throw; }\n\nint main() {\n  try { Fun(); }\n  catch (...) { std::cout << \"caught\"; }\n}", "why": "처리 중인 Exception 없이 <code>throw;</code> → <code>std::terminate()</code>. catch (...) 가 있어도 소용 X."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "void Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(p);\n}", "why": "값으로 받는 매개변수에 넘기면 복사 → unique_ptr 는 복사 불가. <code>Take(std::move(p))</code>."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "void Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(std::move(p));\n}", "why": "std::move 로 소유권을 넘김 → 정상, 7 출력. 이후 p 는 비어 있음(nullptr)."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "struct Book { std::string name() const { return \"A\"; } };\n\nint main() {\n  auto sp = std::make_shared<Book>();\n  std::weak_ptr<Book> wp = sp;\n  std::cout << wp->name();\n}", "why": "weak_ptr 는 <code>-&gt;</code> 를 못 씀. 내용을 보려면 <code>wp.lock()</code> 으로 shared_ptr 를 받아서 nullptr 검사 후 사용."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 1, "a": "링크 오류", "q": "판정!", "code": "void Foo();   // 선언만 있음\n\nint main() { Foo(); }", "why": "컴파일은 \"어딘가 있겠지\" 하고 호출만 기록 → 링킹 때 정의를 못 찾음 → <code>undefined reference</code>."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "링크 오류", "q": "세 파일을 같이 빌드하면?", "code": "// pair.h\ntemplate <typename T, typename N>\nclass Pair {\n public:\n  Pair(T fst, N snd);\n  T fst() const;\n private:\n  T fst_; N snd_;\n};\n// pair.cc : 정의 + 명시적 Instantiation\ntemplate <typename T, typename N>\nPair<T, N>::Pair(T fst, N snd) : fst_(fst), snd_(snd) {}\ntemplate <typename T, typename N>\nT Pair<T, N>::fst() const { return fst_; }\ntemplate class Pair<int, double>;\n// main.cc\nint main() { Pair<int, int> p(1, 2); p.fst(); }", "why": "명시적 Instantiation 은 <b>나열한 타입만</b> 생성 (<code>Pair&lt;int, double&gt;</code>). <code>Pair&lt;int, int&gt;</code> 는 생성된 곳이 없음 → 링크 오류."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "세 파일을 같이 빌드하면?", "code": "// pair.h : 위와 같은 선언\n// pair.cc : 정의 + template class Pair<int, double>;\n// main.cc\nint main() {\n  Pair<int, double> p(3, 9.9);\n  std::cout << p.fst();\n}", "why": "pair.cc 에서 <code>Pair&lt;int, double&gt;</code> 을 명시적으로 생성해 뒀으니, main.cc 는 호출만 기록하고 링커가 pair.o 의 정의와 연결 → 정상."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "class Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end());\n}", "why": "<code>sort(first, last)</code> 는 <code>&lt;</code> 로 비교 → Person 에 <code>&lt;</code> 가 없어 Instantiation 시점에 컴파일 오류."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "class Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end(),\n            [](const Person& a, const Person& b) {\n              return a.age() < b.age();\n            });\n}", "why": "비교 함수 comp(a, b) 를 넘기면 OK. \"a 가 b 보다 앞이면 true\". vector 는 Random Access."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::list<int> l = {1, 2, 3};\n  std::reverse(l.begin(), l.end());\n  for (int x : l) std::cout << x;\n}", "why": "reverse 는 Bidirectional 이면 충분 → list OK, \"321\". (sort 는 Random Access 라 list 불가)"},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename... Ts>\nauto Sum(Ts... xs) { return (xs + ...); }\n\nint main() { std::cout << Sum(); }", "why": "빈 pack 에 초기값 없는 <code>+</code> fold → 컴파일 오류. (<code>&amp;&amp;</code> 는 true, <code>||</code> 는 false, 콤마는 void())"},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "template <typename... Ts>\nauto Sum(Ts... xs) { return (0 + ... + xs); }\n\nint main() { std::cout << Sum(); }", "why": "초기값 형태 <code>(0 + ... + xs)</code> → 빈 pack 이면 0. 🔧 내 BuyMany 와 같은 이유."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "void Load() { throw std::runtime_error(\"read\"); }\n\nvoid Safe() noexcept {\n  try { Load(); }\n  catch (...) { std::cout << \"handled\"; }\n}\nint main() { Safe(); }", "why": "간접 throw 지만 noexcept 함수 <b>안에서</b> catch (...) 로 다 잡음 → 정상, \"handled\"."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  try { throw std::out_of_range(\"index 5 >= size 3\"); }\n  catch (std::exception e) { std::cout << e.what(); }\n}", "why": "잡히긴 함 (부모 타입) → 정상 실행. 다만 <b>값으로 catch</b> 해서 Object slicing → what() 이 \"std::exception\" 으로 나옴. const 참조로 받아야 원래 메시지."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "struct A {\n  ~A() { throw std::runtime_error(\"dtor\"); }\n};\nint main() {\n  try { A a; }\n  catch (const std::exception& e) { std::cout << \"caught\"; }\n}", "why": "Destructor 는 기본적으로 <b>noexcept</b> → 소멸자 밖으로 나가는 순간 terminate. try-catch 가 있어도 소용 X (컴파일은 경고만)."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::multimap<std::string, int> score;\n  score[\"kim\"] = 90;\n}", "why": "multimap 은 키 하나에 값이 여러 개라 <code>operator[]</code>, <code>at()</code> 없음. 삽입은 insert / emplace."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "int main() {\n  std::array<int, 3> arr = {1, 2, 3};\n  try { std::cout << arr.at(3); }\n  catch (const std::runtime_error& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(3)</code> 은 <code>std::out_of_range</code> → <b>logic_error</b> 계열이라 runtime_error catch 에 안 걸림 → 아무도 못 잡음 → terminate."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "int main() {\n  try { throw 'h'; }\n  catch (int e) { std::cout << e; }\n}", "why": "char 는 int 와 불일치 (catch 에는 형 변환·승격 없음) → 못 잡음 → terminate."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nvoid Show(T x) { std::cout << \"T\"; }\n\ntemplate <typename T>\nvoid Show<T*>(T* x) { std::cout << \"T*\"; }\n\nint main() { int a = 1; Show(&a); }", "why": "Function template 은 <b>부분 특수화 불가</b> → 컴파일 오류. 오버로딩 <code>template&lt;typename T&gt; void Show(T* x)</code> 로 대체."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "template <typename T>\nstruct TypeName {\n  static std::string Get() { return \"unknown\"; }\n};\ntemplate <typename T>\nstruct TypeName<T*> {\n  static std::string Get() { return TypeName<T>::Get() + \"*\"; }\n};\nint main() { std::cout << TypeName<int*>::Get(); }", "why": "Class template 은 부분 특수화 가능 → T = int 로 <code>TypeName&lt;T*&gt;</code> 선택, \"unknown*\" 출력."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T = int, int kSize>\nclass B {};\n\nint main() { B<int, 3> b; }", "why": "Class template 의 기본값은 <b>목록의 끝에</b>. 기본값 뒤의 매개변수도 모두 기본값이 필요."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "class ShopException : public std::runtime_error {\n public:\n  explicit ShopException(const std::string& m)\n      : std::runtime_error(m) {}\n};\nclass InvalidPriceException : public ShopException {\n public:\n  explicit InvalidPriceException(const std::string& n)\n      : ShopException(\"Invalid price: \" + n) {}\n};\nvoid AddProduct(const std::string& name, unsigned int price) {\n  if (price == 0) throw InvalidPriceException(name);\n}\nint main() {\n  try { AddProduct(\"potion\", 0); }\n  catch (const ShopException& e) { std::cout << e.what(); }\n}", "why": "🔧 내 shop_exception.h 구조. 부모 ShopException 으로 자식 InvalidPriceException 을 잡음 → \"Invalid price: potion\"."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void Load() {\n  try {\n    throw std::runtime_error(\"Duplicate item\");\n  } catch (const std::ios_base::failure&) {\n    throw std::runtime_error(\"Read error\");\n  }\n}\nint main() { Load(); }", "why": "🔧 내 inventory_storage.cc 함정. ios_base::failure 는 runtime_error 의 <b>자식</b>이라 runtime_error 를 못 잡음 → 밖으로 나감 → main 에도 catch 없음 → terminate."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = a;\n}", "why": "🔧 내 week13 Game 처럼 복사 생성자가 <code>= delete</code> → 복사하면 컴파일 오류. <code>Game b = std::move(a);</code> 는 OK."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = std::move(a);\n}", "why": "std::move 로 rvalue 가 되어 Move constructor (= default) 호출 → 정상."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T, typename... Rest>\nvoid Print(T x, Rest... rest) {\n  std::cout << x;\n  Print(rest...);\n}\nvoid Print() {}   // base case 를 재귀 Template \"아래\"에\n\nint main() { Print(1, 2); }", "why": "Template 정의 지점에서는 <code>Print()</code> 가 아직 안 보임 (인수 0개라 ADL 도 X) → 컴파일 오류. base case 는 <b>위에</b> 선언."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::stack<int> st;\n  st.push(1);\n  int x = st.pop();\n}", "why": "<code>pop()</code> 은 반환값 없음 (void). 값은 <code>top()</code> 으로 먼저 확인하고 pop."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::deque<int> d = {3, 1, 2};\n  std::sort(d.begin(), d.end());\n  std::cout << d[0];\n}", "why": "deque 는 Random Access iterator → std::sort OK, \"1\"."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nstruct Point { int x, y; };\n\nint main() {\n  Point p1{1, 2}, p2{3, 4};\n  Max(p1, p2);\n}", "why": "Template 본문이 T 에 <code>&gt;</code> 연산을 요구 → Point 에 없음 → Instantiation 시점에 컴파일 오류. <code>operator&gt;</code> 를 정의하면 OK."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "template <typename T, int kSize>\nclass Array {\n public:\n  int size() const { return kSize; }\n private:\n  T arr_[kSize];\n};\nconstexpr int kN = 4;\n\nint main() {\n  Array<int, kN> b;\n  std::cout << b.size();\n}", "why": "constexpr 변수는 컴파일 타임 상수 → 값 매개변수로 OK, \"4\". (그냥 <code>int n</code> 이면 컴파일 오류)"},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void FunB() noexcept {\n  std::vector<int> v(3);\n  v.at(10);\n}\nint main() {\n  try { FunB(); }\n  catch (const std::out_of_range& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(10)</code> 이 out_of_range 를 throw (간접 throw, 경고 X) → noexcept 밖으로 나가는 순간 terminate. main 의 catch 가 맞아도 소용 X."},{opts:V}));
-Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::map<std::string, int> m;\n  std::cout << m[\"zzz\"] << m.size();\n}", "why": "정상 실행, \"01\". <code>m[\"zzz\"]</code> 를 읽기만 해도 기본값 0 으로 <b>삽입</b>돼서 size 가 1."},{opts:V}));
-
+const LINES={"#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() {\n  std::cout << Max(3, 7.2);\n}": [7], "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> lst = {1, 2, 3, 4, 5};\n  auto it = lst.begin();\n  it += 2;\n  std::cout << *it;\n}": [7], "#include <iostream>\n#include <list>\n#include <algorithm>\n\nint main() {\n  std::list<int> a = {5, 1, 4};\n  std::sort(a.begin(), a.end());\n  for (int x : a) std::cout << x;\n}": [7], "#include <iostream>\n\ntemplate <typename T, int kSize>\nclass Array {\n public:\n  int size() const { return kSize; }\n private:\n  T arr_[kSize];\n};\n\nint main() {\n  int n = 3;\n  Array<int, n> c;\n  std::cout << c.size();\n}": [13], "#include <iostream>\n\nint main() {\n  try { throw 1; }\n  catch (...) { std::cout << \"all\"; }\n  catch (int e) { std::cout << \"int\"; }\n}": [5], "#include <iostream>\n#include <string>\n#include <map>\n\nclass Shop {\n public:\n  void Add(const std::string& name, unsigned int price) {\n    products_[name] = price;\n  }\n  unsigned int Price(const std::string& name) const {\n    return products_[name];\n  }\n private:\n  std::map<std::string, unsigned int> products_;\n};\n\nint main() {\n  Shop shop;\n  shop.Add(\"potion\", 100);\n  std::cout << shop.Price(\"potion\");\n}": [11], "#include <iostream>\n#include <memory>\n\nint main() {\n  std::unique_ptr<int> a = std::make_unique<int>(1);\n  std::unique_ptr<int> b = a;\n  std::cout << *b;\n}": [6], "template <typename T, int N>\nclass Buf {\n public:\n  T data_[N];\n};\n\nint main() {\n  Buf<int, 3> a;\n  Buf<int, 4> b;\n  a = b;\n}": [10], "#include <forward_list>\n#include <utility>\n\ntemplate <typename Iter>\nvoid MyReverse(Iter first, Iter last) {\n  while (first != last && first != --last) {\n    std::swap(*first, *last);\n    ++first;\n  }\n}\n\nint main() {\n  std::forward_list<int> f = {1, 2, 3};\n  MyReverse(f.begin(), f.end());\n}": [6, 14], "#include <set>\n#include <algorithm>\n#include <iterator>\n\ntemplate <typename It>\nvoid MySort(It first, It last) {\n  for (It i = first; i != last; ++i)\n    for (It j = std::next(i); j != last; ++j)\n      if (*j < *i) std::iter_swap(i, j);\n}\n\nint main() {\n  std::set<int> s = {3, 1, 2};\n  MySort(s.begin(), s.end());\n}": [9, 14], "#include <iostream>\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4); }": [6, 9], "#include <string>\n#include <map>\n\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}, {\"b\", 2}};\n  auto pos = m.find(\"b\");\n  pos->first = \"c\";\n}": [7], "#include <set>\n\nint main() {\n  std::set<int> s = {3, 1, 2};\n  *s.begin() = 10;\n}": [5], "#include <iostream>\n#include <string>\n#include <map>\n\nvoid Show(const std::map<std::string, int>& m) {\n  std::cout << m[\"a\"];\n}\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}};\n  Show(m);\n}": [6], "template <typename T>\nclass Pair {\n public:\n  Pair(T fst, T snd) : fst_(fst), snd_(snd) {}\n private:\n  T fst_, snd_;\n};\nint main() {\n  Pair<double> dp(1.4, 9.7);\n  Pair<int> ip = dp;\n}": [10], "template <typename T>\nclass Box {\n public:\n  Box() {}\n private:\n  T value_;\n};\nint main() { Box b; }": [8], "template <typename T>\nT Make() { return T(); }\n\nint main() { auto x = Make(); }": [4], "#include <iostream>\n#include <memory>\n\nvoid Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(p);\n}": [8], "#include <iostream>\n#include <string>\n#include <memory>\n\nstruct Book { std::string name() const { return \"A\"; } };\n\nint main() {\n  auto sp = std::make_shared<Book>();\n  std::weak_ptr<Book> wp = sp;\n  std::cout << wp->name();\n}": [10], "#include <vector>\n#include <algorithm>\n\nclass Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end());\n}": [13], "#include <iostream>\n\ntemplate <typename... Ts>\nauto Sum(Ts... xs) { return (xs + ...); }\n\nint main() { std::cout << Sum(); }": [4, 6], "#include <string>\n#include <map>\n\nint main() {\n  std::multimap<std::string, int> score;\n  score[\"kim\"] = 90;\n}": [6], "#include <iostream>\n\ntemplate <typename T>\nvoid Show(T x) { std::cout << \"T\"; }\n\ntemplate <typename T>\nvoid Show<T*>(T* x) { std::cout << \"T*\"; }\n\nint main() { int a = 1; Show(&a); }": [7], "template <typename T = int, int kSize>\nclass B {};\n\nint main() { B<int, 3> b; }": [1], "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = a;\n}": [9], "#include <iostream>\n\ntemplate <typename T, typename... Rest>\nvoid Print(T x, Rest... rest) {\n  std::cout << x;\n  Print(rest...);\n}\nvoid Print() {}   // base case 를 재귀 Template \"아래\"에\n\nint main() { Print(1, 2); }": [6, 10], "#include <stack>\n\nint main() {\n  std::stack<int> st;\n  st.push(1);\n  int x = st.pop();\n}": [6], "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nstruct Point { int x, y; };\n\nint main() {\n  Point p1{1, 2}, p2{3, 4};\n  Max(p1, p2);\n}": [2, 8], "#include <iostream>\n#include <list>\n\nint main() {\n  std::list<int> l = {1, 2, 3};\n  auto it = l.begin();\n  it += 2;\n  std::cout << *it;\n}": [7], "#include <iostream>\n#include <set>\n\nint main() {\n  std::set<int> s = {1, 2, 3};\n  std::cout << *(s.begin() + 1);\n}": [6], "#include <forward_list>\n\nint main() {\n  std::forward_list<int> f = {1, 2, 3};\n  auto it = f.begin();\n  ++it;\n  --it;\n}": [7], "#include <list>\n#include <algorithm>\n\nint main() {\n  std::list<int> l = {3, 1, 2};\n  std::sort(l.begin(), l.end());\n}": [6], "#include <iostream>\n\ntemplate <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max(3, 'a'); }": [6], "#include <iostream>\n#include <vector>\n\ntemplate <typename T>\nvoid Show(std::vector<T> v) { std::cout << v.size(); }\n\nint main() { Show({1, 2, 3}); }": [7], "#include <iostream>\n\ntemplate <typename T, typename R>\nR Convert(T x) { return x; }\n\nint main() { std::cout << Convert(3.5); }": [6], "#include <iostream>\n\nvoid Print() {}\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3); }": [8, 11], "#include <iostream>\n\ntemplate <typename T>\nvoid Print(T x) { std::cout << x; }\n\ntemplate <typename T, typename S, typename... P>\nvoid Print(T x, S y, P... z) {\n  std::cout << x << y;\n  Print(z...);\n}\n\nint main() { Print(1, 2, 3, 4); }": [9, 12]};
 // 문제 id 는 내용으로 만들어서, 문제를 빼거나 넣어도 오답노트가 엉키지 않게
 const hash=t=>{let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return (h>>>0).toString(36)};
 Q.forEach(q=>{q.id=q.s+'-'+hash(q.q+'|'+(q.code||''))});
 const STAGES=[
- {id:'ox',n:'STAGE 1',name:'OX 스피드런',d:'족보 OX + 강의 단골 문장'},
- {id:'judge',n:'STAGE 2',name:'컴파일러가 되어라',d:'코드 보고 정상 / 컴파일 오류 / 링크 오류 / 런타임 오류 판정. 할 때마다 20문제씩 랜덤!',pick:20},
- {id:'out',n:'STAGE 3',name:'출력 예측',d:'오버로딩 순서, catch 순서, 소멸자 순서, variadic'},
- {id:'stl',n:'STAGE 4',name:'STL · Iterator',d:'상황별 Container, Iterator 종류, 알고리즘 요구 조건'},
- {id:'tmpl',n:'STAGE 5',name:'Template · Variadic',d:'추론, 오버로드 해결, 특수화, fold expression'},
- {id:'exc',n:'STAGE 6',name:'Exception 심화',d:'표준 계층, terminate, throw; , 내 과제 코드'},
- {id:'mod',n:'STAGE 7',name:'Modern C++',d:'스마트 포인터, move, lambda (13·14강)'},
+ {id:'gichul',n:'STAGE 1',name:'기출 변형',d:'기출 문제를 숫자·타입·순서만 바꿔서. 할 때마다 기출마다 변형 하나씩 랜덤!',group:true},
+ {id:'ox',n:'STAGE 2',name:'OX 스피드런',d:'기출 OX + 강의 단골 문장'},
+ {id:'judge',n:'STAGE 3',name:'컴파일러가 되어라',d:'코드 보고 정상 / 컴파일 오류 / 링크 오류 / 런타임 오류 판정. 할 때마다 20문제씩 랜덤!',pick:20},
+ {id:'out',n:'STAGE 4',name:'출력 예측',d:'오버로딩 순서, catch 순서, 소멸자 순서, variadic'},
+ {id:'stl',n:'STAGE 5',name:'STL · Iterator',d:'상황별 Container, Iterator 종류, 알고리즘 요구 조건'},
+ {id:'tmpl',n:'STAGE 6',name:'Template · Variadic',d:'추론, 오버로드 해결, 특수화, fold expression'},
+ {id:'exc',n:'STAGE 7',name:'Exception 심화',d:'표준 계층, terminate, throw; , 내 과제 코드'},
+ {id:'mod',n:'STAGE 8',name:'Modern C++',d:'스마트 포인터, move, lambda (13·14강)'},
  {id:'boss',n:'FINAL',name:'보스전',d:'전 범위 랜덤 25문제. 하트 3개, 실수하면 끝!',boss:true}
 ];
-const CH=['족보 답','오류 판정 순서','STL','Template','고급 Template·Iterator','Exception','13·14강','30초 체크'];
+const CH=['기출 답','오류 판정 순서','STL','Template','고급 Template·Iterator','Exception','13·14강','30초 체크'];
 const KEY='ood-final-game-v1';
 let save={best:{},wrong:[],timer:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.best)save=Object.assign(save,s)}catch(e){}
@@ -1136,6 +1075,9 @@ const qhtml=s=>esc(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rankOf=p=>p>=90?'S':p>=75?'A':p>=60?'B':'C';
 const G=document.getElementById('p-game');
+const errLines=q=>q.code&&q.a===V[1]?LINES[q.code]:null;
+const codeHtml=(q,cls)=>`<pre class="code"><code>${q.code.split('\n').map((l,i)=>`<span class="L${cls||''}" data-ln="${i+1}"><i>${i+1}</i>${esc(l)||' '}</span>`).join('')}</code></pre>`;
+const ansText=q=>{const L=errLines(q);return (q.t==='ox'?(q.a?'O':'X'):q.a)+(L?' ('+L[0]+'번 줄)':'')};
 const secOf=q=>q.code?30:15;
 const tbtn=()=>`<button class="btn ghost sm tgl" aria-pressed="${save.timer}">⏱ 시간 제한 ${save.timer?'켬':'끔'}</button>`;
 let st=null,tick=null;
@@ -1144,7 +1086,7 @@ function home(){
   clearInterval(tick);st=null;
   const solved=Object.keys(save.best).length;
   G.innerHTML=`<div class="stats"><span><b>${Q.length}</b>문제</span><span><b>${solved}</b>/${STAGES.length} 스테이지 기록</span><span><b>${save.wrong.length}</b>오답노트</span>${tbtn()}</div>
-  <div class="grid">${STAGES.map(s=>{const b=save.best[s.id];const all=Q.filter(q=>q.s===s.id).length;const cnt=s.boss?'25문제':s.pick?all+'문제 중 '+s.pick+'개':all+'문제';
+  <div class="grid">${STAGES.map(s=>{const b=save.best[s.id];const all=Q.filter(q=>q.s===s.id).length;const grp=new Set(Q.filter(q=>q.s===s.id).map(q=>q.g)).size;const cnt=s.boss?'25문제':s.group?'기출 '+grp+'개 · 변형 '+all+'문제':s.pick?all+'문제 중 '+s.pick+'개':all+'문제';
    return `<button class="stage${s.boss?' boss':''}" data-s="${s.id}"><span class="n">${s.n} · ${cnt}</span><h3>${s.name}</h3><span>${s.d}</span>
    <span class="best"><span>${b?'최고 '+b.score+'점 · '+b.pct+'%':'아직 기록 없음'}</span><span class="rk">${b?b.rank:'–'}</span></span></button>`}).join('')}</div>
   <p class="sub" style="margin-top:18px">키보드: 숫자 1~4 로 선택, O / X 키, Enter 로 다음 문제. 시간 제한을 켜면 문제당 15초, 코드 문제는 30초예요.</p>`;
@@ -1152,8 +1094,10 @@ function home(){
 
 function start(id,list){
   const s=STAGES.find(x=>x.id===id)||{id:'retry',name:'오답 다시 풀기'};
-  let qs=list||(s.boss?shuffle(Q).slice(0,25):shuffle(Q.filter(q=>q.s===id)).slice(0,s.pick||999));
-  st={s,qs,i:0,hearts:3,score:0,combo:0,max:0,right:0,wrong:[],done:false};
+  let qs=list;
+  if(!qs&&s.group){const by={};for(const q of shuffle(Q.filter(q=>q.s===id)))if(!by[q.g])by[q.g]=q;qs=shuffle(Object.values(by))}
+  if(!qs)qs=s.boss?shuffle(Q).slice(0,25):shuffle(Q.filter(q=>q.s===id)).slice(0,s.pick||999);
+  st={step:false,s,qs,i:0,hearts:3,score:0,combo:0,max:0,right:0,wrong:[],done:false};
   show();
 }
 
@@ -1167,8 +1111,8 @@ function show(){
    <span class="quit">${tbtn()} <button class="btn ghost sm" data-quit="1">그만하기</button></span></div>
    <div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div>
    <div class="timer" id="tm"${save.timer?'':' hidden'}></div>
-   <div class="box" id="card"><span class="qtag">도감 ${q.ch}장 · ${CH[q.ch]}</span>
-   <p class="q">${qhtml(q.q)}</p>${q.code?`<pre class="code"><code>${esc(q.code)}</code></pre>`:''}
+   <div class="box" id="card">${q.gt?`<span class="qtag">기출: ${esc(q.gt)}</span> `:''}<span class="qtag">도감 ${q.ch}장 · ${CH[q.ch]}</span>
+   <p class="q">${qhtml(q.q)}</p>${q.code?codeHtml(q):''}
    <div class="opts${q.t==='ox'?' ox':''}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${q.t==='ox'?'':`<kbd>${k+1}</kbd>`}<span>${esc(o[0])}</span></button>`).join('')}</div>
    <div class="fb" id="fb"></div></div>`;
   runTimer();
@@ -1177,10 +1121,10 @@ function show(){
 function runTimer(){
   clearInterval(tick);
   const el=document.getElementById('tm');if(!el)return;
-  el.hidden=!save.timer||st.done;el.style.transform='scaleX(1)';
-  if(!save.timer||st.done)return;
+  el.hidden=!save.timer||(st.done&&!st.step);el.style.transform='scaleX(1)';
+  if(!save.timer||(st.done&&!st.step))return;
   const t0=Date.now(),T=secOf(st.qs[st.i])*1000;
-  tick=setInterval(()=>{const r=1-(Date.now()-t0)/T;el.style.transform=`scaleX(${Math.max(r,0)})`;if(r<=0){clearInterval(tick);answer(-1)}},100);
+  tick=setInterval(()=>{const r=1-(Date.now()-t0)/T;el.style.transform=`scaleX(${Math.max(r,0)})`;if(r<=0){clearInterval(tick);st.step?pickLine(-1):answer(-1)}},100);
 }
 
 function answer(k){
@@ -1188,6 +1132,30 @@ function answer(k){
   const q=st.qs[st.i],ok=k>=0&&st.cur[k][1]===q.a;
   const btns=[...G.querySelectorAll('.opt')];
   btns.forEach((b,j)=>{b.disabled=true;const isA=st.cur[j][1]===q.a;if(isA)b.classList.add('right');else if(j===k)b.classList.add('wrong');else b.classList.add('dim')});
+  const L=errLines(q);
+  if(ok&&L){
+    // 2단계: 몇 번째 줄?
+    st.step=true;
+    G.querySelectorAll('#card .L').forEach(x=>x.classList.add('pick'));
+    const fb=document.getElementById('fb');
+    fb.innerHTML=`<span class="stamp ok">컴파일 오류 맞음!</span><p class="q" style="margin-top:10px">그럼 <b>몇 번째 줄</b>에서 오류가 날까? 코드 줄을 눌러요.</p>`;
+    fb.classList.add('on');runTimer();
+    G.querySelector('#card pre').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    return;
+  }
+  finish(ok,k);
+}
+
+function pickLine(n){
+  if(!st||!st.step)return;st.step=false;clearInterval(tick);
+  const q=st.qs[st.i],L=errLines(q),ok=L.includes(n);
+  G.querySelectorAll('#card .L').forEach(x=>{x.classList.remove('pick');const m=+x.dataset.ln;if(L.includes(m))x.classList.add('hit');else if(m===n)x.classList.add('miss')});
+  finish(ok,n<0?-1:0,true);
+}
+
+function finish(ok,k,lineStep){
+  const q=st.qs[st.i];
+  if(!ok&&!lineStep){const L=errLines(q);if(L)G.querySelectorAll('#card .L').forEach(x=>{if(L.includes(+x.dataset.ln))x.classList.add('hit')})}
   if(ok){st.combo++;st.max=Math.max(st.max,st.combo);st.right++;st.score+=100+Math.min(st.combo-1,9)*20;
     save.wrong=save.wrong.filter(id=>id!==q.id)}
   else{st.combo=0;st.hearts--;st.wrong.push(q);if(!save.wrong.includes(q.id))save.wrong.push(q.id)}
@@ -1196,9 +1164,9 @@ function answer(k){
   const hb=G.querySelectorAll('.hud b');hb[0].textContent=st.score;hb[1].textContent=st.combo;
   const card=document.getElementById('card');card.classList.remove('shake','pop');void card.offsetWidth;card.classList.add(ok?'pop':'shake');
   const last=st.hearts<=0||st.i===st.qs.length-1;
-  const ans=q.t==='ox'?(q.a?'O':'X'):q.a;
+  const ans=ansText(q);
   document.getElementById('fb').innerHTML=`<span class="stamp ${ok?'ok':'no'}">${ok?'정답!':k<0?'시간 초과!':'땡!'}</span>${ok&&st.combo>1?`<span class="combo">${st.combo} COMBO</span>`:''}
-   ${ok?'':`<p><b>정답: ${esc(ans)}</b></p>`}<div class="why">${q.why}</div>
+   ${ok?'':`<p><b>정답: ${esc(ans)}</b></p>`}${!ok&&lineStep&&k>=0?'<p class="sub">판정은 맞았는데 줄이 틀렸어요. 초록 줄이 오류 위치예요.</p>':''}<div class="why">${q.why}</div>
    <div class="row"><button class="btn" id="next">${last?'결과 보기':'다음 문제'} ↵</button><button class="btn ghost sm" data-go="${q.ch}">도감 ${q.ch}장 보기</button></div>`;
   document.getElementById('fb').classList.add('on');
   document.getElementById('next').focus({preventScroll:true});
@@ -1224,8 +1192,8 @@ function result(){
   st.retry=st.wrong.slice();
 }
 
-function wli(q){const ans=q.t==='ox'?(q.a?'O':'X'):q.a;
-  return `<li><div class="qq">${qhtml(q.q)}</div>${q.code?`<pre class="code"><code>${esc(q.code)}</code></pre>`:''}<div class="aa">정답: ${esc(ans)}</div><div class="why">${q.why}</div><button class="btn ghost sm" data-go="${q.ch}" style="margin-top:8px">도감 ${q.ch}장</button></li>`}
+function wli(q){const ans=ansText(q);
+  return `<li>${q.gt?`<div class="sub">기출: ${esc(q.gt)}</div>`:''}<div class="qq">${qhtml(q.q)}</div>${q.code?codeHtml(q):''}<div class="aa">정답: ${esc(ans)}</div><div class="why">${q.why}</div><button class="btn ghost sm" data-go="${q.ch}" style="margin-top:8px">도감 ${q.ch}장</button></li>`}
 
 function wrongs(){
   const W=document.getElementById('p-wrongs');const list=save.wrong.map(id=>Q.find(q=>q.id===id)).filter(Boolean);
@@ -1251,6 +1219,7 @@ function goDogam(ch){tab('dogam');const el=document.getElementById('ch'+ch);if(e
  document.getElementById('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({block:'start'})});}
 
 document.addEventListener('click',e=>{
+  const ln=e.target.closest('.L.pick');if(ln)return pickLine(+ln.dataset.ln);
   const t=e.target.closest('button,[data-go]');if(!t)return;
   if(t.classList.contains('tab'))return tab(t.dataset.p);
   if(t.dataset.s)return start(t.dataset.s);
@@ -1269,7 +1238,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(!st||!document.getElementById('p-game').classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
   const q=st.qs[st.i];
-  if(!st.done){
+  if(!st.done&&!st.step){
     if(q.t==='ox'){const k=e.key.toLowerCase();if(k==='o')answer(st.cur.findIndex(c=>c[1]===true));if(k==='x')answer(st.cur.findIndex(c=>c[1]===false))}
     const n=parseInt(e.key,10);if(n>=1&&n<=st.cur.length)answer(n-1);
   }else if(e.key==='Enter'&&document.activeElement.id!=='next'){e.preventDefault();next()}
