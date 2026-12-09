@@ -50,7 +50,9 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 /* 플레이 */
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:12px}
 .hud b{font-size:26px}.hearts{font-size:24px;letter-spacing:2px;color:var(--no)}
-.hud .quit{margin-left:auto}
+.hud .quit{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tgl[aria-pressed=true]{background:var(--hi);color:var(--hiink)}
+.stats .tgl{margin-left:auto}
 .bar{height:12px;border:3px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:var(--ink);width:0}
 .timer{height:8px;background:var(--no);margin:-8px 0 14px;border-radius:99px;transform-origin:left;width:100%}
@@ -1067,12 +1069,53 @@ try { std::cout << v[5]; } catch (...) { }`,why:'<code>[]</code> 는 검사 X(�
 {s:'mod',t:'pick',ch:6,opts:['Rule of Zero','Rule of Five','Rule of Three'],a:'Rule of Zero',q:'RAII 멤버만 써서 특수 멤버 함수를 하나도 안 쓰는 것은?',why:'Rule of Five = 소멸자, 복사 생성/대입, 이동 생성/대입.'},
 ];
 
+// 컴파일러 판정 추가 문제 (judge_extra.py 에서 생성, clang++ 로 검증함)
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::set<int> s = {3, 1, 2};\n  *s.begin() = 10;\n}", "why": "set 의 원소는 <b>const</b> (정렬 순서를 지키려고). 바꾸려면 지우고 다시 insert."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "void Show(const std::map<std::string, int>& m) {\n  std::cout << m[\"a\"];\n}\nint main() {\n  std::map<std::string, int> m = {{\"a\", 1}};\n  Show(m);\n}", "why": "const map 에는 <code>operator[]</code> 를 못 씀 (없으면 삽입하는 연산). <code>m.at(\"a\")</code> 나 <code>find</code> 사용."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Pair {\n public:\n  Pair(T fst, T snd) : fst_(fst), snd_(snd) {}\n private:\n  T fst_, snd_;\n};\nint main() {\n  Pair<double> dp(1.4, 9.7);\n  Pair<int> ip = dp;\n}", "why": "<code>Pair&lt;int&gt;</code> 와 <code>Pair&lt;double&gt;</code> 은 서로 무관한 타입. Pair 자체는 타입이 아닌 틀."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nclass Box {\n public:\n  Box() {}\n private:\n  T value_;\n};\nint main() { Box b; }", "why": "CTAD 는 생성자 인수로 추론하는데 <code>Box()</code> 에는 T 의 단서가 없음 → 컴파일 오류. <code>Box&lt;int&gt; b;</code> 는 OK."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Make() { return T(); }\n\nint main() { auto x = Make(); }", "why": "T 가 반환 타입에만 있어서 호출 인수로 추론할 수 없음. <code>Make&lt;int&gt;()</code> 처럼 명시해야 함."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nint main() { std::cout << Max<double>(3, 7.2); }", "why": "Template 인수를 명시하면 추론을 안 하므로 3 이 double 로 변환됨 → 7.2 출력. (생략하면 T 충돌로 컴파일 오류)"},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  try { throw std::length_error(\"Length error.\"); }\n  catch (const std::logic_error& e) { std::cout << \"logic\"; }\n  catch (const std::length_error& e) { std::cout << \"length\"; }\n}", "why": "부모 catch 가 위에 있으면 아래 자식 catch 는 영원히 실행 안 됨 → 컴파일러는 <b>경고만</b> (-Wexceptions). 실행하면 \"logic\". 그래서 자식을 먼저."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void Fun() { throw; }\n\nint main() {\n  try { Fun(); }\n  catch (...) { std::cout << \"caught\"; }\n}", "why": "처리 중인 Exception 없이 <code>throw;</code> → <code>std::terminate()</code>. catch (...) 가 있어도 소용 X."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "void Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(p);\n}", "why": "값으로 받는 매개변수에 넘기면 복사 → unique_ptr 는 복사 불가. <code>Take(std::move(p))</code>."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "void Take(std::unique_ptr<int> p) { std::cout << *p; }\n\nint main() {\n  auto p = std::make_unique<int>(7);\n  Take(std::move(p));\n}", "why": "std::move 로 소유권을 넘김 → 정상, 7 출력. 이후 p 는 비어 있음(nullptr)."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "struct Book { std::string name() const { return \"A\"; } };\n\nint main() {\n  auto sp = std::make_shared<Book>();\n  std::weak_ptr<Book> wp = sp;\n  std::cout << wp->name();\n}", "why": "weak_ptr 는 <code>-&gt;</code> 를 못 씀. 내용을 보려면 <code>wp.lock()</code> 으로 shared_ptr 를 받아서 nullptr 검사 후 사용."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 1, "a": "링크 오류", "q": "판정!", "code": "void Foo();   // 선언만 있음\n\nint main() { Foo(); }", "why": "컴파일은 \"어딘가 있겠지\" 하고 호출만 기록 → 링킹 때 정의를 못 찾음 → <code>undefined reference</code>."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "링크 오류", "q": "세 파일을 같이 빌드하면?", "code": "// pair.h\ntemplate <typename T, typename N>\nclass Pair {\n public:\n  Pair(T fst, N snd);\n  T fst() const;\n private:\n  T fst_; N snd_;\n};\n// pair.cc : 정의 + 명시적 Instantiation\ntemplate <typename T, typename N>\nPair<T, N>::Pair(T fst, N snd) : fst_(fst), snd_(snd) {}\ntemplate <typename T, typename N>\nT Pair<T, N>::fst() const { return fst_; }\ntemplate class Pair<int, double>;\n// main.cc\nint main() { Pair<int, int> p(1, 2); p.fst(); }", "why": "명시적 Instantiation 은 <b>나열한 타입만</b> 생성 (<code>Pair&lt;int, double&gt;</code>). <code>Pair&lt;int, int&gt;</code> 는 생성된 곳이 없음 → 링크 오류."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "세 파일을 같이 빌드하면?", "code": "// pair.h : 위와 같은 선언\n// pair.cc : 정의 + template class Pair<int, double>;\n// main.cc\nint main() {\n  Pair<int, double> p(3, 9.9);\n  std::cout << p.fst();\n}", "why": "pair.cc 에서 <code>Pair&lt;int, double&gt;</code> 을 명시적으로 생성해 뒀으니, main.cc 는 호출만 기록하고 링커가 pair.o 의 정의와 연결 → 정상."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "class Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end());\n}", "why": "<code>sort(first, last)</code> 는 <code>&lt;</code> 로 비교 → Person 에 <code>&lt;</code> 가 없어 Instantiation 시점에 컴파일 오류."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "class Person {\n public:\n  Person(int age) : age_(age) {}\n  int age() const { return age_; }\n private:\n  int age_;\n};\nint main() {\n  std::vector<Person> v = {Person(12), Person(3)};\n  std::sort(v.begin(), v.end(),\n            [](const Person& a, const Person& b) {\n              return a.age() < b.age();\n            });\n}", "why": "비교 함수 comp(a, b) 를 넘기면 OK. \"a 가 b 보다 앞이면 true\". vector 는 Random Access."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::list<int> l = {1, 2, 3};\n  std::reverse(l.begin(), l.end());\n  for (int x : l) std::cout << x;\n}", "why": "reverse 는 Bidirectional 이면 충분 → list OK, \"321\". (sort 는 Random Access 라 list 불가)"},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename... Ts>\nauto Sum(Ts... xs) { return (xs + ...); }\n\nint main() { std::cout << Sum(); }", "why": "빈 pack 에 초기값 없는 <code>+</code> fold → 컴파일 오류. (<code>&amp;&amp;</code> 는 true, <code>||</code> 는 false, 콤마는 void())"},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "template <typename... Ts>\nauto Sum(Ts... xs) { return (0 + ... + xs); }\n\nint main() { std::cout << Sum(); }", "why": "초기값 형태 <code>(0 + ... + xs)</code> → 빈 pack 이면 0. 🔧 내 BuyMany 와 같은 이유."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "void Load() { throw std::runtime_error(\"read\"); }\n\nvoid Safe() noexcept {\n  try { Load(); }\n  catch (...) { std::cout << \"handled\"; }\n}\nint main() { Safe(); }", "why": "간접 throw 지만 noexcept 함수 <b>안에서</b> catch (...) 로 다 잡음 → 정상, \"handled\"."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  try { throw std::out_of_range(\"index 5 >= size 3\"); }\n  catch (std::exception e) { std::cout << e.what(); }\n}", "why": "잡히긴 함 (부모 타입) → 정상 실행. 다만 <b>값으로 catch</b> 해서 Object slicing → what() 이 \"std::exception\" 으로 나옴. const 참조로 받아야 원래 메시지."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "struct A {\n  ~A() { throw std::runtime_error(\"dtor\"); }\n};\nint main() {\n  try { A a; }\n  catch (const std::exception& e) { std::cout << \"caught\"; }\n}", "why": "Destructor 는 기본적으로 <b>noexcept</b> → 소멸자 밖으로 나가는 순간 terminate. try-catch 가 있어도 소용 X (컴파일은 경고만)."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::multimap<std::string, int> score;\n  score[\"kim\"] = 90;\n}", "why": "multimap 은 키 하나에 값이 여러 개라 <code>operator[]</code>, <code>at()</code> 없음. 삽입은 insert / emplace."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "int main() {\n  std::array<int, 3> arr = {1, 2, 3};\n  try { std::cout << arr.at(3); }\n  catch (const std::runtime_error& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(3)</code> 은 <code>std::out_of_range</code> → <b>logic_error</b> 계열이라 runtime_error catch 에 안 걸림 → 아무도 못 잡음 → terminate."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "int main() {\n  try { throw 'h'; }\n  catch (int e) { std::cout << e; }\n}", "why": "char 는 int 와 불일치 (catch 에는 형 변환·승격 없음) → 못 잡음 → terminate."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nvoid Show(T x) { std::cout << \"T\"; }\n\ntemplate <typename T>\nvoid Show<T*>(T* x) { std::cout << \"T*\"; }\n\nint main() { int a = 1; Show(&a); }", "why": "Function template 은 <b>부분 특수화 불가</b> → 컴파일 오류. 오버로딩 <code>template&lt;typename T&gt; void Show(T* x)</code> 로 대체."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "template <typename T>\nstruct TypeName {\n  static std::string Get() { return \"unknown\"; }\n};\ntemplate <typename T>\nstruct TypeName<T*> {\n  static std::string Get() { return TypeName<T>::Get() + \"*\"; }\n};\nint main() { std::cout << TypeName<int*>::Get(); }", "why": "Class template 은 부분 특수화 가능 → T = int 로 <code>TypeName&lt;T*&gt;</code> 선택, \"unknown*\" 출력."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T = int, int kSize>\nclass B {};\n\nint main() { B<int, 3> b; }", "why": "Class template 의 기본값은 <b>목록의 끝에</b>. 기본값 뒤의 매개변수도 모두 기본값이 필요."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "정상 실행", "q": "판정!", "code": "class ShopException : public std::runtime_error {\n public:\n  explicit ShopException(const std::string& m)\n      : std::runtime_error(m) {}\n};\nclass InvalidPriceException : public ShopException {\n public:\n  explicit InvalidPriceException(const std::string& n)\n      : ShopException(\"Invalid price: \" + n) {}\n};\nvoid AddProduct(const std::string& name, unsigned int price) {\n  if (price == 0) throw InvalidPriceException(name);\n}\nint main() {\n  try { AddProduct(\"potion\", 0); }\n  catch (const ShopException& e) { std::cout << e.what(); }\n}", "why": "🔧 내 shop_exception.h 구조. 부모 ShopException 으로 자식 InvalidPriceException 을 잡음 → \"Invalid price: potion\"."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void Load() {\n  try {\n    throw std::runtime_error(\"Duplicate item\");\n  } catch (const std::ios_base::failure&) {\n    throw std::runtime_error(\"Read error\");\n  }\n}\nint main() { Load(); }", "why": "🔧 내 inventory_storage.cc 함정. ios_base::failure 는 runtime_error 의 <b>자식</b>이라 runtime_error 를 못 잡음 → 밖으로 나감 → main 에도 catch 없음 → terminate."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "컴파일 오류", "q": "판정!", "code": "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = a;\n}", "why": "🔧 내 week13 Game 처럼 복사 생성자가 <code>= delete</code> → 복사하면 컴파일 오류. <code>Game b = std::move(a);</code> 는 OK."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 6, "a": "정상 실행", "q": "판정!", "code": "class Game {\n public:\n  Game() = default;\n  Game(const Game&) = delete;\n  Game(Game&&) = default;\n};\nint main() {\n  Game a;\n  Game b = std::move(a);\n}", "why": "std::move 로 rvalue 가 되어 Move constructor (= default) 호출 → 정상."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T, typename... Rest>\nvoid Print(T x, Rest... rest) {\n  std::cout << x;\n  Print(rest...);\n}\nvoid Print() {}   // base case 를 재귀 Template \"아래\"에\n\nint main() { Print(1, 2); }", "why": "Template 정의 지점에서는 <code>Print()</code> 가 아직 안 보임 (인수 0개라 ADL 도 X) → 컴파일 오류. base case 는 <b>위에</b> 선언."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "컴파일 오류", "q": "판정!", "code": "int main() {\n  std::stack<int> st;\n  st.push(1);\n  int x = st.pop();\n}", "why": "<code>pop()</code> 은 반환값 없음 (void). 값은 <code>top()</code> 으로 먼저 확인하고 pop."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 4, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::deque<int> d = {3, 1, 2};\n  std::sort(d.begin(), d.end());\n  std::cout << d[0];\n}", "why": "deque 는 Random Access iterator → std::sort OK, \"1\"."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "컴파일 오류", "q": "판정!", "code": "template <typename T>\nT Max(T x, T y) { return (x > y) ? x : y; }\n\nstruct Point { int x, y; };\n\nint main() {\n  Point p1{1, 2}, p2{3, 4};\n  Max(p1, p2);\n}", "why": "Template 본문이 T 에 <code>&gt;</code> 연산을 요구 → Point 에 없음 → Instantiation 시점에 컴파일 오류. <code>operator&gt;</code> 를 정의하면 OK."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 3, "a": "정상 실행", "q": "판정!", "code": "template <typename T, int kSize>\nclass Array {\n public:\n  int size() const { return kSize; }\n private:\n  T arr_[kSize];\n};\nconstexpr int kN = 4;\n\nint main() {\n  Array<int, kN> b;\n  std::cout << b.size();\n}", "why": "constexpr 변수는 컴파일 타임 상수 → 값 매개변수로 OK, \"4\". (그냥 <code>int n</code> 이면 컴파일 오류)"},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 5, "a": "런타임 오류 (terminate)", "q": "판정!", "code": "void FunB() noexcept {\n  std::vector<int> v(3);\n  v.at(10);\n}\nint main() {\n  try { FunB(); }\n  catch (const std::out_of_range& e) { std::cout << \"caught\"; }\n}", "why": "<code>at(10)</code> 이 out_of_range 를 throw (간접 throw, 경고 X) → noexcept 밖으로 나가는 순간 terminate. main 의 catch 가 맞아도 소용 X."},{opts:V}));
+Q.push(Object.assign({"s": "judge", "t": "pick", "ch": 2, "a": "정상 실행", "q": "판정!", "code": "int main() {\n  std::map<std::string, int> m;\n  std::cout << m[\"zzz\"] << m.size();\n}", "why": "정상 실행, \"01\". <code>m[\"zzz\"]</code> 를 읽기만 해도 기본값 0 으로 <b>삽입</b>돼서 size 가 1."},{opts:V}));
+
 // 문제 id 는 내용으로 만들어서, 문제를 빼거나 넣어도 오답노트가 엉키지 않게
 const hash=t=>{let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return (h>>>0).toString(36)};
 Q.forEach(q=>{q.id=q.s+'-'+hash(q.q+'|'+(q.code||''))});
 const STAGES=[
- {id:'ox',n:'STAGE 1',name:'OX 스피드런',d:'족보 OX + 강의 단골 문장. 문제당 12초!',timer:12},
- {id:'judge',n:'STAGE 2',name:'컴파일러가 되어라',d:'코드 보고 정상 / 컴파일 오류 / 링크 오류 / 런타임 오류 판정'},
+ {id:'ox',n:'STAGE 1',name:'OX 스피드런',d:'족보 OX + 강의 단골 문장'},
+ {id:'judge',n:'STAGE 2',name:'컴파일러가 되어라',d:'코드 보고 정상 / 컴파일 오류 / 링크 오류 / 런타임 오류 판정. 할 때마다 20문제씩 랜덤!',pick:20},
  {id:'out',n:'STAGE 3',name:'출력 예측',d:'오버로딩 순서, catch 순서, 소멸자 순서, variadic'},
  {id:'stl',n:'STAGE 4',name:'STL · Iterator',d:'상황별 Container, Iterator 종류, 알고리즘 요구 조건'},
  {id:'tmpl',n:'STAGE 5',name:'Template · Variadic',d:'추론, 오버로드 해결, 특수화, fold expression'},
@@ -1082,8 +1125,8 @@ const STAGES=[
 ];
 const CH=['족보 답','오류 판정 순서','STL','Template','고급 Template·Iterator','Exception','13·14강','30초 체크'];
 const KEY='ood-final-game-v1';
-let save={best:{},wrong:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.best)save=s}catch(e){}
+let save={best:{},wrong:[],timer:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.best)save=Object.assign(save,s)}catch(e){}
 // 없어진 스테이지 기록과 없어진 문제는 정리
 for(const k of Object.keys(save.best))if(!STAGES.some(s=>s.id===k))delete save.best[k];
 save.wrong=save.wrong.filter(id=>Q.some(q=>q.id===id));
@@ -1093,21 +1136,23 @@ const qhtml=s=>esc(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rankOf=p=>p>=90?'S':p>=75?'A':p>=60?'B':'C';
 const G=document.getElementById('p-game');
+const secOf=q=>q.code?30:15;
+const tbtn=()=>`<button class="btn ghost sm tgl" aria-pressed="${save.timer}">⏱ 시간 제한 ${save.timer?'켬':'끔'}</button>`;
 let st=null,tick=null;
 
 function home(){
   clearInterval(tick);st=null;
   const solved=Object.keys(save.best).length;
-  G.innerHTML=`<div class="stats"><span><b>${Q.length}</b>문제</span><span><b>${solved}</b>/${STAGES.length} 스테이지 기록</span><span><b>${save.wrong.length}</b>오답노트</span></div>
-  <div class="grid">${STAGES.map(s=>{const b=save.best[s.id];const cnt=s.boss?25:Q.filter(q=>q.s===s.id).length;
-   return `<button class="stage${s.boss?' boss':''}" data-s="${s.id}"><span class="n">${s.n} · ${cnt}문제</span><h3>${s.name}</h3><span>${s.d}</span>
+  G.innerHTML=`<div class="stats"><span><b>${Q.length}</b>문제</span><span><b>${solved}</b>/${STAGES.length} 스테이지 기록</span><span><b>${save.wrong.length}</b>오답노트</span>${tbtn()}</div>
+  <div class="grid">${STAGES.map(s=>{const b=save.best[s.id];const all=Q.filter(q=>q.s===s.id).length;const cnt=s.boss?'25문제':s.pick?all+'문제 중 '+s.pick+'개':all+'문제';
+   return `<button class="stage${s.boss?' boss':''}" data-s="${s.id}"><span class="n">${s.n} · ${cnt}</span><h3>${s.name}</h3><span>${s.d}</span>
    <span class="best"><span>${b?'최고 '+b.score+'점 · '+b.pct+'%':'아직 기록 없음'}</span><span class="rk">${b?b.rank:'–'}</span></span></button>`}).join('')}</div>
-  <p class="sub" style="margin-top:18px">키보드: 숫자 1~4 로 선택, O / X 키, Enter 로 다음 문제.</p>`;
+  <p class="sub" style="margin-top:18px">키보드: 숫자 1~4 로 선택, O / X 키, Enter 로 다음 문제. 시간 제한을 켜면 문제당 15초, 코드 문제는 30초예요.</p>`;
 }
 
 function start(id,list){
   const s=STAGES.find(x=>x.id===id)||{id:'retry',name:'오답 다시 풀기'};
-  let qs=list||(s.boss?shuffle(Q).slice(0,25):shuffle(Q.filter(q=>q.s===id)));
+  let qs=list||(s.boss?shuffle(Q).slice(0,25):shuffle(Q.filter(q=>q.s===id)).slice(0,s.pick||999));
   st={s,qs,i:0,hearts:3,score:0,combo:0,max:0,right:0,wrong:[],done:false};
   show();
 }
@@ -1119,15 +1164,23 @@ function show(){
   st.cur=opts;
   G.innerHTML=`<div class="hud"><span class="hearts" aria-label="하트 ${st.hearts}개">${'♥'.repeat(st.hearts)}${'♡'.repeat(3-st.hearts)}</span>
    <span><b>${st.score}</b>점</span><span>콤보 <b>${st.combo}</b></span><span class="sub">${st.s.name} · ${st.i+1}/${st.qs.length}</span>
-   <button class="btn ghost sm quit">그만하기</button></div>
+   <span class="quit">${tbtn()} <button class="btn ghost sm" data-quit="1">그만하기</button></span></div>
    <div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div>
-   ${st.s.timer?'<div class="timer" id="tm"></div>':''}
+   <div class="timer" id="tm"${save.timer?'':' hidden'}></div>
    <div class="box" id="card"><span class="qtag">도감 ${q.ch}장 · ${CH[q.ch]}</span>
    <p class="q">${qhtml(q.q)}</p>${q.code?`<pre class="code"><code>${esc(q.code)}</code></pre>`:''}
    <div class="opts${q.t==='ox'?' ox':''}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${q.t==='ox'?'':`<kbd>${k+1}</kbd>`}<span>${esc(o[0])}</span></button>`).join('')}</div>
    <div class="fb" id="fb"></div></div>`;
-  if(st.s.timer){const t0=Date.now(),T=st.s.timer*1000,el=document.getElementById('tm');
-    tick=setInterval(()=>{const r=1-(Date.now()-t0)/T;el.style.transform=`scaleX(${Math.max(r,0)})`;if(r<=0){clearInterval(tick);answer(-1)}},100)}
+  runTimer();
+}
+
+function runTimer(){
+  clearInterval(tick);
+  const el=document.getElementById('tm');if(!el)return;
+  el.hidden=!save.timer||st.done;el.style.transform='scaleX(1)';
+  if(!save.timer||st.done)return;
+  const t0=Date.now(),T=secOf(st.qs[st.i])*1000;
+  tick=setInterval(()=>{const r=1-(Date.now()-t0)/T;el.style.transform=`scaleX(${Math.max(r,0)})`;if(r<=0){clearInterval(tick);answer(-1)}},100);
 }
 
 function answer(k){
@@ -1204,7 +1257,10 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('opt'))return answer(+t.dataset.k);
   if(t.id==='next')return next();
   if(t.dataset.go!==undefined)return goDogam(t.dataset.go);
-  if(t.classList.contains('quit')||t.id==='home')return home();
+  if(t.classList.contains('tgl')){save.timer=!save.timer;store();
+    document.querySelectorAll('.tgl').forEach(b=>{b.setAttribute('aria-pressed',save.timer);b.textContent='⏱ 시간 제한 '+(save.timer?'켬':'끔')});
+    if(st)runTimer();return}
+  if(t.dataset.quit||t.id==='home')return home();
   if(t.dataset.again)return start(t.dataset.again);
   if(t.id==='redo')return start('retry',shuffle(st.retry));
   if(t.id==='wplay'){tab('game');return start('retry',shuffle(save.wrong.map(id=>Q.find(q=>q.id===id)).filter(Boolean)))}
