@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OOD 기말 판정 게임</title>
-<meta name="claude:search" content="C++ 객체지향설계 기말고사 범위(STL, Iterator, Template, Variadic, Exception, noexcept, 디자인 패턴, 스마트 포인터)를 퀴즈 게임으로 푸는 페이지. 스테이지를 골라 OX, 코드 판정(컴파일 오류·링크 오류·런타임 오류), 출력 예측, 패턴 맞히기를 하며 콤보와 점수를 쌓는다. 오락실 기판 같은 노랑·검정 화면에 코드 카드가 뜨고, 도감 탭에 개념 정리 전문, 오답노트 탭에 틀린 문제가 모인다.">
+<meta name="claude:search" content="C++ 객체지향설계 기말고사 범위(STL, Iterator, Template, Variadic, Exception, noexcept, 스마트 포인터)를 퀴즈 게임으로 푸는 페이지. 스테이지를 골라 OX, 코드 판정(컴파일 오류·링크 오류·런타임 오류), 출력 예측을 하며 콤보와 점수를 쌓는다. 오락실 기판 같은 노랑·검정 화면에 코드 카드가 뜨고, 도감 탭에 개념 정리 전문, 오답노트 탭에 틀린 문제가 모인다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -159,26 +159,6 @@ pre.code{background:var(--code);color:var(--codeink);border-radius:12px;padding:
 <td>Exception은 무조건 잡는 게 좋다</td>
 <td><strong>X</strong></td>
 <td><strong>처리할 수 있는 곳에서만</strong> catch. 모르면 잡지 말고 전파</td>
-</tr>
-<tr>
-<td>디자인 패턴은 알고리즘의 일종이다</td>
-<td><strong>X</strong></td>
-<td>자주 생기는 <strong>설계 문제의 재사용 가능한 해법(구조)</strong>. 구체적인 절차/코드가 아님</td>
-</tr>
-<tr>
-<td>Builder는 복잡한 객체를 쉽고 간단하게 생성</td>
-<td><strong>O</strong></td>
-<td>단계별로 조립해서 복잡한 객체 생성</td>
-</tr>
-<tr>
-<td>Facade는 제3자 모듈의 기능을 향상시킨다</td>
-<td><strong>X</strong></td>
-<td>Facade는 <strong>복잡한 걸 단순한 창구 하나로</strong> 감싸는 것. 기능 추가는 Decorator, 인터페이스 맞추기는 Adapter</td>
-</tr>
-<tr>
-<td>Android implicit (intent/broadcast) 는 Observer의 좋은 예</td>
-<td><strong>O (아마)</strong></td>
-<td>등록해 둔 수신자들에게 이벤트를 알림 = 발행/구독. ⚠ 족보 문장이 잘려 있어 원문 확인 필요</td>
 </tr>
 <tr>
 <td>list iterator에 <code>+=</code></td>
@@ -793,192 +773,7 @@ try {
 <li><code>week13/game.cc</code> 생성자: <code>player</code> 가 nullptr 이면 <code>throw std::invalid_argument(...)</code> (생성자는 반환값이 없으니 exception 으로 알림)</li>
 </ul>
 <hr />
-<h2>6. 디자인 패턴 (받은 PDF 에 없음 → 일반 GoF 기준)</h2>
-<blockquote>
-<p>강의 자료가 없어서 표준적인 정의로 정리했어요. 교수님 PPT 를 받으면 표현만 맞춰 보세요.</p>
-</blockquote>
-<h3>6-1. 분류</h3>
-<ul>
-<li><strong>생성(Creational)</strong>: 객체를 <strong>어떻게 만들지</strong></li>
-<li><strong>구조(Structural)</strong>: 클래스/객체를 <strong>어떻게 조합할지</strong></li>
-<li><strong>행위(Behavioral)</strong>: 객체끼리 <strong>어떻게 일을 나누고 소통할지</strong></li>
-</ul>
-<h3>6-2. 패턴별 한 줄 + 문제 키워드 + 코드 모양</h3>
-<table>
-<thead>
-<tr>
-<th>패턴</th>
-<th>한 줄</th>
-<th>문제에 이런 말 나오면</th>
-<th>코드 모양</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Singleton</strong></td>
-<td>인스턴스 딱 1개 + 전역 접근</td>
-<td>"하나만", 설정, 로거</td>
-<td><code>private</code> 생성자 + <code>static Instance()</code></td>
-</tr>
-<tr>
-<td><strong>Factory Method</strong></td>
-<td>생성을 함수/하위 클래스에 맡김</td>
-<td>"어떤 타입 만들지 실행 중 결정"</td>
-<td><code>Create(type)</code> 이 <code>unique_ptr&lt;Base&gt;</code> 반환</td>
-</tr>
-<tr>
-<td><strong>Abstract Factory</strong></td>
-<td>관련 객체 <strong>묶음(제품군)</strong> 생성</td>
-<td>윈도우/맥 UI 세트, 테마</td>
-<td>팩토리 인터페이스에 <code>CreateButton()</code>, <code>CreateMenu()</code></td>
-</tr>
-<tr>
-<td><strong>Builder</strong></td>
-<td>복잡한 객체를 <strong>단계별로</strong> 조립</td>
-<td>옵션 많은 생성자, 선택 매개변수</td>
-<td><code>.SetA().SetB().Build()</code> (체이닝)</td>
-</tr>
-<tr>
-<td><strong>Prototype</strong></td>
-<td>기존 객체 <strong>복제</strong>로 생성</td>
-<td>"복사해서 만든다"</td>
-<td><code>virtual Clone()</code></td>
-</tr>
-<tr>
-<td><strong>Adapter</strong></td>
-<td>안 맞는 <strong>인터페이스를 맞춰줌</strong></td>
-<td>외부 라이브러리 / 옛 코드 재사용</td>
-<td>새 인터페이스 구현 + 안에서 옛 객체 호출</td>
-</tr>
-<tr>
-<td><strong>Decorator</strong></td>
-<td>감싸서 <strong>기능을 동적으로 추가</strong></td>
-<td>기능을 겹겹이 덧붙임 (스트림, 커피 토핑)</td>
-<td>같은 인터페이스 상속 + 내부에 같은 타입 보유</td>
-</tr>
-<tr>
-<td><strong>Facade</strong></td>
-<td>복잡한 하위 시스템에 <strong>단순한 창구 하나</strong></td>
-<td>"사용하기 쉽게", 여러 모듈 한 번에</td>
-<td>클래스 하나가 여러 객체를 갖고 간단한 함수 제공</td>
-</tr>
-<tr>
-<td><strong>Proxy</strong></td>
-<td>대리 객체가 <strong>접근을 제어</strong></td>
-<td>지연 로딩, 권한, 캐시</td>
-<td>같은 인터페이스, 진짜 객체 대신 받음</td>
-</tr>
-<tr>
-<td><strong>Composite</strong></td>
-<td>부분-전체를 <strong>트리</strong>로, 똑같이 다룸</td>
-<td>폴더/파일, 그룹 도형</td>
-<td>자식 리스트를 가진 노드도 같은 인터페이스</td>
-</tr>
-<tr>
-<td><strong>Bridge</strong></td>
-<td>추상과 구현을 <strong>분리</strong>해 따로 확장</td>
-<td>도형 × 그리기 API 조합 폭발</td>
-<td>추상 클래스가 구현 객체 포인터를 가짐</td>
-</tr>
-<tr>
-<td><strong>Flyweight</strong></td>
-<td>공유로 <strong>메모리 절약</strong></td>
-<td>같은 글꼴/나무 수천 개</td>
-<td>공유 객체 풀(map)</td>
-</tr>
-<tr>
-<td><strong>Observer</strong></td>
-<td>상태 바뀌면 <strong>구독자 전부에게 알림</strong></td>
-<td>이벤트, 구독, 알림, MVC, 리스너</td>
-<td><code>Attach()</code>, <code>Notify()</code> 가 리스트 돌며 <code>Update()</code></td>
-</tr>
-<tr>
-<td><strong>Strategy</strong></td>
-<td>알고리즘을 <strong>객체로 갈아끼움</strong></td>
-<td>정렬·결제 방식 교체</td>
-<td>인터페이스 포인터/함수 객체를 주입</td>
-</tr>
-<tr>
-<td><strong>Template Method</strong></td>
-<td>큰 틀은 부모, <strong>세부 단계만</strong> 자식이</td>
-<td>순서 고정, 일부만 다름</td>
-<td>부모의 non-virtual 함수가 virtual 단계 호출</td>
-</tr>
-<tr>
-<td><strong>Iterator</strong></td>
-<td>내부 구조 몰라도 <strong>순회</strong></td>
-<td>컨테이너 순회</td>
-<td><code>begin/end</code>, <code>++</code>, <code>*</code></td>
-</tr>
-<tr>
-<td><strong>Visitor</strong></td>
-<td>클래스 안 고치고 <strong>새 연산 추가</strong></td>
-<td>원소 종류별로 다른 처리, 트리 순회</td>
-<td><code>Accept(Visitor&amp; v) { v.Visit(*this); }</code> (<strong>이중 디스패치</strong>)</td>
-</tr>
-<tr>
-<td><strong>Command</strong></td>
-<td>요청을 <strong>객체로</strong></td>
-<td>실행 취소(undo), 큐, 매크로</td>
-<td><code>Execute()</code>/<code>Undo()</code> 객체</td>
-</tr>
-<tr>
-<td><strong>State</strong></td>
-<td>상태별 동작을 <strong>상태 객체로</strong></td>
-<td>상태 따라 행동이 바뀜 (자판기)</td>
-<td>현재 상태 객체에 위임</td>
-</tr>
-<tr>
-<td><strong>Chain of Responsibility</strong></td>
-<td>처리할 수 있는 객체까지 <strong>넘김</strong></td>
-<td>이벤트 버블링, 결재 라인</td>
-<td><code>next_-&gt;Handle()</code></td>
-</tr>
-<tr>
-<td><strong>Mediator</strong></td>
-<td>객체끼리 직접 말고 <strong>중재자 통해</strong></td>
-<td>채팅방, 컴포넌트 간 통신</td>
-<td>모두 Mediator 만 앎</td>
-</tr>
-<tr>
-<td><strong>Memento</strong></td>
-<td>상태 <strong>저장/복원</strong></td>
-<td>세이브, 되돌리기</td>
-<td><code>CreateMemento()</code>, <code>Restore()</code></td>
-</tr>
-</tbody>
-</table>
-<h3>6-3. Visitor 알아보는 법 (족보: 코드 보고 답 = visitor)</h3>
-<pre><code class="language-cpp">class Visitor { public:
-  virtual void Visit(Circle&amp;) = 0;
-  virtual void Visit(Rect&amp;) = 0;        // 원소 타입별 Visit 오버로드
-};
-class Shape { public: virtual void Accept(Visitor&amp; v) = 0; };
-class Circle : public Shape { public:
-  void Accept(Visitor&amp; v) override { v.Visit(*this); }   // ★ 이 한 줄이 특징
-};
-class AreaVisitor : public Visitor { ... };   // 새 연산 = 새 Visitor 클래스
-</code></pre>
-<ul>
-<li><code>Accept</code> 에서 <code>v.Visit(*this)</code> → 1번: 원소의 동적 타입(virtual Accept), 2번: Visitor 의 동적 타입(virtual Visit) = <strong>이중 디스패치</strong></li>
-<li>장점: 원소 클래스 안 고치고 연산 추가 / 단점: 원소 종류 추가하면 모든 Visitor 수정</li>
-<li>(14강 <code>std::variant</code> + <code>std::visit</code> 도 같은 생각: 타입별로 처리를 고름)</li>
-</ul>
-<h3>6-4. 헷갈리는 쌍</h3>
-<ul>
-<li><strong>Adapter vs Facade vs Decorator vs Proxy</strong>: 인터페이스 <strong>변환</strong> / 여러 개를 <strong>단순화</strong> / <strong>기능 추가</strong> / <strong>접근 제어</strong> (뒤의 두 개는 원래와 <strong>같은</strong> 인터페이스)</li>
-<li><strong>Strategy vs Template Method</strong>: 객체 <strong>조합</strong>(갈아끼움) / <strong>상속</strong>(틀은 부모)</li>
-<li><strong>Factory Method vs Abstract Factory vs Builder</strong>: 하나 생성 / 제품 <strong>군</strong> 생성 / <strong>단계별</strong> 조립</li>
-</ul>
-<p>🔧 내 코드에 굳이 이름을 붙이면</p>
-<ul>
-<li><code>week13/character_factory.cc</code>: <code>type</code> 문자열 보고 <code>std::make_unique&lt;Warrior/Mage/Monster&gt;</code> 를 <code>unique_ptr&lt;GameCharacter&gt;</code> 로 반환 → <strong>Factory</strong></li>
-<li><code>week13/game.h</code>: <code>Game</code> 이 <code>Shop</code>, <code>Inventory</code>, <code>InventoryStorage</code>, 몬스터 목록을 갖고 <code>BuyItems(...)</code> 같은 단순한 함수만 보여줌 → <strong>Facade</strong> 와 비슷</li>
-<li><code>Storage::Sort(Compare comp)</code> 에 비교 람다를 넘겨 정렬 기준을 바꿈 → <strong>Strategy</strong> 와 같은 생각</li>
-<li>STL iterator → <strong>Iterator</strong> 패턴 그 자체</li>
-</ul>
-<hr />
-<h2>7. 13·14강 (족보엔 없지만 시험 범위일 수 있음, 짧게)</h2>
+<h2>6. 13·14강 (족보엔 없지만 시험 범위일 수 있음, 짧게)</h2>
 <ul>
 <li><strong>lvalue / rvalue</strong>: <code>std::move</code> 는 rvalue 로 <strong>캐스팅만</strong> 함. lvalue → copy 생성자, <code>std::move(x)</code> → move 생성자, <code>const T&amp;&amp;</code> 는 copy 로</li>
 <li><strong>Rule of Five</strong> (소멸자, 복사 생성/대입, 이동 생성/대입) / <strong>Rule of Zero</strong> (RAII 멤버만 쓰면 아무것도 안 써도 됨)</li>
@@ -990,7 +785,7 @@ class AreaVisitor : public Visitor { ... };   // 새 연산 = 새 Visitor 클래
 <li><code>std::function&lt;bool(const T&amp;)&gt;</code>, <code>std::optional</code> (<code>nullopt</code>, <code>*opt</code>, <code>value_or</code>), <code>std::variant</code> + <code>std::visit</code>, structured binding <code>auto [k, v]</code>, <code>constexpr</code>, <code>if constexpr</code></li>
 </ul>
 <hr />
-<h2>8. 시험 직전 30초 체크</h2>
+<h2>7. 시험 직전 30초 체크</h2>
 <ul>
 <li>[ ] 오버로딩: <strong>일반 정확 → Template 정확 → 형 변환</strong>. char→int 는 승격(정확 X)</li>
 <li>[ ] 추론: 충돌하면 오류, <strong>형 변환 안 해줌</strong></li>
@@ -1005,7 +800,6 @@ class AreaVisitor : public Visitor { ... };   // 새 연산 = 새 Visitor 클래
 <li>[ ] 소멸자 역순 + catch 전에</li>
 <li>[ ] noexcept 밖으로 나가면 <strong>실행 중</strong> terminate (직접 throw 는 경고만), 안에서 다 잡으면 정상</li>
 <li>[ ] 아무 타입이나 throw 가능</li>
-<li>[ ] 디자인 패턴 ≠ 알고리즘, Facade = 단순화, Visitor = <code>Accept</code> 안에서 <code>v.Visit(*this)</code></li>
 </ul></div>
 </div>
 
@@ -1023,10 +817,6 @@ const Q = [
 {s:'ox',t:'ox',ch:1,q:'link 에러는 컴파일 시점에 발생한다.',a:false,why:'컴파일(.cc → .o)이 다 끝난 뒤 <b>링킹</b> 단계에서 발생 (undefined reference).'},
 {s:'ox',t:'ox',ch:5,q:'throw 할 수 있는 exception은 상속받은 것만 가능하다.',a:false,why:'<code>throw 42;</code> <code>throw \'h\';</code> <code>throw "hi";</code> 다 됨. 표준 exception 상속은 <b>권장</b>일 뿐.'},
 {s:'ox',t:'ox',ch:5,q:'Exception은 무조건 잡는 것이 좋다.',a:false,why:'<b>처리할 수 있는 곳에서만</b> catch. 처리 방법을 모르면 잡지 말고 전파, 잡았으면 무시하지 않기.'},
-{s:'ox',t:'ox',ch:6,q:'디자인 패턴은 알고리즘의 일종이다.',a:false,why:'자주 생기는 <b>설계 문제의 재사용 가능한 해법(구조)</b>. 구체적인 절차/코드가 아님.'},
-{s:'ox',t:'ox',ch:6,q:'Builder는 복잡한 객체를 쉽고 간단하게 생성하도록 만든다.',a:true,why:'Builder = 복잡한 객체를 <b>단계별로</b> 조립. <code>.SetA().SetB().Build()</code>'},
-{s:'ox',t:'ox',ch:6,q:'Facade는 제3자의 모듈 기능을 향상시킨다.',a:false,why:'Facade 는 복잡한 하위 시스템에 <b>단순한 창구 하나</b>. 기능 추가는 Decorator, 인터페이스 맞추기는 Adapter.'},
-{s:'ox',t:'ox',ch:6,q:'Android implicit (intent / broadcast) 는 Observer 의 좋은 예이다.',a:true,why:'등록해 둔 수신자들에게 이벤트를 알림 = 발행/구독(Observer). ⚠ 족보 문장이 잘려 있어 원문 확인 필요.'},
 {s:'ox',t:'ox',ch:5,q:'noexcept 함수에서 직접 throw 하면 컴파일 오류가 난다.',a:false,why:'직접 throw 는 <b>경고</b>만 (컴파일 성공). 실행하면 함수 밖으로 나가는 순간 <code>std::terminate()</code>.'},
 {s:'ox',t:'ox',ch:5,q:'catch 는 위에서부터 검사하고, 일치하는 첫 번째 블록 하나만 실행한다.',a:true,why:'일치 조건: 같은 타입 또는 public 기반 클래스. 그래서 <b>자식 catch 를 먼저</b> 써야 함.'},
 {s:'ox',t:'ox',ch:5,q:'throw 3; 은 catch (long x) 에서 잡힌다.',a:false,why:'catch 매칭에는 일반 형 변환이 없음. int 와 long 은 불일치.'},
@@ -1101,7 +891,7 @@ int main() {
   try { FunA(); }
   catch (const std::string& s) { std::cout << s; }
 }`,why:'문자열 리터럴의 타입은 <code>const char*</code> → <code>catch (const std::string&amp;)</code> 와 불일치 → 아무도 못 잡음 → terminate.'},
-{s:'judge',t:'pick',ch:7,opts:V,a:'컴파일 오류',q:'판정!',code:`std::unique_ptr<int> a = std::make_unique<int>(1);
+{s:'judge',t:'pick',ch:6,opts:V,a:'컴파일 오류',q:'판정!',code:`std::unique_ptr<int> a = std::make_unique<int>(1);
 std::unique_ptr<int> b = a;`,why:'unique_ptr 는 주인 1명, <b>복사 불가</b>. <code>std::move(a)</code> 로만 넘김.'},
 {s:'judge',t:'pick',ch:5,opts:V,a:'런타임 오류 (terminate)',q:'판정!',code:`int main() {
   std::vector<int> v = {1, 2, 3};
@@ -1265,46 +1055,21 @@ try { std::cout << v[5]; } catch (...) { }`,why:'<code>[]</code> 는 검사 X(�
 {s:'exc',t:'pick',ch:5,opts:['Exception 으로 알린다','반환값으로 알린다','로그만 남긴다'],a:'Exception 으로 알린다',q:'Constructor 가 실패하면?',why:'반환값이 없는 Constructor 의 유일한 오류 전달 수단. 🔧 내 Game 생성자: player 가 nullptr 이면 <code>throw std::invalid_argument</code>.'},
 {s:'exc',t:'pick',ch:5,opts:['Saturation','Wrap around','Exception'],a:'Saturation',q:'overflow 가 나면 max (경계값) 에 고정하는 전략은?',why:'Wrap around = 반대편 끝부터 / Saturation = 경계값 고정 (오디오 클리핑) / Exception = 처리는 호출자가 결정 (금액 계산).'},
 
-// ───────── 디자인 패턴 감별사
-{s:'pat',t:'pick',ch:6,opts:['Visitor','Composite','Strategy','Iterator'],a:'Visitor',q:'이 코드는 어떤 패턴?',code:`class Shape { public: virtual void Accept(Visitor& v) = 0; };
-class Circle : public Shape { public:
-  void Accept(Visitor& v) override { v.Visit(*this); }
-};
-class AreaVisitor : public Visitor { ... };`,why:'<code>Accept</code> 안에서 <code>v.Visit(*this)</code> = 이중 디스패치. 원소 클래스 안 고치고 새 연산 추가 (원소 종류 추가하면 모든 Visitor 수정).'},
-{s:'pat',t:'pick',ch:6,opts:['Builder','Prototype','Singleton','Factory Method'],a:'Builder',q:'옵션 많은 생성자 → .SetA().SetB().Build() 로 단계별 조립',why:'Builder: 복잡한 객체를 단계별로 조립.'},
-{s:'pat',t:'pick',ch:6,opts:['Singleton','Flyweight','Proxy','Facade'],a:'Singleton',q:'인스턴스가 딱 1개 + 전역 접근 (설정, 로거)',why:'private 생성자 + static Instance().'},
-{s:'pat',t:'pick',ch:6,opts:['Observer','Mediator','Command','State'],a:'Observer',q:'상태가 바뀌면 구독자 전부에게 알린다 (이벤트, 리스너, MVC)',why:'Attach(), Notify() 가 리스트를 돌며 Update().'},
-{s:'pat',t:'pick',ch:6,opts:['Adapter','Facade','Decorator','Bridge'],a:'Adapter',q:'외부 라이브러리 / 옛 코드의 안 맞는 인터페이스를 맞춰 재사용',why:'새 인터페이스 구현 + 안에서 옛 객체 호출. 인터페이스 <b>변환</b>.'},
-{s:'pat',t:'pick',ch:6,opts:['Facade','Adapter','Proxy','Composite'],a:'Facade',q:'복잡한 하위 시스템 여러 개를 단순한 창구 하나로',why:'클래스 하나가 여러 객체를 갖고 간단한 함수 제공. 🔧 내 week13 Game 이 Shop·Inventory·InventoryStorage 를 감싼 것과 비슷.'},
-{s:'pat',t:'pick',ch:6,opts:['Decorator','Adapter','Composite','Template Method'],a:'Decorator',q:'감싸서 기능을 동적으로 겹겹이 추가 (스트림, 커피 토핑)',why:'같은 인터페이스 상속 + 내부에 같은 타입 보유.'},
-{s:'pat',t:'pick',ch:6,opts:['Strategy','Template Method','State','Command'],a:'Strategy',q:'정렬·결제 방식을 객체로 갈아끼운다',why:'인터페이스 포인터/함수 객체를 주입. 🔧 내 Storage::Sort(Compare comp) 에 비교 람다를 넘기는 것과 같은 생각. (Strategy = 조합, Template Method = 상속)'},
-{s:'pat',t:'pick',ch:6,opts:['Command','Memento','Observer','Chain of Responsibility'],a:'Command',q:'요청을 객체로: 실행 취소(undo), 큐, 매크로',why:'Execute()/Undo() 객체.'},
-{s:'pat',t:'pick',ch:6,opts:['Composite','Decorator','Bridge','Flyweight'],a:'Composite',q:'부분-전체를 트리로 똑같이 다룸 (폴더/파일, 그룹 도형)',why:'자식 리스트를 가진 노드도 같은 인터페이스.'},
-{s:'pat',t:'pick',ch:6,opts:['Template Method','Strategy','Builder','Visitor'],a:'Template Method',q:'큰 틀(순서)은 부모가 정하고 세부 단계만 자식이',why:'부모의 non-virtual 함수가 virtual 단계 호출.'},
-{s:'pat',t:'pick',ch:6,opts:['Factory Method','Abstract Factory','Builder','Prototype'],a:'Factory Method',q:'🔧 내 CharacterFactory::Create(type, name) 이 unique_ptr<GameCharacter> 를 반환',why:'어떤 타입을 만들지 실행 중에 결정, 생성을 함수에 맡김. (Abstract Factory = 제품군, Builder = 단계별)'},
-{s:'pat',t:'pick',ch:6,opts:['Proxy','Facade','Adapter','Decorator'],a:'Proxy',q:'대리 객체가 접근을 제어 (지연 로딩, 권한, 캐시)',why:'같은 인터페이스, 진짜 객체 대신 받음.'},
-{s:'pat',t:'pick',ch:6,opts:['State','Strategy','Observer','Memento'],a:'State',q:'상태에 따라 행동이 바뀜 (자판기) → 상태별 동작을 객체로',why:'현재 상태 객체에 위임.'},
-{s:'pat',t:'pick',ch:6,opts:['Chain of Responsibility','Mediator','Command','Observer'],a:'Chain of Responsibility',q:'처리할 수 있는 객체까지 요청을 넘김 (이벤트 버블링, 결재 라인)',why:'<code>next_-&gt;Handle()</code>'},
-{s:'pat',t:'pick',ch:6,opts:['Prototype','Singleton','Builder','Flyweight'],a:'Prototype',q:'기존 객체를 복제해서 생성',why:'virtual Clone().'},
-{s:'pat',t:'pick',ch:6,opts:['Abstract Factory','Factory Method','Builder','Bridge'],a:'Abstract Factory',q:'관련 객체 묶음(제품군) 생성: 윈도우/맥 UI 세트, 테마',why:'팩토리 인터페이스에 CreateButton(), CreateMenu().'},
-{s:'pat',t:'pick',ch:6,opts:['Mediator','Observer','Facade','Proxy'],a:'Mediator',q:'객체끼리 직접 말하지 않고 중재자를 통해 (채팅방)',why:'모두 Mediator 만 앎.'},
-{s:'pat',t:'pick',ch:6,opts:['Memento','Command','Prototype','State'],a:'Memento',q:'상태 저장/복원 (세이브, 되돌리기)',why:'CreateMemento(), Restore().'},
-{s:'pat',t:'pick',ch:6,opts:['Bridge','Adapter','Composite','Decorator'],a:'Bridge',q:'추상과 구현을 분리해 따로 확장 (도형 × 그리기 API 조합 폭발)',why:'추상 클래스가 구현 객체 포인터를 가짐.'},
-{s:'pat',t:'pick',ch:6,opts:['Flyweight','Singleton','Prototype','Proxy'],a:'Flyweight',q:'같은 글꼴/나무 수천 개 → 공유로 메모리 절약',why:'공유 객체 풀(map).'},
-{s:'pat',t:'pick',ch:6,opts:['Iterator','Visitor','Composite','Strategy'],a:'Iterator',q:'내부 구조를 몰라도 순회 (begin/end, ++, *)',why:'STL iterator 가 Iterator 패턴 그 자체.'},
 
 // ───────── Modern C++ (13·14강)
-{s:'mod',t:'pick',ch:7,opts:['std::move 로 넘긴다','복사한다','.get() 을 넘긴다'],a:'std::move 로 넘긴다',q:'unique_ptr 의 소유권을 넘기려면?',why:'주인 1명, 복사 불가. 🔧 내 Game: unique_ptr 받아 std::move → shared_ptr 로 보관.'},
-{s:'mod',t:'pick',ch:7,opts:['lock()','->','get()'],a:'lock()',q:'weak_ptr 가 가리키는 객체를 쓰려면?',why:'lock() → 살아있으면 shared_ptr, 없으면 nullptr. 🔧 내 GameCharacter::target_ 이 weak_ptr, <code>target_.lock()</code> 으로 확인.'},
-{s:'mod',t:'pick',ch:7,opts:['2','3','1'],a:'2',q:'shared_ptr p, q 두 개 + weak_ptr w 하나가 같은 객체를 가리킨다. use_count 는?',why:'weak_ptr 는 주인이 아니라서 세지 않음.'},
-{s:'mod',t:'pick',ch:7,opts:['weak_ptr','unique_ptr','raw 포인터'],a:'weak_ptr',q:'shared_ptr 순환 참조를 끊는 것은?',why:'weak_ptr: 주인 아님(count 안 셈), 순환 참조 해결.'},
-{s:'mod',t:'pick',ch:7,opts:['Copy constructor','Move constructor','둘 다 아님'],a:'Move constructor',q:'T b = std::move(a); 가 부르는 것은?',why:'std::move 는 rvalue 로 <b>캐스팅만</b>. lvalue → copy, std::move(x) → move, const T&amp;&amp; → copy.'},
-{s:'mod',t:'pick',ch:7,opts:['copy 를 쓴다','move 를 쓴다','컴파일 오류'],a:'copy 를 쓴다',q:'move 생성자가 noexcept 가 아니면 vector 가 재할당할 때?',why:'그래서 move 생성자에는 가능하면 항상 noexcept.'},
-{s:'mod',t:'pick',ch:7,opts:['Lambda 생성 시점의 값 복사','항상 최신 값 참조','컴파일 오류'],a:'Lambda 생성 시점의 값 복사',q:'[x] (값 캡처) 는?',why:'[x] 값 / [&amp;x] 참조 / [=] [&amp;] / mutable 이면 복사본 수정 가능 / 참조 캡처한 지역변수가 사라지면 dangling.'},
-{s:'mod',t:'pick',ch:7,opts:['Rule of Zero','Rule of Five','Rule of Three'],a:'Rule of Zero',q:'RAII 멤버만 써서 특수 멤버 함수를 하나도 안 쓰는 것은?',why:'Rule of Five = 소멸자, 복사 생성/대입, 이동 생성/대입.'},
+{s:'mod',t:'pick',ch:6,opts:['std::move 로 넘긴다','복사한다','.get() 을 넘긴다'],a:'std::move 로 넘긴다',q:'unique_ptr 의 소유권을 넘기려면?',why:'주인 1명, 복사 불가. 🔧 내 Game: unique_ptr 받아 std::move → shared_ptr 로 보관.'},
+{s:'mod',t:'pick',ch:6,opts:['lock()','->','get()'],a:'lock()',q:'weak_ptr 가 가리키는 객체를 쓰려면?',why:'lock() → 살아있으면 shared_ptr, 없으면 nullptr. 🔧 내 GameCharacter::target_ 이 weak_ptr, <code>target_.lock()</code> 으로 확인.'},
+{s:'mod',t:'pick',ch:6,opts:['2','3','1'],a:'2',q:'shared_ptr p, q 두 개 + weak_ptr w 하나가 같은 객체를 가리킨다. use_count 는?',why:'weak_ptr 는 주인이 아니라서 세지 않음.'},
+{s:'mod',t:'pick',ch:6,opts:['weak_ptr','unique_ptr','raw 포인터'],a:'weak_ptr',q:'shared_ptr 순환 참조를 끊는 것은?',why:'weak_ptr: 주인 아님(count 안 셈), 순환 참조 해결.'},
+{s:'mod',t:'pick',ch:6,opts:['Copy constructor','Move constructor','둘 다 아님'],a:'Move constructor',q:'T b = std::move(a); 가 부르는 것은?',why:'std::move 는 rvalue 로 <b>캐스팅만</b>. lvalue → copy, std::move(x) → move, const T&amp;&amp; → copy.'},
+{s:'mod',t:'pick',ch:6,opts:['copy 를 쓴다','move 를 쓴다','컴파일 오류'],a:'copy 를 쓴다',q:'move 생성자가 noexcept 가 아니면 vector 가 재할당할 때?',why:'그래서 move 생성자에는 가능하면 항상 noexcept.'},
+{s:'mod',t:'pick',ch:6,opts:['Lambda 생성 시점의 값 복사','항상 최신 값 참조','컴파일 오류'],a:'Lambda 생성 시점의 값 복사',q:'[x] (값 캡처) 는?',why:'[x] 값 / [&amp;x] 참조 / [=] [&amp;] / mutable 이면 복사본 수정 가능 / 참조 캡처한 지역변수가 사라지면 dangling.'},
+{s:'mod',t:'pick',ch:6,opts:['Rule of Zero','Rule of Five','Rule of Three'],a:'Rule of Zero',q:'RAII 멤버만 써서 특수 멤버 함수를 하나도 안 쓰는 것은?',why:'Rule of Five = 소멸자, 복사 생성/대입, 이동 생성/대입.'},
 ];
 
-Q.forEach((q,i)=>{q.id=q.s+'-'+i});
+// 문제 id 는 내용으로 만들어서, 문제를 빼거나 넣어도 오답노트가 엉키지 않게
+const hash=t=>{let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return (h>>>0).toString(36)};
+Q.forEach(q=>{q.id=q.s+'-'+hash(q.q+'|'+(q.code||''))});
 const STAGES=[
  {id:'ox',n:'STAGE 1',name:'OX 스피드런',d:'족보 OX + 강의 단골 문장. 문제당 12초!',timer:12},
  {id:'judge',n:'STAGE 2',name:'컴파일러가 되어라',d:'코드 보고 정상 / 컴파일 오류 / 링크 오류 / 런타임 오류 판정'},
@@ -1312,14 +1077,16 @@ const STAGES=[
  {id:'stl',n:'STAGE 4',name:'STL · Iterator',d:'상황별 Container, Iterator 종류, 알고리즘 요구 조건'},
  {id:'tmpl',n:'STAGE 5',name:'Template · Variadic',d:'추론, 오버로드 해결, 특수화, fold expression'},
  {id:'exc',n:'STAGE 6',name:'Exception 심화',d:'표준 계층, terminate, throw; , 내 과제 코드'},
- {id:'pat',n:'STAGE 7',name:'패턴 감별사',d:'상황·코드 보고 디자인 패턴 맞히기'},
- {id:'mod',n:'STAGE 8',name:'Modern C++',d:'스마트 포인터, move, lambda (13·14강)'},
+ {id:'mod',n:'STAGE 7',name:'Modern C++',d:'스마트 포인터, move, lambda (13·14강)'},
  {id:'boss',n:'FINAL',name:'보스전',d:'전 범위 랜덤 25문제. 하트 3개, 실수하면 끝!',boss:true}
 ];
-const CH=['족보 답','오류 판정 순서','STL','Template','고급 Template·Iterator','Exception','디자인 패턴','13·14강','30초 체크'];
+const CH=['족보 답','오류 판정 순서','STL','Template','고급 Template·Iterator','Exception','13·14강','30초 체크'];
 const KEY='ood-final-game-v1';
 let save={best:{},wrong:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.best)save=s}catch(e){}
+// 없어진 스테이지 기록과 없어진 문제는 정리
+for(const k of Object.keys(save.best))if(!STAGES.some(s=>s.id===k))delete save.best[k];
+save.wrong=save.wrong.filter(id=>Q.some(q=>q.id===id));
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qhtml=s=>esc(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>');
